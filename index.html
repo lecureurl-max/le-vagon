@@ -155,6 +155,16 @@ details.rules b{color:var(--gold)}
 .ends{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:-18px}
 .ends b{color:var(--gold)}
 
+.under{position:absolute;inset:0;border-radius:calc(var(--cw)*.12);background:var(--card);border:1px solid #cfcac0;box-sizing:border-box;transform:translate(calc(var(--k)*-3px),calc(var(--k)*3px));box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.cnt{position:absolute;right:-6px;bottom:-6px;z-index:2;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--bg);border:1.5px solid var(--gold);color:var(--gold);font:800 10px/15px var(--body);text-align:center}
+.askrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.askrow .ask{text-align:left}
+.deck{position:relative;width:44px;height:62px;--cw:44px;margin:6px 6px 12px 0}
+.deck .card{position:absolute;left:0;top:0;border-width:2px}
+.deck .card:nth-child(2){transform:translate(3px,-3px)}.deck .card:nth-child(3){transform:translate(6px,-6px)}
+.deck span{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font:800 10px/1 var(--body);color:var(--muted);white-space:nowrap}
+.flyer{position:fixed;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.4);transform-origin:0 0;transition:transform .55s cubic-bezier(.3,.9,.4,1);z-index:40;perspective:700px;pointer-events:none}
+.flyer .flip{transition-duration:.5s}
 /* la question */
 .dock{position:sticky;bottom:0;margin-top:auto;display:grid;gap:12px;padding:14px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5;isolation:isolate}
 .dock::before{content:"";position:absolute;inset:-10px -8px -40px;z-index:-1;background:rgba(15,10,29,.78);filter:blur(22px);border-radius:40px;pointer-events:none}
@@ -223,11 +233,11 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const DEFAULT={screen:'home',names:['',''],sober:false,tie:'lose',ace:'high',
-  players:[],cur:0,len:6,row:[],pos:0,result:null,round:1,shoe:[]};
+  players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,round:1,shoe:[]};
 let S=load();
-let busy=false, dealing=false, justDealt=false;
+let busy=false, dealing=false, justDealt=false, flipAt=-1;
 
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return Object.assign({},DEFAULT,s)}catch(e){}return Object.assign({},DEFAULT)}
+function load(){try{const s=Object.assign({},DEFAULT,JSON.parse(localStorage.getItem(KEY)));if(s.screen==='play'&&!(s.piles&&s.piles.length))s.screen=s.players.length?'pick':'home';return s}catch(e){}return Object.assign({},DEFAULT)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* --- cartes --- */
@@ -254,16 +264,16 @@ const A={
   delPlayer(e){readNames();S.names.splice(+e.dataset.i,1);if(!S.names.length)S.names=[''];render()},
   start(){readNames();
     S.players=S.names.map((n,i)=>({name:n.trim()||`Joueur ${i+1}`,sips:0,fails:0,done:false,best:0}));
-    S.cur=0;S.round=1;S.shoe=newShoe();S.result=null;S.row=[];S.screen='pick';render()},
+    S.cur=0;S.round=1;S.shoe=newShoe();S.result=null;S.piles=[];S.screen='pick';render()},
   lenSet(e){S.len=+e.dataset.v;render()},
   deal(){deal()},
   plus(){guess(1)},
   moins(){guess(-1)},
-  retry(){deal()},
+  retry(){S.pos=0;S.result=null;render();toast('Retour au début')},
   next(){nextPlayer()},
-  again(){S.players.forEach(p=>{p.done=false});S.round++;S.cur=0;S.result=null;S.row=[];S.screen='pick';render()},
-  reset(){S.players.forEach(p=>Object.assign(p,{sips:0,fails:0,done:false,best:0}));S.round=1;S.cur=0;S.result=null;S.row=[];S.screen='pick';render()},
-  home(){S.screen='home';S.result=null;S.row=[];render()},
+  again(){S.players.forEach(p=>{p.done=false});S.round++;S.cur=0;S.result=null;S.piles=[];S.screen='pick';render()},
+  reset(){S.players.forEach(p=>Object.assign(p,{sips:0,fails:0,done:false,best:0}));S.round=1;S.cur=0;S.result=null;S.piles=[];S.screen='pick';render()},
+  home(){S.screen='home';S.result=null;S.piles=[];render()},
   quit(){sheet(`<h3>Quitter la partie ?</h3><p>Les scores de la partie seront perdus.</p><button class="primary" data-action="home">Quitter</button><button class="secondary" data-action="closeSheet">Continuer à jouer</button>`)},
   closeSheet(){$('.sheet')?.remove()},
 };
@@ -271,46 +281,64 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
 document.addEventListener('input',e=>{if(e.target.matches('.prow input'))readNames()});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('.prow input')&&e.key==='Enter'){e.preventDefault();A.addPlayer()}
-  if(S.screen==='play'&&!S.result&&!busy&&!dealing){if(e.key==='ArrowUp')guess(1);if(e.key==='ArrowDown')guess(-1)}
+  if(S.screen==='play'&&!S.result&&!busy){if(e.key==='ArrowUp')guess(1);if(e.key==='ArrowDown')guess(-1)}
 });
 function readNames(){const ins=document.querySelectorAll('.prow input');if(ins.length)S.names=[...ins].map(i=>i.value.slice(0,20));save()}
 
 function deal(){
-  S.row=draw(S.len);S.pos=0;S.result=null;S.screen='play';
-  dealing=true;justDealt=true;render();justDealt=false;
+  S.piles=draw(S.len).map(c=>[c]);S.seen=S.piles.map((_,i)=>i===0);S.pos=0;S.result=null;S.screen='play';
+  busy=true;dealing=true;justDealt=true;render();justDealt=false;
   setTimeout(()=>{const f=document.querySelector('.slot[data-i="0"] .flip');f&&f.classList.add('up');
-    setTimeout(()=>{dealing=false;render()},420)},380+S.len*70);
+    setTimeout(()=>{dealing=false;busy=false;render()},420)},380+S.len*70);
+}
+
+/* la carte piochée vole de la pioche jusqu'à la carte du wagon, en se retournant */
+function fly(c,i,cb){
+  const from=$('.deck .card:last-of-type'), to=document.querySelector(`.slot[data-i="${i}"]`);
+  if(!from||!to||matchMedia('(prefers-reduced-motion:reduce)').matches){cb();return}
+  const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+  const d=document.createElement('div');d.className='flyer';d.style.setProperty('--cw',b.width+'px');
+  d.innerHTML=`<div class="flip">${cardFace(c,'front')}<div class="card back"></div></div>`;
+  d.style.transform=`translate(${a.left}px,${a.top}px) scale(${a.width/b.width})`;
+  document.body.appendChild(d);d.getBoundingClientRect();
+  d.style.transform=`translate(${b.left}px,${b.top}px) scale(1)`;d.firstChild.classList.add('up');
+  setTimeout(()=>{cb();d.remove()},600);
 }
 
 function guess(dir){
-  if(busy||dealing||S.result||S.screen!=='play')return;
+  if(busy||S.result||S.screen!=='play')return;
   busy=true;
-  const i=S.pos+1, cur=S.row[S.pos], nx=S.row[i];
   document.querySelectorAll('.pm button').forEach(b=>b.disabled=true);
-  const f=document.querySelector(`.slot[data-i="${i}"] .flip`);f&&f.classList.add('up');
-  setTimeout(()=>{
-    busy=false;
+  const i=S.pos, pile=S.piles[i], cur=pile[pile.length-1], nx=draw(1)[0];
+  fly(nx,i,()=>{
+    pile.push(nx);
     const d=val(nx)-val(cur);
     const ok=d===0?S.tie==='pass':Math.sign(d)===dir;
     const p=P();
     if(ok){
-      S.pos=i;p.best=Math.max(p.best,i);
-      if(S.pos===S.len-1){p.done=true;S.result={type:'win'};confetti();say(`${p.name} a traversé le wagon !`)}
-      else toast(d===0?'Égalité, ça passe !':'Bien vu !');
+      p.best=Math.max(p.best,i+1);
+      if(i===S.len-1){p.done=true;S.result={type:'win'};busy=false;render();confetti();say(`${p.name} a traversé le wagon !`);return}
+      S.pos=i+1;toast(d===0?'Égalité, ça passe !':'Bien vu !');
+      if(!S.seen[S.pos]){
+        S.seen[S.pos]=true;flipAt=S.pos;render();
+        setTimeout(()=>{const f=document.querySelector(`.slot[data-i="${S.pos}"] .flip`);f&&f.classList.add('up');
+          setTimeout(()=>{flipAt=-1;busy=false;render()},450)},250);
+        return;
+      }
     }else{
-      const n=i;p.sips+=n;p.fails++;
-      S.result={type:'miss',at:i,n,dir,tie:d===0,cur,nx};
+      const n=i+1;p.sips+=n;p.fails++;
+      S.result={type:'miss',at:i,n,tie:d===0,cur,nx};
       navigator.vibrate?.(180);
       say(`Raté. ${p.name} ${verb()} ${unit(n)}.`);
     }
-    render();
-  },620);
+    busy=false;render();
+  });
 }
 
 function nextPlayer(){
   const n=S.players.length;
-  for(let k=1;k<=n;k++){const j=(S.cur+k)%n;if(!S.players[j].done){S.cur=j;S.result=null;S.row=[];S.screen='pick';render();return}}
-  S.result=null;S.row=[];S.screen='end';render();
+  for(let k=1;k<=n;k++){const j=(S.cur+k)%n;if(!S.players[j].done){S.cur=j;S.result=null;S.piles=[];S.screen='pick';render();return}}
+  S.result=null;S.piles=[];S.screen='end';render();
 }
 
 /* --- affichage --- */
@@ -341,10 +369,10 @@ function homeHTML(){
 function rulesHTML(){
   return `<details class="rules"><summary>Les règles</summary><ol>
   <li>À ton tour, tu choisis la longueur de ton wagon : <b>entre 5 et 10 cartes</b>.</li>
-  <li>Les cartes sont alignées. La première est retournée, les autres sont face cachée.</li>
-  <li>Tu dis si la carte suivante sera <b>plus</b> ou <b>moins</b> forte. On la retourne.</li>
-  <li>Tu as bon : tu avances d’une carte et tu recommences.</li>
-  <li>Tu as tort : tu ${S.sober?'prends autant de points':'bois autant de gorgées'} que la place de la carte ratée (<b>1 pour la 2ᵉ carte, 2 pour la 3ᵉ…</b>), puis tu repars du début avec un nouveau wagon.</li>
+  <li>Les cartes du wagon sont alignées. La première est retournée, les autres sont face cachée.</li>
+  <li>Tu dis si la carte que tu vas <b>piocher</b> sera <b>plus</b> ou <b>moins</b> forte que la carte du wagon. On la pioche et on la pose dessus.</li>
+  <li>Tu as bon : tu passes à la carte suivante du wagon, on la retourne, et tu recommences.</li>
+  <li>Tu as tort : tu ${S.sober?'prends autant de points':'bois autant de gorgées'} que la place de la carte où tu t’es trompé (<b>1 sur la 1ʳᵉ, 2 sur la 2ᵉ…</b>), puis tu repars du début. Les cartes piochées restent posées sur le wagon.</li>
   <li>Ton tour s’arrête quand tu arrives au bout. ${S.sober?'Le moins de points gagne.':'Puis c’est au suivant !'}</li>
   </ol><p class="note">Ordre des cartes : 2, 3 … 10, J, Q, K, ${S.ace==='low'?'et l’As tout en bas':'A'}. Carte égale : ${S.tie==='lose'?'perdu':'ça passe'}.</p></details>`;
 }
@@ -357,49 +385,51 @@ function topbar(){
 function pickHTML(){
   const p=P();
   const lens=[];for(let n=MIN_LEN;n<=MAX_LEN;n++)lens.push(`<button class="len${S.len===n?' on':''}" data-action="lenSet" data-v="${n}" aria-pressed="${S.len===n}">${n}<small>cartes</small></button>`);
-  const max=S.len-1;
   return `${topbar()}
   <div class="who-big"><p class="label" style="margin:0">${S.players.length>1?'Passe le téléphone à':'C’est parti'}</p><h2>À toi, <span>${esc(p.name)}</span> !</h2><p>Combien de cartes dans ton wagon ?</p></div>
   <div class="lens">${lens.join('')}</div>
   <div class="preview" aria-hidden="true">${Array.from({length:S.len},()=>'<div class="card back"></div>').join('')}</div>
-  <p class="note" style="text-align:center;margin:0">${S.len-1} cartes à deviner. Raté sur la dernière : <b style="color:var(--pink)">${unit(max)}</b>.</p>
+  <p class="note" style="text-align:center;margin:0">${S.len} cartes à passer. Raté sur la dernière : <b style="color:var(--pink)">${unit(S.len)}</b>.</p>
   <div class="dock"><button class="primary" data-action="deal">Distribuer</button></div>`;
 }
 
 function playHTML(){
-  const p=P(), n=S.len, per=n<=5?n:Math.ceil(n/2);
-  const slots=S.row.map((c,i)=>{
-    const up=(i<=S.pos&&!(dealing&&i===0))||(S.result?.type==='miss'&&i===S.result.at);
+  const p=P(), n=S.len, per=n<=5?n:Math.ceil(n/2), miss=S.result?.type==='miss'?S.result.at:-1, win=S.result?.type==='win';
+  const slots=S.piles.map((pile,i)=>{
+    const top=pile[pile.length-1];
+    const up=S.seen[i]&&!(dealing&&i===0)&&i!==flipAt;
     let cls='slot';
-    if(S.result?.type==='miss'&&i===S.result.at)cls+=' miss';
-    else if(i<S.pos||(S.result?.type==='win'&&i===S.pos))cls+=' done';
-    else if(i===S.pos&&!dealing)cls+=' cur';
-    else if(i===S.pos+1&&!S.result&&!dealing)cls+=' next';
+    if(i===miss)cls+=' miss';
+    else if(i<S.pos||(win&&i===S.pos))cls+=' done';
+    else if(i===S.pos&&!dealing&&flipAt<0)cls+=' cur';
     if(i===n-1)cls+=' last';
-    const stake=i>0&&i>S.pos&&!(S.result?.type==='miss'&&i===S.result.at)?`<span class="stake">${unitShort(i)}</span>`:'';
-    return `<div class="${cls}" data-i="${i}" style="--i:${i}">${stake}<div class="flip${up?' up':''}">${cardFace(c,'front')}<div class="card back"></div></div></div>`;
+    const stake=i>=S.pos&&i!==miss&&!win?`<span class="stake">${unitShort(i+1)}</span>`:'';
+    const under=Array.from({length:Math.min(pile.length-1,3)},(_,k)=>`<i class="under" style="--k:${k+1}"></i>`).join('');
+    return `<div class="${cls}" data-i="${i}" style="--i:${i}">${stake}${under}<div class="flip${up?' up':''}">${cardFace(top,'front')}<div class="card back"></div></div>${pile.length>1?`<span class="cnt">${pile.length}</span>`:''}</div>`;
   });
   const trains=[slots.slice(0,per),slots.slice(per)].filter(t=>t.length).map(t=>`<div class="train">${t.join('')}</div>`).join('');
+  const left=S.shoe.length;
+  const deck=`<div class="deck" aria-label="Pioche : ${left} cartes">${'<div class="card back"></div>'.repeat(Math.min(3,Math.max(1,Math.ceil(left/18))))}<span>Pioche</span></div>`;
   let dock='';
   if(S.result?.type==='miss'){
-    const r=S.result, w=r.tie?'égal à':(val(r.nx)>val(r.cur)?'plus fort que':'plus faible que');
-    dock=`<div class="res miss" role="status"><h3>Raté&nbsp;!</h3><p>Le <b>${cname(r.nx)}</b> est ${w} le <b>${cname(r.cur)}</b>${r.tie&&S.tie==='lose'?' : égalité, c’est perdu':''}.</p>
-      <p class="big">${esc(p.name)} ${verb()} ${unit(r.n)}</p><p class="note" style="margin:0">Retour au début avec un nouveau wagon de ${n} cartes.</p></div>
-      <button class="primary" data-action="retry">Recommencer le wagon</button>`;
-  }else if(S.result?.type==='win'){
+    const r=S.result, w=r.tie?'égal au':(val(r.nx)>val(r.cur)?'plus fort que le':'plus faible que le');
+    dock=`<div class="res miss" role="status"><h3>Raté&nbsp;!</h3><p>Tu as pioché le <b>${cname(r.nx)}</b> : ${w} <b>${cname(r.cur)}</b>${r.tie&&S.tie==='lose'?', égalité c’est perdu':''}.</p>
+      <p class="big">${esc(p.name)} ${verb()} ${unit(r.n)}</p><p class="note" style="margin:0">${r.at===0?'Tu restes sur la 1ʳᵉ carte, avec le '+cname(r.nx)+' posé dessus.':'Retour à la 1ʳᵉ carte du wagon. Les cartes piochées restent posées dessus.'}</p></div>
+      <button class="primary" data-action="retry">Retour au début</button>`;
+  }else if(win){
     const last=S.players.every((q,i)=>q.done||i===S.cur);
     dock=`<div class="res win" role="status"><h3>Wagon traversé&nbsp;!</h3><p>${esc(p.name)} a traversé les ${n} cartes${p.fails?` après ${p.fails} essai${p.fails>1?'s':''} raté${p.fails>1?'s':''}`:' du premier coup'}.</p>
       <p class="big">Total&nbsp;: ${unit(p.sips)}</p></div>
       <button class="primary" data-action="next">${last?'Voir le bilan':'Joueur suivant'}</button>`;
   }else{
-    const cur=S.row[S.pos], risk=S.pos+1;
-    dock=`<div class="ask"><p class="q">${dealing?'Distribution…':`La carte ${S.pos+2} sera plus ou moins forte que le <b>${cname(cur)}</b> ?`}</p>
-      <p class="risk">${dealing?'&nbsp;':`Si tu te trompes : <b>${unit(risk)}</b> et retour au début`}</p></div>
-      <div class="pm"><button class="plus" data-action="plus"${dealing?' disabled':''}><i>▲</i>Plus</button><button class="moins" data-action="moins"${dealing?' disabled':''}><i>▼</i>Moins</button></div>`;
+    const pile=S.piles[S.pos], cur=pile[pile.length-1], wait=dealing||flipAt>=0;
+    dock=`<div class="askrow">${deck}<div class="ask"><p class="q">${dealing?'Distribution…':`La carte piochée sera plus ou moins forte que le <b>${cname(cur)}</b> ?`}</p>
+      <p class="risk">${dealing?'&nbsp;':`Si tu te trompes : <b>${unit(S.pos+1)}</b> et retour au début`}</p></div></div>
+      <div class="pm"><button class="plus" data-action="plus"${wait?' disabled':''}><i>▲</i>Plus</button><button class="moins" data-action="moins"${wait?' disabled':''}><i>▼</i>Moins</button></div>`;
   }
   return `${topbar()}
   <div class="board${justDealt?' deal':''}" style="--n:${per}">${trains}</div>
-  <div class="ends"><span>Départ</span><span>${esc(p.name)} · ${S.result?.type==='win'?n:S.pos+1}/${n}</span><b>Arrivée 🏁</b></div>
+  <div class="ends"><span>Départ</span><span>${esc(p.name)} · ${win?n:S.pos+1}/${n}</span><b>Arrivée 🏁</b></div>
   <div class="dock">${dock}</div>`;
 }
 
