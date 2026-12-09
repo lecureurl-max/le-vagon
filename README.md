@@ -13,6 +13,15 @@ Le plus ou moins des soirées entre potes. Même univers que BLACKOUT.
 
 Version sans alcool : on compte des points de pénalité, le moins de points gagne.
 
+## L’appli
+
+Construite comme BLACKOUT :
+
+- **Jouer** : les joueurs, et deux modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes) et **Express** (5 cartes pour tout le monde).
+- **Stats** : wagons traversés, gorgées bues, plus gros raté, sans-faute, classement des joueurs et dernières manches. Séparées avec et sans alcool, gardées sur le téléphone.
+- **Règles** et **Réglages** (version, carte égale, As, vibrations).
+- Au premier lancement, on choisit avec ou sans alcool.
+
 ## Fichiers
 
 - `index.html` : tout le jeu.
