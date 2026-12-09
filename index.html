@@ -472,11 +472,6 @@ details.rules b{color:var(--gold)}
 .pk-lens .label{text-align:center}
 .pk-lens .lens{gap:8px}
 .pk-lens .len{aspect-ratio:auto;height:56px;font-size:20px;border-radius:12px}
-.pk-info{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:4px;padding-top:12px;border-top:1px dashed rgba(207,233,226,.22)}
-.pk-chip{display:grid;gap:2px;text-align:center}
-.pk-chip small{font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;color:#a9cbc3}
-.pk-chip b{font-size:clamp(12.5px,3.6vw,14.5px);font-weight:800;white-space:nowrap}
-.pk-chip.win b{color:var(--win)}.pk-chip.pink b{color:var(--pink)}.pk-chip.gold b{color:var(--gold)}.pk-chip.cyan b{color:var(--cyan)}
 @media (prefers-reduced-motion:reduce){.pk-av,.pk-board .card.pk-new{animation:none}}
 </style>
 </head>
@@ -938,16 +933,12 @@ function pickHTML(){
   const cards=Array.from({length:n},(_,i)=>`<div class="card back${i===0?' first':''}${i>=from&&from?' pk-new':''}" style="animation-delay:${(i-from)*40}ms"></div>`);
   const rows=[cards.slice(0,per),cards.slice(per)].filter(r=>r.length).map(r=>`<div class="pk-row">${r.join('')}</div>`).join('');
   const me=S.cur===0, av=me?`<span class="pk-av" style="${myAvStyle()}">${photo?'':initial(p.name)}</span>`:`<span class="pk-av" style="background:${avColor(S.cur)}">${initial(p.name)}</span>`;
-  const chips=[['pink','Raté',unit(stake())]];
-  if(m.color)chips.push(['gold','Couleur',unit(colN())]);
-  chips.push(['cyan','Ton score',unit(p.sips)]);if(me)chips.push(['win','Bonus',`+${XP_WAGON} XP`]);
   return `${topbar()}
   <div class="stage pick">
     <div class="pk-who">${av}<p class="label">${S.players.length>1?'Passe le téléphone':'C’est parti'}</p><h2>Ton tour, <span>${esc(p.name)}</span></h2></div>
     <section class="table pk-table" aria-label="Ton wagon">
       <div class="pk-head"><p class="label">${fixed?'Wagon express':'Ton wagon'} · ${n} cartes</p><span class="pk-lvl" style="--c:${lvl[1]}">${lvl[0]}</span></div>
       <div class="pk-board" style="--n:${per}" aria-hidden="true">${rows}</div>
-      <div class="pk-info" style="--k:${chips.length}">${chips.map(([c,l,v])=>`<div class="pk-chip ${c}"><small>${l}</small><b>${v}</b></div>`).join('')}</div>
     </section>
     ${fixed?'':`<section class="panel pk-lens"><p class="label">Combien de cartes&nbsp;?</p><div class="lens">${lens.join('')}</div></section>`}
   </div>
