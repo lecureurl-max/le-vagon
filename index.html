@@ -85,6 +85,10 @@ section{margin:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0;padding-top:0}
 .row>span{font-weight:700}
+.row.stack{flex-direction:column;align-items:stretch;gap:8px}
+.row.stack .seg{display:grid;grid-template-columns:repeat(5,1fr)}
+.row.stack .seg button{padding:8px 0;font-size:15px}
+.row.stack small{font-weight:600;color:var(--muted);font-size:12px}
 .seg{display:inline-flex;gap:4px;flex:none}
 .seg button{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:700}
 .seg button.on{border-color:var(--gold);background:var(--gold);color:var(--gold-ink)}
@@ -463,7 +467,7 @@ const MODES={
   express:{name:'EXPRESS',tag:'Partie rapide',desc:'Un wagon de 5 cartes pour tout le monde. Parfait pour enchaîner.',fixed:5},
   rn:{name:'ROUGE OU NOIR',tag:'Pari en plus',desc:'Comme le Classique, mais tu peux aussi parier sur la couleur de la carte piochée.',fixed:0,color:true},
 };
-const COLOR_N=2;
+const NUMS=[1,2,3,4,5];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newStats=()=>({games:0,rounds:0,wagons:0,sips:0,fails:0,biggest:0,perfect:0,longest:0,players:{},hist:[]});
@@ -569,7 +573,7 @@ function profileHTML(){
 
 
 const DEFAULT={tab:'play',screen:'home',sheet:null,univ:null,names:['',''],tie:'lose',ace:'high',vibe:true,mode:'classic',profile:null,
-  players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
+  players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
 let S=load();
 let busy=false, dealing=false, justDealt=false, flipAt=-1, sheetAnim=false, univOpen=false, editName=false, statTab=null, photo=null;
 try{photo=localStorage.getItem(PHOTO_KEY)}catch(e){}
@@ -592,6 +596,8 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const sober=()=>S.univ==='s';
 const ST=()=>S.stats[sober()?'s':'a'];
+const stake=()=>Math.min(5,Math.max(1,+S.stake||2));
+const colN=()=>Math.min(5,Math.max(1,+S.colorN||2));
 
 /* --- cartes --- */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -710,11 +716,11 @@ function guess(dir){
     let col=null;
     if(MODES[S.mode].color&&S.bet){
       col=(S.bet==='r')===isRed(nx)?'ok':'ko';
-      if(col==='ok'){if(me){my.colors++;gainXP(XP_COLOR)}if(S.players.length>1)S.give={n:COLOR_N}}
-      else{p.sips+=COLOR_N;st.sips+=COLOR_N;ps.sips+=COLOR_N;if(me)my.sips+=COLOR_N}
+      if(col==='ok'){if(me){my.colors++;gainXP(XP_COLOR)}if(S.players.length>1)S.give={n:colN()}}
+      else{p.sips+=colN();st.sips+=colN();ps.sips+=colN();if(me)my.sips+=colN()}
     }
     S.bet=null;if(me&&col==='ok')achCheck();
-    const colTxt=col==='ok'?(S.players.length>1||sober()?' · Bonne couleur !':` · Bonne couleur : ${unit(COLOR_N)} à distribuer`):col==='ko'?` · Couleur ratée : +${unit(COLOR_N)}`:'';
+    const colTxt=col==='ok'?(S.players.length>1||sober()?' · Bonne couleur !':` · Bonne couleur : ${unit(colN())} à distribuer`):col==='ko'?` · Couleur ratée : +${unit(colN())}`:'';
     if(ok){
       if(me){my.good++;gainXP(XP_GOOD)}
       if(i===S.len-1){
@@ -730,7 +736,7 @@ function guess(dir){
         return;
       }
     }else{
-      const n=i+1;p.sips+=n;p.fails++;p.tf++;
+      const n=stake();p.sips+=n;p.fails++;p.tf++;
       st.sips+=n;st.fails++;st.biggest=Math.max(st.biggest,n);ps.sips+=n;ps.fails++;
       if(me){my.fails++;my.sips+=n}
       S.result={type:'miss',at:i,n,tie:d===0,cur,nx,col};
@@ -777,7 +783,7 @@ function homeHTML(){
   const avs=names.slice(0,3).map((nm,i)=>i===0?`<span class="hm-av" style="${myAvStyle()}">${photo?'':initial(nm)}</span>`:`<span class="hm-av" style="background:${avColor(i)}">${initial(nm)}</span>`).join('')+(n>3?`<span class="hm-av more">+${n-3}</span>`:'');
   const last=ST().hist[0];
   const mode=(k,fan,blob)=>{const m=MODES[k];return `<button class="hm-mode ${k}" data-action="sheet" data-v="mode-${k}"><span class="hm-blob" style="${blob}"></span>
-      <span class="hm-txt"><span class="hm-tag${m.hot?' hot':''}">${m.tag}</span><h2>${m.name}</h2><p>${m.desc}</p><span class="hm-meta"><span>1 à ${MAX_PLAYERS} joueurs</span><span>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</span><span>${sober()?'Points':'Gorgées'}</span></span></span>${fan}</button>`};
+      <span class="hm-txt"><span class="hm-tag${m.hot?' hot':''}">${m.tag}</span><h2>${m.name}</h2><p>${m.desc}</p><span class="hm-meta"><span>1 à ${MAX_PLAYERS} joueurs</span><span>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</span><span>${unit(stake())} / raté</span></span></span>${fan}</button>`};
   const L=levelOf(S.profile.xp);
   return `<div class="home">
   <div class="hm-top"><div class="hm-right"><button class="hm-me" data-action="tab" data-v="profile" aria-label="Ton profil, niveau ${L.lvl}">${avatarHTML(42)}<span class="hm-who"><b>${esc(meName())}</b><small>Niv. ${L.lvl} · ${titleOf(L.lvl)}</small></span></button><button class="hm-ibtn" data-action="sheet" data-v="settings" aria-label="Réglages">${ICON.gear}</button></div></div>
@@ -815,29 +821,33 @@ function statsHTML(){
 }
 
 function rulesHTML(){
-  const stakes=Array.from({length:10},(_,i)=>`<span><b>${i+1}</b>carte ${i+1}</span>`).join('');
   return `<header class="page-h"><h1>Règles</h1><p>Le plus ou moins, carte après carte.</p></header>
   <div class="crules">
-    <section class="panel"><h3>Le but</h3><p>Traverser ton wagon de cartes jusqu’au bout en devinant juste. Chaque erreur te renvoie au début… et coûte de plus en plus cher.</p></section>
+    <section class="panel"><h3>Le but</h3><p>Traverser ton wagon de cartes jusqu’au bout en devinant juste. Chaque erreur te renvoie au début… et se paie cash.</p></section>
     <section class="panel"><h3>Comment on joue</h3><ol>
       <li>Tu choisis la longueur de ton wagon : <b>5 à 10 cartes</b>. La première est retournée, les autres sont cachées.</li>
       <li>Tu dis si la carte que tu vas <b>piocher</b> sera <b>plus</b> ou <b>moins</b> forte que la carte du wagon. Elle est posée dessus.</li>
       <li>Bonne réponse : tu passes à la carte suivante du wagon, on la retourne.</li>
-      <li>Mauvaise réponse : tu ${sober()?'prends des points':'bois'} selon la place de la carte, puis tu repars du début. Les cartes piochées restent posées.</li>
+      <li>Mauvaise réponse : tu ${sober()?'prends':'bois'} le nombre de ${sober()?'points':'gorgées'} choisi, puis tu repars du début. Les cartes piochées restent posées.</li>
       <li>Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.</li></ol></section>
-    <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Tu te trompes sur la carte numéro… tu ${sober()?'prends autant de points':'bois autant de gorgées'} :</p><div class="stake-grid">${stakes}</div></section>
-    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} ${unit(COLOR_N)} à qui tu veux. Mauvaise couleur : tu ${sober()?'prends':'bois'} ${unit(COLOR_N)} de plus. Le pari est libre, tu peux jouer sans.</li></ul></section>
+    <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Avant de jouer, vous choisissez combien coûte un raté : <b>1 à 5 ${sober()?'points':'gorgées'}</b>, dans chaque mode. En ce moment : <b style="color:var(--pink)">${unit(stake())}</b> par raté${S.colorN?`, et <b style="color:var(--gold)">${unit(colN())}</b> pour le pari couleur`:''}.</p></section>
+    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
     <section class="panel"><h3>Les cartes</h3><p>Ordre : 2, 3 … 10, J, Q, K${S.ace==='low'?', l’As tout en bas':', A (l’As est la plus forte)'}. Carte égale : <b>${S.tie==='lose'?'perdu':'ça passe'}</b>. Tu peux changer ça dans les réglages.</p></section>
     ${sober()?'':'<p class="foot">À consommer avec modération. Buvez de l’eau entre les wagons.</p>'}
   </div>`;
 }
 
+function stakeRows(color){
+  const nums=k=>seg(k,NUMS.map(n=>[String(n),String(n)]));
+  return `<div class="row stack"><span>${sober()?'Points':'Gorgées'} par raté <small>· ${unit(stake())} à chaque erreur</small></span>${nums('stake')}</div>${color?`<div class="row stack"><span>Pari couleur <small>· ${unit(colN())} à ${sober()?'donner':'distribuer'} ou à ${sober()?'prendre':'boire'}</small></span>${nums('colorN')}</div>`:''}`;
+}
 function seg(k,items){return `<div class="seg">${items.map(([v,t])=>`<button class="${S[k]===v?'on':''}" data-action="set" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('')}</div>`}
 function settingsHTML(){
   return `  <section class="panel"><p class="label">Partie</p>
     <div class="row"><span>Version</span><div class="seg"><button class="${!sober()?'on':''}" data-action="univ" data-v="a" aria-pressed="${!sober()}">🍺 Alcool</button><button class="${sober()?'on':''}" data-action="univ" data-v="s" aria-pressed="${sober()}">🥤 Sans</button></div></div>
     <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
     <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>
+    ${stakeRows(true)}
   </section>
   <section class="panel"><p class="label">Téléphone</p>
     <div class="row"><span>Vibrations</span><div class="seg"><button class="${S.vibe?'on':''}" data-action="vibe" data-v="1" aria-pressed="${S.vibe}">Oui</button><button class="${!S.vibe?'on':''}" data-action="vibe" data-v="0" aria-pressed="${!S.vibe}">Non</button></div></div>
@@ -861,11 +871,11 @@ function sheetHTML(){
     body=`<p>${m.desc}</p>
       <ul class="sum"><li><b>1</b><span>${m.fixed?`Ton wagon fait <strong>${m.fixed} cartes</strong>, la première est retournée.`:'Tu choisis ton wagon : <strong>5 à 10 cartes</strong>. La première est retournée.'}</span></li>
       <li><b>2</b><span>Plus ou moins ? On pioche une carte et on la pose sur celle du wagon.</span></li>
-      <li><b>3</b><span>Raté sur la carte n : ${sober()?'n points':'n gorgées'}, et retour au début.</span></li>${m.color?`
-      <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(COLOR_N)}</strong>. Mauvaise : <strong>+${unit(COLOR_N)}</strong> pour toi.</span></li>`:''}</ul>
+      <li><b>3</b><span>Raté : <strong>${unit(stake())}</strong>, et retour au début. Tu règles le nombre juste en dessous.</span></li>${m.color?`
+      <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(colN())}</strong>. Mauvaise : <strong>+${unit(colN())}</strong> pour toi.</span></li>`:''}</ul>
       <section class="panel"><p class="label">Réglages</p>
         <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
-        <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div></section>
+        <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>${stakeRows(m.color)}</section>
       <div class="hm-players"><div class="hm-ptxt"><b>${names.length?plural(names.length,'joueur'):'Aucun joueur'}</b><small>${names.length?names.map(esc).join(', '):'Ajoute au moins un joueur'}</small></div><button class="hm-edit" data-action="sheet" data-v="players">Modifier</button></div>`;
     cta=`<button class="primary" data-action="start" data-v="${k}">Monter dans le wagon</button>`;
   }else if(S.sheet==='settings'){
@@ -882,7 +892,7 @@ function sheetHTML(){
 
 function univHTML(){
   return `<div class="univ" role="dialog" aria-modal="true" aria-label="Avec ou sans alcool"><div class="univ-box">${LOGO}${S.profile.named?'':`<label class="univ-name"><span class="label" style="margin:0">Ton pseudo</span><input class="txt" id="univ-name" maxlength="14" placeholder="Ton pseudo" autocomplete="nickname" value="${esc(S.profile.name)}"></label>`}<h2>Ce soir, on joue comment&nbsp;?</h2><p>Tu pourras changer à tout moment.</p>
-    <button class="univ-opt alc" data-action="univ" data-v="a"><span>🍺</span><b>Avec alcool</b><small>Raté sur la carte n : n gorgées.</small></button>
+    <button class="univ-opt alc" data-action="univ" data-v="a"><span>🍺</span><b>Avec alcool</b><small>Chaque raté : des gorgées. Tu choisis combien.</small></button>
     <button class="univ-opt sob" data-action="univ" data-v="s"><span>🥤</span><b>Sans alcool</b><small>On compte des points de pénalité. Le moins de points gagne.</small></button></div></div>`;
 }
 
@@ -899,7 +909,7 @@ function pickHTML(){
     <div class="who"><p class="label" style="margin:0">${S.players.length>1?'Passe le téléphone':'C’est parti'}</p><h2>Ton tour, <span>${esc(p.name)}</span></h2></div>
     <section class="panel">${fixed?`<p class="label" style="text-align:center">Wagon express : ${fixed} cartes</p>`:`<p class="label" style="text-align:center">Combien de cartes dans ton wagon ?</p><div class="lens">${lens.join('')}</div>`}
       <div class="preview" aria-hidden="true"${fixed?'':' style="margin-top:14px"'}>${Array.from({length:S.len},()=>'<div class="card back"></div>').join('')}</div>
-      <p class="note" style="text-align:center">Raté sur la dernière carte : <b style="color:var(--pink)">${unit(S.len)}</b>.</p></section>
+      <p class="note" style="text-align:center">Chaque raté : <b style="color:var(--pink)">${unit(stake())}</b>${MODES[S.mode].color?` · pari couleur : <b style="color:var(--gold)">${unit(colN())}</b>`:''}.</p></section>
   </div>
   <div class="dock"><button class="primary" data-action="deal">Distribuer</button></div>`;
 }
@@ -920,7 +930,7 @@ function playHTML(){
   const trains=[slots.slice(0,per),slots.slice(per)].filter(t=>t.length).map(t=>`<div class="train">${t.join('')}</div>`).join('');
   const deck=`<div class="deck" aria-label="Pioche : ${S.shoe.length} cartes"><div class="card back"></div><div class="card back"></div></div>`;
   let dock='';
-  const colLine=c=>c==='ok'?`<p class="col ok">Bonne couleur${S.players.length>1?'':sober()?'':` : ${COLOR_N} gorgées à distribuer`} !</p>`:c==='ko'?`<p class="col ko">Couleur ratée : +${unit(COLOR_N)}</p>`:'';
+  const colLine=c=>c==='ok'?`<p class="col ok">Bonne couleur${S.players.length>1?'':sober()?'':` : ${unit(colN())} à distribuer`} !</p>`:c==='ko'?`<p class="col ko">Couleur ratée : +${unit(colN())}</p>`:'';
   if(S.give){
     const others=S.players.map((q,j)=>[q,j]).filter(([,j])=>j!==S.cur);
     dock=`<div class="give" role="dialog" aria-label="Bonne couleur"><h3>Bonne couleur&nbsp;!</h3><p>${sober()?`Tu donnes ${unit(S.give.n)} à qui`:`Tu distribues ${unit(S.give.n)} à qui`}&nbsp;?</p>
@@ -938,7 +948,7 @@ function playHTML(){
   }else{
     const pile=S.piles[S.pos], cur=pile[pile.length-1], wait=dealing||flipAt>=0;
     dock=`<div class="ask"><p class="q">${dealing?'Distribution…':`Plus ou moins que le <b>${cname(cur)}</b> ?`}</p>
-      <p class="risk">${dealing?'&nbsp;':`Si tu te trompes : <b>${unit(S.pos+1)}</b> et retour au début`}</p></div>
+      <p class="risk">${dealing?'&nbsp;':`Si tu te trompes : <b>${unit(stake())}</b> et retour au début`}</p></div>
       ${MODES[S.mode].color?`<div class="bet" role="group" aria-label="Pari sur la couleur"><button class="${!S.bet?'on':''}" data-action="bet" data-v=""${wait?' disabled':''} aria-pressed="${!S.bet}">Sans pari</button><button class="r${S.bet==='r'?' on':''}" data-action="bet" data-v="r"${wait?' disabled':''} aria-pressed="${S.bet==='r'}"><span class="s">♥</span> Rouge</button><button class="b${S.bet==='b'?' on':''}" data-action="bet" data-v="b"${wait?' disabled':''} aria-pressed="${S.bet==='b'}"><span class="s">♠</span> Noir</button></div>`:''}
       <div class="pm"><button class="plus" data-action="plus"${wait?' disabled':''}><i>▲</i>Plus</button>${deck}<button class="moins" data-action="moins"${wait?' disabled':''}><i>▼</i>Moins</button></div>`;
   }

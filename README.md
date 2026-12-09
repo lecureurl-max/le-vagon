@@ -8,7 +8,7 @@ Le plus ou moins des soirées entre potes. Même univers que BLACKOUT.
 2. Les cartes du wagon sont alignées. La première est retournée, les autres sont face cachée.
 3. Tu dis si la carte que tu vas **piocher** sera **plus** ou **moins** forte que la carte du wagon. On la pioche et on la pose dessus.
 4. Tu as bon : tu passes à la carte suivante du wagon, on la retourne, et tu recommences.
-5. Tu as tort : tu bois autant de gorgées que la place de la carte où tu t’es trompé (1 sur la 1ʳᵉ, 2 sur la 2ᵉ…), puis tu repars du début. Les cartes piochées restent posées sur le wagon.
+5. Tu as tort : tu bois le nombre de gorgées choisi avant la partie (de 1 à 5, réglable dans chaque mode), puis tu repars du début. Les cartes piochées restent posées sur le wagon.
 6. Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.
 
 Version sans alcool : on compte des points de pénalité, le moins de points gagne.
@@ -17,7 +17,7 @@ Version sans alcool : on compte des points de pénalité, le moins de points gag
 
 Construite comme BLACKOUT :
 
-- **Jouer** : les joueurs, et trois modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes), **Express** (5 cartes pour tout le monde), et **Rouge ou noir** (comme le Classique, avec un pari libre sur la couleur de la carte piochée : bonne couleur, tu distribues 2 gorgées ; mauvaise, tu en bois 2 de plus).
+- **Jouer** : les joueurs, et trois modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes), **Express** (5 cartes pour tout le monde), et **Rouge ou noir** (comme le Classique, avec un pari libre sur la couleur de la carte piochée : bonne couleur, tu distribues des gorgées ; mauvaise, tu en bois autant de plus ; le pari se règle de 1 à 5).
 - **Stats** : wagons traversés, gorgées bues, plus gros raté, sans-faute, classement des joueurs et dernières manches. Séparées avec et sans alcool, gardées sur le téléphone.
 - **Règles** : comment on joue, les modes et les réglages.
 - **Profil** : ton pseudo, ta photo ou ta couleur, ton niveau et ton titre (de « Sans billet » à « Légende du Vagon »), les dos de cartes à débloquer, les succès et tes stats perso. Tu es toujours le joueur 1 et c’est toi qui gagnes l’XP.
