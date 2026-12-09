@@ -450,6 +450,34 @@ details.rules b{color:var(--gold)}
 .card.back.cb-or,[data-cb=or] .card.back:not([class*="cb-"]),[data-cb=or] .hm-c.back{border-color:#f7dc8c;background:repeating-radial-gradient(circle at 50% 50%,rgba(120,80,10,.12) 0 1px,transparent 1px 4px),linear-gradient(140deg,#fff0bf 0%,#f2cf74 30%,#d6a94c 55%,#f7dc8c 75%,#b8862b 100%)}
 .card.back.cb-or::after,[data-cb=or] .card.back:not([class*="cb-"])::after,[data-cb=or] .hm-c.back::after{color:#5a3f0c;text-shadow:0 1px 0 rgba(255,246,210,.9)}
 @media (prefers-reduced-motion:reduce){.pav.t6,.pav.t6 .pav-in,.pav.t6 .pav-lvl,.ach-toast{animation:none}}
+
+/* écran « ton tour » */
+.pick{gap:16px}
+.pk-who{display:grid;justify-items:center;gap:6px;text-align:center}
+.pk-av{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-family:var(--display);font-size:22px;color:#fff;background-size:cover;background-position:center;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold),0 0 34px -4px var(--gold);animation:hop 2.4s ease-in-out infinite}
+.pk-who .label{margin:4px 0 0}
+.pk-who h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(21px,6.3vw,30px);line-height:1.1;text-wrap:balance}
+.pk-who h2 span{color:var(--gold)}
+.pk-table{gap:14px;padding:16px 14px 18px}
+.pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pk-head .label{margin:0;color:#cfe9e2}
+.pk-lvl{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.pk-board{display:grid;gap:10px;justify-items:center;--g:7px;--cw:min(54px,calc((min(100vw,500px) - 76px - (var(--n) - 1) * var(--g)) / var(--n)))}
+.pk-row{display:flex;gap:var(--g)}
+.pk-board .card.back{box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.pk-board .card.first{box-shadow:0 0 0 2px var(--gold),0 0 18px -2px var(--gold)}
+.pk-board .card.pk-new{animation:dealIn .35s cubic-bezier(.2,.9,.3,1.2) both}
+.pk-cap{margin:0;text-align:center;font-size:12.5px;color:#b9d6cf}
+.pk-cap b{color:var(--gold)}
+.pk-lens .label{text-align:center}
+.pk-lens .lens{gap:8px}
+.pk-lens .len{aspect-ratio:auto;height:56px;font-size:20px;border-radius:12px}
+.pk-info{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:4px;padding-top:12px;border-top:1px dashed rgba(207,233,226,.22)}
+.pk-chip{display:grid;gap:2px;text-align:center}
+.pk-chip small{font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;color:#a9cbc3}
+.pk-chip b{font-size:clamp(12.5px,3.6vw,14.5px);font-weight:800;white-space:nowrap}
+.pk-chip.win b{color:var(--win)}.pk-chip.pink b{color:var(--pink)}.pk-chip.gold b{color:var(--gold)}.pk-chip.cyan b{color:var(--cyan)}
+@media (prefers-reduced-motion:reduce){.pk-av,.pk-board .card.pk-new{animation:none}}
 </style>
 </head>
 <body>
@@ -901,17 +929,29 @@ function topbar(){
   ${S.players.length>1?`<div class="scores">${S.players.map((p,i)=>`<span class="sc${i===S.cur&&S.screen!=='end'?' on':''}${p.done&&(i!==S.cur||S.screen==='end')?' ok':''}">${esc(p.name)} <em>${short(p.sips)}</em></span>`).join('')}</div>`:''}`;
 }
 
+let pkLen=0;
 function pickHTML(){
-  const p=P(), fixed=MODES[S.mode].fixed;
-  const lens=[];for(let n=MIN_LEN;n<=MAX_LEN;n++)lens.push(`<button class="len${S.len===n?' on':''}" data-action="lenSet" data-v="${n}" aria-pressed="${S.len===n}" aria-label="${n} cartes">${n}</button>`);
+  const p=P(), m=MODES[S.mode], fixed=m.fixed, n=S.len, per=n<=5?n:Math.ceil(n/2);
+  const lens=[];for(let k=MIN_LEN;k<=MAX_LEN;k++)lens.push(`<button class="len${n===k?' on':''}" data-action="lenSet" data-v="${k}" aria-pressed="${n===k}" aria-label="${k} cartes">${k}</button>`);
+  const lvl=n<=6?['Tranquille','var(--win)']:n<=8?['Ça chauffe','var(--gold)']:['Pour les fous','var(--pink)'];
+  const from=pkLen&&pkLen<n?pkLen:(pkLen?n:0);pkLen=n;
+  const cards=Array.from({length:n},(_,i)=>`<div class="card back${i===0?' first':''}${i>=from&&from?' pk-new':''}" style="animation-delay:${(i-from)*40}ms"></div>`);
+  const rows=[cards.slice(0,per),cards.slice(per)].filter(r=>r.length).map(r=>`<div class="pk-row">${r.join('')}</div>`).join('');
+  const me=S.cur===0, av=me?`<span class="pk-av" style="${myAvStyle()}">${photo?'':initial(p.name)}</span>`:`<span class="pk-av" style="background:${avColor(S.cur)}">${initial(p.name)}</span>`;
+  const chips=[['pink','Raté',unit(stake())]];
+  if(m.color)chips.push(['gold','Couleur',unit(colN())]);
+  chips.push(['cyan','Ton score',unit(p.sips)]);if(me)chips.push(['win','Bonus',`+${XP_WAGON} XP`]);
   return `${topbar()}
-  <div class="stage">
-    <div class="who"><p class="label" style="margin:0">${S.players.length>1?'Passe le téléphone':'C’est parti'}</p><h2>Ton tour, <span>${esc(p.name)}</span></h2></div>
-    <section class="panel">${fixed?`<p class="label" style="text-align:center">Wagon express : ${fixed} cartes</p>`:`<p class="label" style="text-align:center">Combien de cartes dans ton wagon ?</p><div class="lens">${lens.join('')}</div>`}
-      <div class="preview" aria-hidden="true"${fixed?'':' style="margin-top:14px"'}>${Array.from({length:S.len},()=>'<div class="card back"></div>').join('')}</div>
-      <p class="note" style="text-align:center">Chaque raté : <b style="color:var(--pink)">${unit(stake())}</b>${MODES[S.mode].color?` · pari couleur : <b style="color:var(--gold)">${unit(colN())}</b>`:''}.</p></section>
+  <div class="stage pick">
+    <div class="pk-who">${av}<p class="label">${S.players.length>1?'Passe le téléphone':'C’est parti'}</p><h2>Ton tour, <span>${esc(p.name)}</span></h2></div>
+    <section class="table pk-table" aria-label="Ton wagon">
+      <div class="pk-head"><p class="label">${fixed?'Wagon express':'Ton wagon'} · ${n} cartes</p><span class="pk-lvl" style="--c:${lvl[1]}">${lvl[0]}</span></div>
+      <div class="pk-board" style="--n:${per}" aria-hidden="true">${rows}</div>
+      <div class="pk-info" style="--k:${chips.length}">${chips.map(([c,l,v])=>`<div class="pk-chip ${c}"><small>${l}</small><b>${v}</b></div>`).join('')}</div>
+    </section>
+    ${fixed?'':`<section class="panel pk-lens"><p class="label">Combien de cartes&nbsp;?</p><div class="lens">${lens.join('')}</div></section>`}
   </div>
-  <div class="dock"><button class="primary" data-action="deal">Distribuer</button></div>`;
+  <div class="dock"><button class="primary" data-action="deal">Distribuer ${n} cartes</button></div>`;
 }
 
 function playHTML(){
