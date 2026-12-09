@@ -17,7 +17,7 @@ Version sans alcool : on compte des points de pénalité, le moins de points gag
 
 Construite comme BLACKOUT :
 
-- **Jouer** : les joueurs, et deux modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes) et **Express** (5 cartes pour tout le monde).
+- **Jouer** : les joueurs, et trois modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes), **Express** (5 cartes pour tout le monde), et **Rouge ou noir** (comme le Classique, avec un pari libre sur la couleur de la carte piochée : bonne couleur, tu distribues 2 gorgées ; mauvaise, tu en bois 2 de plus).
 - **Stats** : wagons traversés, gorgées bues, plus gros raté, sans-faute, classement des joueurs et dernières manches. Séparées avec et sans alcool, gardées sur le téléphone.
 - **Règles** : comment on joue, les modes et les réglages.
 - **Profil** : ton pseudo, ta photo ou ta couleur, ton niveau et ton titre (de « Sans billet » à « Légende du Vagon »), les dos de cartes à débloquer, les succès et tes stats perso. Tu es toujours le joueur 1 et c’est toi qui gagnes l’XP.

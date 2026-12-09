@@ -171,6 +171,21 @@ details.rules b{color:var(--gold)}
 .pm .plus{background:var(--gold);color:var(--gold-ink);box-shadow:0 4px 0 #9c6d18}
 .pm .moins{background:var(--cyan);color:#052233;box-shadow:0 4px 0 #1d8aa8}
 .pm button:active{transform:translateY(2px);box-shadow:none}
+.bet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bet button{height:42px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);font-weight:800;font-size:14px;color:var(--muted)}
+.bet button.on{color:#fff;border-color:var(--gold);background:rgba(242,184,75,.16)}
+.bet button.r.on{border-color:#ff6b62;background:linear-gradient(135deg,#e2504a,#a3273c);box-shadow:0 0 18px -4px #e2504a}
+.bet button.b.on{border-color:#cfc6e6;background:linear-gradient(135deg,#2a2236,#0c0912);box-shadow:0 0 18px -4px rgba(236,228,255,.5)}
+.bet button .s{font-size:15px}
+.bet button.r .s{color:#ff6b62}.bet button.r.on .s{color:#fff}
+.give{display:grid;gap:10px;text-align:center;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(242,184,75,.22),rgba(30,16,40,.92));border:1.5px solid var(--gold)}
+.give h3{margin:0;font-family:var(--display);font-size:18px;color:var(--gold)}
+.give p{margin:0;font-size:14px;color:var(--muted)}
+.give-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.give-list button{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);font-weight:800;font-size:14px}
+.give-list .hm-av{width:28px;height:28px;font-size:12px}
+.res .col{margin:4px 0 0;font-weight:800;font-size:14px}
+.res .col.ok{color:var(--gold)}.res .col.ko{color:#ff8a84}
 .deck{position:relative;width:48px;height:67px;--cw:48px}
 .deck .card{position:absolute;inset:0;border-width:2px}
 .deck .card:first-child{transform:translate(3px,4px)}
@@ -233,6 +248,8 @@ details.rules b{color:var(--gold)}
 .hm-mode:active{transform:scale(.98)}
 .hm-mode.classic{background:linear-gradient(135deg,#ff4f9a,#8f3bd1);box-shadow:0 14px 34px -12px var(--pink)}
 .hm-mode.express{background:linear-gradient(135deg,#1f9e6b,#0e5c4b);box-shadow:0 12px 30px -14px #1f9e6b}
+.hm-mode.rn{background:linear-gradient(135deg,#e2504a 0%,#7a1c3a 55%,#1a0f22 100%);box-shadow:0 12px 30px -14px #e2504a}
+.hm-mode.rn .hm-c:nth-child(1){animation:hop 2.8s ease-in-out infinite}
 .hm-txt{display:grid;gap:6px;min-width:0;position:relative;z-index:1}
 .hm-mode h2{margin:0;font-family:var(--display);font-size:24px;font-weight:400}
 .hm-mode p{margin:0;font-size:13px;line-height:1.4;opacity:.92;max-width:24ch}
@@ -444,17 +461,19 @@ const AV_COLS=['#ff4f9a','#4fd8ff','#f2b84b','#8f6bff','#5fd39a','#ff8a4f'];
 const MODES={
   classic:{name:'CLASSIQUE',tag:'Les vraies règles',hot:true,desc:'Chacun choisit la longueur de son wagon, de 5 à 10 cartes.',fixed:0},
   express:{name:'EXPRESS',tag:'Partie rapide',desc:'Un wagon de 5 cartes pour tout le monde. Parfait pour enchaîner.',fixed:5},
+  rn:{name:'ROUGE OU NOIR',tag:'Pari en plus',desc:'Comme le Classique, mais tu peux aussi parier sur la couleur de la carte piochée.',fixed:0,color:true},
 };
+const COLOR_N=2;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newStats=()=>({games:0,rounds:0,wagons:0,sips:0,fails:0,biggest:0,perfect:0,longest:0,players:{},hist:[]});
 
 /* --- profil : niveau, XP, titres, dos de cartes, succès (comme BLACKOUT) --- */
 const PHOTO_KEY='vagon:photo', MAX_LVL=25;
-const XP_GOOD=2, XP_WAGON=15, XP_PERFECT=10, XP_ROUND=5, XP_ACH=20;
+const XP_GOOD=2, XP_WAGON=15, XP_PERFECT=10, XP_ROUND=5, XP_ACH=20, XP_COLOR=3;
 const TITLES=[[1,'Sans billet'],[3,'Passager'],[5,'Habitué du quai'],[8,'Contrôleur'],[11,'Chef de gare'],[14,'Conducteur'],[18,'Machiniste'],[22,'Roi du rail'],[25,'Légende du Vagon']];
 const BACKS=[['std','Classique',1],['rose','Rose',2],['lagon','Lagon',4],['minuit','Minuit',6],['damier','Damier',9],['disco','Disco',12],['neon','Néon',16],['or','Or',20]];
-const newPStats=()=>({games:0,rounds:0,wagons:0,perfect:0,perfect10:0,good:0,fails:0,sips:0,longest:0});
+const newPStats=()=>({games:0,rounds:0,wagons:0,perfect:0,perfect10:0,good:0,fails:0,sips:0,longest:0,colors:0});
 const newProfile=()=>({name:'',named:false,color:0,xp:0,cb:'std',stats:{a:newPStats(),s:newPStats()},ach:{}});
 const ACH=[
   ['first','🚃','Premier voyage','Traverser ton premier wagon',t=>t.wagons,1],
@@ -467,6 +486,7 @@ const ACH=[
   ['g100','👀','Œil de lynx','100 bonnes réponses',t=>t.good,100],
   ['r10','🌙','Train de nuit','Jouer 10 manches',t=>t.rounds,10],
   ['f50','💥','Déraillé','Te tromper 50 fois',t=>t.fails,50],
+  ['c20','🃏','Croupier','Deviner 20 couleurs en Rouge ou noir',t=>t.colors,20],
 ];
 function levelOf(xp){let l=1,need=30;while(l<MAX_LVL&&xp>=need){xp-=need;l++;need=30+15*(l-1)}return {lvl:l,into:xp,need}}
 const myLevel=()=>levelOf(S.profile.xp).lvl;
@@ -535,21 +555,21 @@ function profileHTML(){
       ${photo?'<button class="small-btn" data-action="photoRemove">Retirer la photo</button>':''}</div>
     <div class="pcolors" role="group" aria-label="Couleur de l’avatar">${AV_COLS.map((c,i)=>`<button class="pcol${P.color===i?' on':''}" style="background:${c}" data-action="profColor" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${P.color===i}"></button>`).join('')}</div>
   </section>
-  <section><p class="label">Gagner de l’XP</p><div class="xp-rules"><span><b>+${XP_GOOD}</b> par bonne réponse</span><span><b>+${XP_WAGON}</b> par wagon traversé</span><span><b>+${XP_PERFECT}</b> s’il est sans faute</span><span><b>+${XP_ROUND}</b> par manche</span><span><b>+${XP_ACH}</b> par succès</span></div></section>
+  <section><p class="label">Gagner de l’XP</p><div class="xp-rules"><span><b>+${XP_GOOD}</b> par bonne réponse</span><span><b>+${XP_WAGON}</b> par wagon traversé</span><span><b>+${XP_PERFECT}</b> s’il est sans faute</span><span><b>+${XP_ROUND}</b> par manche</span><span><b>+${XP_COLOR}</b> par bonne couleur</span><span><b>+${XP_ACH}</b> par succès</span></div></section>
   ${miles.length?`<section><p class="label">Prochains paliers</p><div class="road">${miles.map(([l,b,tt])=>`<div class="step ${tierOf(l)}"><span class="step-l">Niv. ${l}</span><span class="step-r">${b?`<span class="rw"><span class="card back cb-${b[0]}" style="--cw:18px"></span>Dos « ${b[1]} »</span>`:''}${tt?`<span class="rw t">Titre « ${tt[1]} »</span>`:''}</span></div>`).join('')}</div></section>`:''}
   <section><p class="label">Dos de cartes</p><div class="backs">${BACKS.map(([id,name,lv])=>{const own=L.lvl>=lv,on=P.cb===id;
     return `<button class="bk${on?' on':''}${own?'':' lock'}" data-action="cb" data-v="${id}"${own?'':' aria-disabled="true"'} aria-pressed="${on}"><span class="card back cb-${id}" style="--cw:46px"></span><b>${name}</b><small>${on?'Équipé':own?'Choisir':'🔒 Niv. '+lv}</small></button>`}).join('')}</div></section>
   <section><p class="label">Succès · ${done}/${ACH.length}</p><div class="achs">${ACH.map(([id,ic,name,desc,get,goal])=>{const v=Math.min(get(t),goal),ok=!!P.ach[id];
     return `<div class="ach${ok?' done':''}"><span class="ach-med${ok?'':' lock'}">${ic}</span><span><span class="ach-t"><b>${name}</b><small>${ok?'Fait':`${v}/${goal}`}</small></span><p>${desc}</p><span class="ach-bar"><i style="width:${v/goal*100}%"></i></span></span></div>`}).join('')}</div></section>
   <section><p class="label">Mes statistiques</p><div class="seg st-tabs" role="group"><button class="${sb?'':'on'}" data-action="statTab" data-v="a" aria-pressed="${!sb}">🍺 Avec alcool</button><button class="${sb?'on':''}" data-action="statTab" data-v="s" aria-pressed="${sb}">🥤 Sans alcool</button></div>
-    <div class="pstats">${stat(x.games,'parties')}${stat(x.rounds,'manches')}${stat(x.wagons,'wagons traversés')}${stat(x.perfect,'sans faute')}${stat(x.good,'bonnes réponses')}${stat(x.fails,'essais ratés')}${stat(rate+' %','de réussite')}${stat(x.longest||'–','plus long wagon')}${stat(x.sips,sb?'points pris':'gorgées bues')}</div></section>
+    <div class="pstats">${stat(x.games,'parties')}${stat(x.rounds,'manches')}${stat(x.wagons,'wagons traversés')}${stat(x.perfect,'sans faute')}${stat(x.good,'bonnes réponses')}${stat(x.colors,'bonnes couleurs')}${stat(x.fails,'essais ratés')}${stat(rate+' %','de réussite')}${stat(x.longest||'–','plus long wagon')}${stat(x.sips,sb?'points pris':'gorgées bues')}</div></section>
   <section><p class="label">Titres</p><div class="titles">${TITLES.map(([l,tt])=>`<span class="ttl${L.lvl>=l?' on':''}">${tt}<small>Niv. ${l}</small></span>`).join('')}</div></section>
   <p class="note">Ton profil est enregistré sur ce téléphone. En partie, tu es toujours le joueur 1 avec ce pseudo, et c’est toi qui gagnes l’XP.</p>`;
 }
 
 
 const DEFAULT={tab:'play',screen:'home',sheet:null,univ:null,names:['',''],tie:'lose',ace:'high',vibe:true,mode:'classic',profile:null,
-  players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
+  players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
 let S=load();
 let busy=false, dealing=false, justDealt=false, flipAt=-1, sheetAnim=false, univOpen=false, editName=false, statTab=null, photo=null;
 try{photo=localStorage.getItem(PHOTO_KEY)}catch(e){}
@@ -629,6 +649,8 @@ const A={
     ST().games++;PS().games++;render();window.scrollTo({top:0})},
   lenSet(e){S.len=+e.dataset.v;render()},
   deal(){deal()},
+  bet(e){if(busy||S.result)return;const v=e.dataset.v||null;S.bet=S.bet===v?null:v;render()},
+  give(e){if(!S.give)return;const q=S.players[+e.dataset.i];if(!q)return;const n=S.give.n;q.sips+=n;ST().sips+=n;pstat(q.name).sips+=n;S.give=null;render();hsay(`${q.name} ${verb()} ${unit(n)}`);say(`${q.name} ${verb()} ${unit(n)}.`)},
   plus(){guess(1)},
   moins(){guess(-1)},
   retry(){S.pos=0;S.result=null;render();toast('Retour au début')},
@@ -647,14 +669,14 @@ document.addEventListener('keydown',e=>{
   if(e.target.matches('.prow input')&&e.key==='Enter'){e.preventDefault();A.addPlayer();return}
   if(e.target.id==='prof-name'&&e.key==='Enter'){e.preventDefault();A.profSave();return}
   if(e.key==='Escape'&&S.sheet){A.closeSheet();return}
-  if(S.screen==='play'&&!S.result&&!busy&&!S.sheet){if(e.key==='ArrowUp')guess(1);if(e.key==='ArrowDown')guess(-1)}
+  if(S.screen==='play'&&!S.result&&!S.give&&!busy&&!S.sheet){if(e.key==='ArrowUp')guess(1);if(e.key==='ArrowDown')guess(-1)}
 });
 function readNames(){if(!document.querySelector('.hm-sheet .players'))return;const ins=document.querySelectorAll('.hm-sheet .prow input');S.names=[meName(),...[...ins].map(i=>i.value.slice(0,20))];save()}
 function buzz(ms){if(S.vibe)try{navigator.vibrate?.(ms)}catch(e){}}
 
 /* --- partie --- */
 function deal(){
-  S.piles=draw(S.len).map(c=>[c]);S.seen=S.piles.map((_,i)=>i===0);S.pos=0;S.result=null;S.screen='play';P().tf=0;S.txp=0;
+  S.piles=draw(S.len).map(c=>[c]);S.seen=S.piles.map((_,i)=>i===0);S.pos=0;S.result=null;S.bet=null;S.give=null;S.screen='play';P().tf=0;S.txp=0;
   busy=true;dealing=true;justDealt=true;render();justDealt=false;
   setTimeout(()=>{const f=document.querySelector('.slot[data-i="0"] .flip');f&&f.classList.add('up');
     setTimeout(()=>{dealing=false;busy=false;render()},420)},380+S.len*70);
@@ -676,7 +698,7 @@ function fly(c,i,cb){
 function pstat(name){const t=ST().players;return t[name]||(t[name]={wagons:0,sips:0,fails:0,perfect:0})}
 
 function guess(dir){
-  if(busy||S.result||S.screen!=='play')return;
+  if(busy||S.result||S.give||S.screen!=='play')return;
   busy=true;
   document.querySelectorAll('.pm button').forEach(b=>b.disabled=true);
   const i=S.pos, pile=S.piles[i], cur=pile[pile.length-1], nx=draw(1)[0];
@@ -685,14 +707,22 @@ function guess(dir){
     const d=val(nx)-val(cur);
     const ok=d===0?S.tie==='pass':Math.sign(d)===dir;
     const p=P(), st=ST(), ps=pstat(p.name), me=S.cur===0, my=PS();
+    let col=null;
+    if(MODES[S.mode].color&&S.bet){
+      col=(S.bet==='r')===isRed(nx)?'ok':'ko';
+      if(col==='ok'){if(me){my.colors++;gainXP(XP_COLOR)}if(S.players.length>1)S.give={n:COLOR_N}}
+      else{p.sips+=COLOR_N;st.sips+=COLOR_N;ps.sips+=COLOR_N;if(me)my.sips+=COLOR_N}
+    }
+    S.bet=null;if(me&&col==='ok')achCheck();
+    const colTxt=col==='ok'?(S.players.length>1||sober()?' · Bonne couleur !':` · Bonne couleur : ${unit(COLOR_N)} à distribuer`):col==='ko'?` · Couleur ratée : +${unit(COLOR_N)}`:'';
     if(ok){
       if(me){my.good++;gainXP(XP_GOOD)}
       if(i===S.len-1){
-        p.done=true;S.result={type:'win'};
+        p.done=true;S.result={type:'win',col};
         st.wagons++;ps.wagons++;st.longest=Math.max(st.longest,S.len);if(!p.tf){st.perfect++;ps.perfect++}
         if(me){my.wagons++;my.longest=Math.max(my.longest,S.len);gainXP(XP_WAGON);if(!p.tf){my.perfect++;gainXP(XP_PERFECT);if(S.len===10)my.perfect10++}achCheck()}
         busy=false;render();confetti();buzz([40,60,40]);say(`${p.name} a traversé le wagon !`);return}
-      S.pos=i+1;toast(d===0?'Égalité, ça passe !':'Bien vu !');
+      S.pos=i+1;toast(d===0?'Égalité, ça passe !':'Bien vu !');if(colTxt&&!S.give)hsay(colTxt.slice(3));
       if(!S.seen[S.pos]){
         S.seen[S.pos]=true;flipAt=S.pos;render();
         setTimeout(()=>{const f=document.querySelector(`.slot[data-i="${S.pos}"] .flip`);f&&f.classList.add('up');
@@ -702,10 +732,11 @@ function guess(dir){
     }else{
       const n=i+1;p.sips+=n;p.fails++;p.tf++;
       st.sips+=n;st.fails++;st.biggest=Math.max(st.biggest,n);ps.sips+=n;ps.fails++;
-      if(me){my.fails++;my.sips+=n;achCheck()}
-      S.result={type:'miss',at:i,n,tie:d===0,cur,nx};
+      if(me){my.fails++;my.sips+=n}
+      S.result={type:'miss',at:i,n,tie:d===0,cur,nx,col};
       buzz(180);say(`Raté. ${p.name} ${verb()} ${unit(n)}.`);
     }
+    if(me)achCheck();
     busy=false;render();
   });
 }
@@ -759,6 +790,7 @@ function homeHTML(){
   <section class="hm-modes">
     ${mode('classic',fanHTML([['8','♦'],['back'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
     ${mode('express',fanHTML([['K','♠'],['Q','♥'],['back']]),'width:140px;height:140px;right:-40px;bottom:-70px')}
+    ${mode('rn',fanHTML([['A','♥'],['J','♠'],['back']]),'width:150px;height:150px;right:-30px;top:-70px')}
   </section>
   ${last?`<div class="hm-last"><span>${sober()?'👑':'🍻'}</span><div>Dernière manche : <b>${esc(last.top)}</b> ${sober()?`a gagné avec ${unit(last.v)}`:`a le plus bu, ${unit(last.v)}`}.</div></div>`:''}
   </div>`;
@@ -794,7 +826,7 @@ function rulesHTML(){
       <li>Mauvaise réponse : tu ${sober()?'prends des points':'bois'} selon la place de la carte, puis tu repars du début. Les cartes piochées restent posées.</li>
       <li>Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.</li></ol></section>
     <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Tu te trompes sur la carte numéro… tu ${sober()?'prends autant de points':'bois autant de gorgées'} :</p><div class="stake-grid">${stakes}</div></section>
-    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li></ul></section>
+    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} ${unit(COLOR_N)} à qui tu veux. Mauvaise couleur : tu ${sober()?'prends':'bois'} ${unit(COLOR_N)} de plus. Le pari est libre, tu peux jouer sans.</li></ul></section>
     <section class="panel"><h3>Les cartes</h3><p>Ordre : 2, 3 … 10, J, Q, K${S.ace==='low'?', l’As tout en bas':', A (l’As est la plus forte)'}. Carte égale : <b>${S.tie==='lose'?'perdu':'ça passe'}</b>. Tu peux changer ça dans les réglages.</p></section>
     ${sober()?'':'<p class="foot">À consommer avec modération. Buvez de l’eau entre les wagons.</p>'}
   </div>`;
@@ -829,7 +861,8 @@ function sheetHTML(){
     body=`<p>${m.desc}</p>
       <ul class="sum"><li><b>1</b><span>${m.fixed?`Ton wagon fait <strong>${m.fixed} cartes</strong>, la première est retournée.`:'Tu choisis ton wagon : <strong>5 à 10 cartes</strong>. La première est retournée.'}</span></li>
       <li><b>2</b><span>Plus ou moins ? On pioche une carte et on la pose sur celle du wagon.</span></li>
-      <li><b>3</b><span>Raté sur la carte n : ${sober()?'n points':'n gorgées'}, et retour au début.</span></li></ul>
+      <li><b>3</b><span>Raté sur la carte n : ${sober()?'n points':'n gorgées'}, et retour au début.</span></li>${m.color?`
+      <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(COLOR_N)}</strong>. Mauvaise : <strong>+${unit(COLOR_N)}</strong> pour toi.</span></li>`:''}</ul>
       <section class="panel"><p class="label">Réglages</p>
         <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
         <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div></section>
@@ -887,20 +920,26 @@ function playHTML(){
   const trains=[slots.slice(0,per),slots.slice(per)].filter(t=>t.length).map(t=>`<div class="train">${t.join('')}</div>`).join('');
   const deck=`<div class="deck" aria-label="Pioche : ${S.shoe.length} cartes"><div class="card back"></div><div class="card back"></div></div>`;
   let dock='';
-  if(S.result?.type==='miss'){
+  const colLine=c=>c==='ok'?`<p class="col ok">Bonne couleur${S.players.length>1?'':sober()?'':` : ${COLOR_N} gorgées à distribuer`} !</p>`:c==='ko'?`<p class="col ko">Couleur ratée : +${unit(COLOR_N)}</p>`:'';
+  if(S.give){
+    const others=S.players.map((q,j)=>[q,j]).filter(([,j])=>j!==S.cur);
+    dock=`<div class="give" role="dialog" aria-label="Bonne couleur"><h3>Bonne couleur&nbsp;!</h3><p>${sober()?`Tu donnes ${unit(S.give.n)} à qui`:`Tu distribues ${unit(S.give.n)} à qui`}&nbsp;?</p>
+      <div class="give-list">${others.map(([q,j])=>`<button data-action="give" data-i="${j}"><span class="hm-av" style="${j===0?myAvStyle():'background:'+avColor(j)}">${j===0&&photo?'':initial(q.name)}</span>${esc(q.name)}</button>`).join('')}</div></div>`;
+  }else if(S.result?.type==='miss'){
     const r=S.result, w=r.tie?'égal au':(val(r.nx)>val(r.cur)?'plus fort que le':'plus faible que le');
     dock=`<div class="res miss" role="status"><h3>Raté&nbsp;!</h3><p>Tu as pioché le <b>${cname(r.nx)}</b>, ${w} <b>${cname(r.cur)}</b>.</p>
-      <p class="big">${esc(p.name)} ${verb()} ${unit(r.n)}</p></div>
+      <p class="big">${esc(p.name)} ${verb()} ${unit(r.n)}</p>${colLine(r.col)}</div>
       <button class="primary" data-action="retry">Retour au début</button>`;
   }else if(win){
     const last=S.players.every((q,i)=>q.done||i===S.cur);
     dock=`<div class="res win" role="status"><h3>Wagon traversé&nbsp;!</h3><p>${p.tf?`Après ${plural(p.tf,'essai')} raté${p.tf>1?'s':''}`:'Du premier coup, sans faute'}.</p>
-      <p class="big">Total&nbsp;: ${unit(p.sips)}</p>${S.cur===0&&S.txp?`<p class="xp-gain">+${S.txp} XP pour ton profil</p>`:''}</div>
+      <p class="big">Total&nbsp;: ${unit(p.sips)}</p>${colLine(S.result.col)}${S.cur===0&&S.txp?`<p class="xp-gain">+${S.txp} XP pour ton profil</p>`:''}</div>
       <button class="primary" data-action="next">${last?'Voir le bilan':'Joueur suivant'}</button>`;
   }else{
     const pile=S.piles[S.pos], cur=pile[pile.length-1], wait=dealing||flipAt>=0;
     dock=`<div class="ask"><p class="q">${dealing?'Distribution…':`Plus ou moins que le <b>${cname(cur)}</b> ?`}</p>
       <p class="risk">${dealing?'&nbsp;':`Si tu te trompes : <b>${unit(S.pos+1)}</b> et retour au début`}</p></div>
+      ${MODES[S.mode].color?`<div class="bet" role="group" aria-label="Pari sur la couleur"><button class="${!S.bet?'on':''}" data-action="bet" data-v=""${wait?' disabled':''} aria-pressed="${!S.bet}">Sans pari</button><button class="r${S.bet==='r'?' on':''}" data-action="bet" data-v="r"${wait?' disabled':''} aria-pressed="${S.bet==='r'}"><span class="s">♥</span> Rouge</button><button class="b${S.bet==='b'?' on':''}" data-action="bet" data-v="b"${wait?' disabled':''} aria-pressed="${S.bet==='b'}"><span class="s">♠</span> Noir</button></div>`:''}
       <div class="pm"><button class="plus" data-action="plus"${wait?' disabled':''}><i>▲</i>Plus</button>${deck}<button class="moins" data-action="moins"${wait?' disabled':''}><i>▼</i>Moins</button></div>`;
   }
   return `${topbar()}
