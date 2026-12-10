@@ -524,7 +524,7 @@ details.rules b{color:var(--gold)}
 .prk.rk.me{border-color:var(--cyan)}
 .prk.rk.top{border-color:var(--gold)}
 .prk.gone{opacity:.45}
-.prk .you{font-style:normal;font-size:11px;font-weight:800;color:var(--cyan);margin-left:4px}
+.wt-h .you,.prk .you{font-style:normal;font-size:11px;font-weight:800;color:var(--cyan);margin-left:4px}
 .prk .pen{color:var(--pink)!important;font-weight:800!important}
 .rk-bar{display:block;height:4px;margin-top:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
 .rk-bar i{display:block;height:100%;background:var(--cyan);border-radius:4px}
@@ -581,6 +581,32 @@ button.end-c.on:disabled{opacity:1}
 .lob-mode{display:grid}
 .lob-mode .end-c{grid-template-columns:auto 1fr;column-gap:12px}
 .lob-mode .end-c .ec-ic{grid-row:span 3;font-size:30px}
+
+/* Marathon : regarder les wagons des autres */
+.watching{align-content:start}
+.watch{display:grid;gap:10px;--g:5px;--cw:min(40px,calc((min(100vw,500px) - 70px - (var(--n) - 1) * var(--g)) / var(--n)))}
+.wt{display:grid;gap:10px;padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.wt.me{border-color:rgba(79,216,255,.5)}
+.wt.done{opacity:.8}
+.wt.missing{border-color:var(--red);box-shadow:0 0 22px -8px var(--red)}
+.wt-h{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.wt-h .hm-av{margin:0;font-size:12px}
+.wt-h b{font-size:15px;min-width:0;overflow-wrap:anywhere}
+.wt-h small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.wt-tag{padding:4px 10px;border-radius:999px;font-family:var(--display);font-size:11px;background:rgba(255,255,255,.08);color:var(--muted);white-space:nowrap}
+.wt-tag.ok{background:rgba(95,211,154,.16);color:var(--win)}
+.wt-tag.miss{font-family:var(--body);font-weight:800;font-size:12px;background:rgba(226,80,74,.2);color:#ff8a84}
+.wt-felt{display:grid;gap:7px;justify-items:center;padding:10px 8px;border-radius:14px;background:radial-gradient(120% 140% at 50% 0%,rgba(20,64,59,.85),rgba(12,39,36,.8));border-bottom:2px solid var(--pink)}
+.wt-row{display:flex;gap:var(--g)}
+.wt-s{position:relative;display:block;width:var(--cw);height:calc(var(--cw)*1.4)}
+.wt-s .card{display:block;position:relative;z-index:1}
+.wt-s .card.back{border-width:2px}
+.wt-s .card.back::after{font-size:calc(var(--cw)*.36)}
+.wt-s.stk::before{content:"";position:absolute;inset:0;border-radius:calc(var(--cw)*.12);background:#d8d2c6;transform:translate(2px,2px)}
+.wt-s.ok .card:not(.back){box-shadow:0 0 0 2px var(--win)}
+.wt-s.cur .card{box-shadow:0 0 0 2px var(--gold),0 0 14px -2px var(--gold)}
+.wt-s.miss .card{box-shadow:0 0 0 2px var(--red),0 0 16px -2px var(--red)}
+@media (prefers-reduced-motion:reduce){.wt.missing{animation:none}}
 </style>
 </head>
 <body>
@@ -1186,7 +1212,10 @@ async function netHost(end){
   };
   go();
 }
-function netPlayer(id,info,host){return {id,name:String(info.name||'Joueur').slice(0,14)||'Joueur',col:clampN(info.col,0,AV_COLS.length-1),host:!!host,pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false,left:false}}
+const CARD_RE=/^(10|[2-9JQKA])[♠♥♦♣]$/;
+function cleanWagon(w,len){return Array.isArray(w)?w.slice(0,len).map(c=>typeof c==='string'&&CARD_RE.test(c)?c:''):[]}
+function cleanDepth(d,len){return Array.isArray(d)?d.slice(0,len).map(n=>clampN(n,1,60)):[]}
+function netPlayer(id,info,host){return {id,name:String(info.name||'Joueur').slice(0,14)||'Joueur',col:clampN(info.col,0,AV_COLS.length-1),host:!!host,pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false,left:false,w:[],dp:[],m:-1}}
 function hostRecv(conn,d){
   if(!NET||!NET.host||!d||typeof d!=='object')return;
   const r=NET.room;let p=r.players.find(x=>x.id===conn.peer);
@@ -1205,6 +1234,7 @@ function hostProg(p,d){
   const r=NET.room;if(r.phase!=='race'||p.left||d.round!==r.round)return;
   if(p.done)return;
   p.pos=clampN(d.pos,0,r.len);p.sips=clampN(d.sips,0,9999);p.fails=clampN(d.fails,0,9999);
+  p.w=cleanWagon(d.w,r.len);p.dp=cleanDepth(d.dp,r.len);p.m=d.m!=null?clampN(d.m,-1,r.len-1):-1;
   if(d.done&&p.pos>=r.len){p.done=true;p.rank=++r.done}
   hostCheckEnd(r);hostSet(r);
 }
@@ -1259,7 +1289,7 @@ async function netJoin(code){
 function cleanRoom(r){
   const len=clampN(r.len,MIN_LEN,MAX_LEN);
   return {code:cleanCode(r.code).padEnd(4,'?'),phase:['lobby','race','end'].includes(r.phase)?r.phase:'lobby',round:clampN(r.round,0,1e6),len,end:r.end==='first'?'first':'all',stake:clampN(r.stake,1,5),done:clampN(r.done,0,NET_MAX),
-    players:r.players.slice(0,NET_MAX).map(p=>({id:String(p&&p.id).slice(0,80),name:String(p&&p.name||'Joueur').slice(0,14),col:clampN(p&&p.col,0,AV_COLS.length-1),host:!!(p&&p.host),pos:clampN(p&&p.pos,0,len),sips:clampN(p&&p.sips,0,9999),fails:clampN(p&&p.fails,0,9999),done:!!(p&&p.done),rank:clampN(p&&p.rank,0,NET_MAX),pen:clampN(p&&p.pen,0,MAX_LEN),cs:!!(p&&p.cs),left:!!(p&&p.left)}))};
+    players:r.players.slice(0,NET_MAX).map(p=>({id:String(p&&p.id).slice(0,80),name:String(p&&p.name||'Joueur').slice(0,14),col:clampN(p&&p.col,0,AV_COLS.length-1),host:!!(p&&p.host),pos:clampN(p&&p.pos,0,len),sips:clampN(p&&p.sips,0,9999),fails:clampN(p&&p.fails,0,9999),done:!!(p&&p.done),rank:clampN(p&&p.rank,0,NET_MAX),pen:clampN(p&&p.pen,0,MAX_LEN),cs:!!(p&&p.cs),left:!!(p&&p.left),w:cleanWagon(p&&p.w,len),dp:cleanDepth(p&&p.dp,len),m:clampN(p&&p.m!=null?p.m:-1,-1,len-1)}))};
 }
 /* réception de l'état de la partie (hôte et invités) */
 function onRoom(r){
@@ -1305,7 +1335,8 @@ function netProg(){
   if(!NET||!NET.room||NET.room.phase!=='race')return;
   const p=P();if(!p)return;
   const win=S.result?.type==='win';
-  const d={t:'prog',round:NET.room.round,pos:win?S.len:S.pos,sips:p.sips,fails:p.fails,done:win};
+  const d={t:'prog',round:NET.room.round,pos:win?S.len:S.pos,sips:p.sips,fails:p.fails,done:win,
+    w:S.piles.map((pl,i)=>S.seen[i]&&!(dealing&&i===0)?cname(pl[pl.length-1]):''),dp:S.piles.map(pl=>pl.length),m:S.result?.type==='miss'?S.result.at:-1};
   const k=JSON.stringify(d);if(k===NET.lastProg)return;NET.lastProg=k;
   if(NET.host){const me=netMe();if(me)hostProg(me,d)}
   else try{NET.conn.send(d)}catch(e){}
@@ -1319,10 +1350,10 @@ Object.assign(A,{
   netSet(e){if(!NET||!NET.host||NET.room.phase!=='lobby')return;const r=NET.room,k=e.dataset.k,v=e.dataset.v;
     if(k==='len')r.len=clampN(v,MIN_LEN,MAX_LEN);else if(k==='end')r.end=v==='first'?'first':'all';else if(k==='stake')r.stake=clampN(v,1,5);hostSet(r)},
   netStart(){if(!NET||!NET.host)return;const r=NET.room;if(r.players.filter(p=>!p.left).length<2){hsay('Il faut au moins 2 joueurs');return}
-    r.players=r.players.filter(p=>!p.left);r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false}));
+    r.players=r.players.filter(p=>!p.left);r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false,w:[],dp:[],m:-1}));
     r.round++;r.done=0;r.phase='race';hostSet(r)},
   netAgain(){if(!NET||!NET.host)return;const r=NET.room;r.players=r.players.filter(p=>!p.left);
-    r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false}));r.phase='lobby';r.done=0;hostSet(r)},
+    r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false,w:[],dp:[],m:-1}));r.phase='lobby';r.done=0;hostSet(r)},
   netShare(){if(!NET)return;const url=location.origin+location.pathname+'?join='+NET.code;
     const txt=`Rejoins ma course sur LE VAGON avec le code ${NET.code}`;
     if(navigator.share)navigator.share({title:'LE VAGON',text:txt,url}).catch(()=>{});
@@ -1371,6 +1402,21 @@ function lobbyHTML(){
 function countHTML(){
   return `${onlineTopbar()}<div class="stage count"><p class="label">Tout le monde en même temps</p><div class="cd" aria-live="assertive">${cdN>0?cdN:'GO'}</div><p class="note">Wagon de ${S.len} cartes · le premier au bout gagne</p>${NET&&NET.room?`<p class="cd-rule">${endInfo(NET.room.end).ic} <b>${endInfo(NET.room.end).name}</b> : ${NET.room.end==='first'?`dès que quelqu’un finit, c’est fini. Les autres ${sober()?'prennent':'boivent'} 1 par carte restante.`:`tout le monde va au bout, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.`}</p>`:''}</div>`;
 }
+/* Marathon : une fois ton wagon fini, tu regardes celui des autres en direct */
+function watchHTML(r){
+  const per=r.len<=5?r.len:Math.ceil(r.len/2);
+  const l=r.players.filter(p=>!p.left).slice().sort((a,b)=>(a.done-b.done)||(a.done?a.rank-b.rank:b.pos-a.pos));
+  return `<p class="label" style="margin:2px 0 -4px">Les wagons en direct</p><section class="watch" style="--n:${per}">${l.map(p=>{
+    const me=p.id===NET.id, miss=!p.done&&p.m>=0;
+    const slots=Array.from({length:r.len},(_,i)=>{const c=p.w[i], up=p.done||!!c;
+      const cls=['wt-s',up?'':'down',p.done||i<p.pos?'ok':'',!p.done&&i===p.pos&&!miss?'cur':'',miss&&i===p.m?'miss':'',(p.dp[i]||1)>1?'stk':''].filter(Boolean).join(' ');
+      if(!c)return `<span class="${cls}"><span class="card back"></span></span>`;
+      const [,rk,su]=c.match(/^(10|.)(.)$/);return `<span class="${cls}">${cardFace({r:rk,s:su})}</span>`});
+    const rows=[slots.slice(0,per),slots.slice(per)].filter(x=>x.length).map(x=>`<div class="wt-row">${x.join('')}</div>`).join('');
+    const tag=p.done?`<span class="wt-tag ok">${p.rank===1?'🏁 1ᵉʳ':p.rank+'ᵉ'}</span>`:miss?`<span class="wt-tag miss">Raté ! +${unit(r.stake)}</span>`:'';
+    return `<div class="wt${p.done?' done':''}${miss?' missing':''}${me?' me':''}"><div class="wt-h">${netAv(p,30)}<b>${esc(p.name)}${me?' <span class="you">toi</span>':''}<small>${p.done?'wagon fini':`carte ${Math.min(p.pos+1,r.len)} sur ${r.len}`} · ${unit(p.sips)}</small></b>${tag}</div>
+      ${p.done&&!me?'':`<div class="wt-felt">${rows}</div>`}</div>`}).join('')}</section>`;
+}
 function raceHTML(){
   const r=NET&&NET.room;if(!r)return homeHTML();
   const end=r.phase==='end', list=raceRank(r), me=list.find(p=>p.id===NET.id);
@@ -1380,8 +1426,9 @@ function raceHTML(){
     return `<div class="prk rk${end&&p.place===1?' top':''}${p.id===NET.id?' me':''}${p.left?' gone':''}"><span class="n">${p.done?p.rank:'–'}</span>${netAv(p,30)}<b>${esc(p.name)}${p.id===NET.id?' <em class="you">toi</em>':''}<small>${p.left?'a quitté':p.done?'wagon fini':`${p.pos}/${r.len} cartes`}</small>${pen}<span class="rk-bar"><i style="width:${(p.done?1:p.pos/r.len)*100}%"></i></span></b><span class="v">${p.tot} <small>${unitW(p.tot)}</small></span></div>`}).join('');
   const dock=end?(NET.host?`<button class="primary" data-action="netAgain">Revanche</button><button class="secondary" data-action="netQuit">Quitter la partie</button>`:`<p class="lob-wait"><span class="dot"></span>L’hôte peut lancer une revanche…</p><button class="secondary" data-action="netQuit">Quitter la partie</button>`)
     :`<button class="secondary" data-action="quit">Quitter la course</button>`;
+  const watch=!end&&me&&me.done;
   return `${onlineTopbar().replace(/<div class="racebar"[\s\S]*<\/div>$/,'')}
-  <div class="stage"><div class="end-h">${head}</div><section class="podium">${rows}</section></div>
+  <div class="stage${watch?' watching':''}"><div class="end-h">${head}</div>${watch?watchHTML(r):`<section class="podium">${rows}</section>`}</div>
   <div class="dock btns">${dock}</div>`;
 }
 const onGh=()=>/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
