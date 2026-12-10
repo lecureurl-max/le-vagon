@@ -1329,7 +1329,8 @@ function onlineSheet(){
     <button class="primary" data-action="netHost"${netBusy?' disabled':''}>${netBusy&&!joinCode?'Connexion…':'Créer une partie'}</button>
     <div class="or"><span>ou rejoins tes potes</span></div>
     <div class="join"><input class="txt" id="join-code" value="${esc(joinCode)}" placeholder="CODE" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la partie" enterkeyhint="go"><button class="secondary" data-action="netJoin"${netBusy?' disabled':''}>${netBusy&&joinCode?'Connexion…':'Rejoindre'}</button></div>
-    <p class="note">Il faut internet sur chaque téléphone. Ton pseudo : <b>${esc(meName())}</b>.</p>`;
+    <p class="note">Il faut internet sur chaque téléphone. Ton pseudo : <b>${esc(meName())}</b>.</p>
+    ${/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'':'<p class="note">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}`;
   return {title:'En ligne',body,cta:''};
 }
 
