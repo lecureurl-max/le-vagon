@@ -548,6 +548,39 @@ details.rules b{color:var(--gold)}
 .on-step i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(79,216,255,.14);color:var(--cyan);font-family:var(--display);font-size:13px}
 .on-step b{color:var(--ink)}
 .on-warn{margin:0;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.4;color:#ffd9a0;background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.35)}
+
+/* les deux fins de course en ligne */
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.end-c{--c:var(--win);position:relative;display:grid;align-content:start;gap:8px;padding:14px 12px;border-radius:18px;text-align:left;color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(14,8,30,.55));border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.end-c.first{--c:var(--pink)}
+.end-c .ec-ic{font-size:26px;line-height:1}
+.end-c h4{margin:0;font-weight:900;font-size:16px;line-height:1.15;color:var(--c)}
+.end-c ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.end-c li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.end-c li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.end-c li b,.end-c li strong,.end-c .ec-ex strong{color:var(--ink);font-weight:800}
+.end-c .ec-ex{margin:0;padding:7px 9px;border-radius:10px;font-size:11.5px;line-height:1.35;background:rgba(0,0,0,.25);color:var(--ink)}
+button.end-c{cursor:pointer;transition:transform .12s,box-shadow .2s}
+button.end-c:active{transform:scale(.97)}
+button.end-c.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 10px 26px -12px var(--c)}
+button.end-c.on::after{content:"✓";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#14101e;font-weight:900;font-size:13px}
+button.end-c:not(.on){opacity:.78}
+button.end-c:disabled{cursor:default}
+button.end-c.on:disabled{opacity:1}
+.ends-common{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+.ends-common b{color:var(--ink)}
+.cd-rule{margin:0;max-width:320px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:13.5px;line-height:1.4}
+.cd-rule b{color:var(--gold)}
+@media (max-width:350px){.ends{grid-template-columns:1fr}}
+
+.hm-mode.marathon{background:linear-gradient(135deg,#f2b84b 0%,#1f9e6b 60%,#0e5c4b 100%);box-shadow:0 12px 30px -14px #f2b84b}
+.hm-mode.sprint{background:linear-gradient(135deg,#4fd8ff 0%,#3b5bdb 50%,#8f6bff 100%);box-shadow:0 12px 30px -14px var(--cyan)}
+.hm-mode.sprint .hm-tag{background:rgba(5,20,40,.45);color:#fff}
+.hm-mode.marathon .hm-c:nth-child(1),.hm-mode.sprint .hm-c:nth-child(3){animation:hop 2.4s ease-in-out infinite}
+.on-join .on-ic2{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font:900 20px Manrope,sans-serif;color:#fff;background:linear-gradient(150deg,#4fb8ff,#3b4fd1);box-shadow:0 8px 20px -10px #4fb8ff}
+.lob-mode{display:grid}
+.lob-mode .end-c{grid-template-columns:auto 1fr;column-gap:12px}
+.lob-mode .end-c .ec-ic{grid-row:span 3;font-size:30px}
 </style>
 </head>
 <body>
@@ -564,9 +597,14 @@ const MODES={
   classic:{name:'CLASSIQUE',tag:'Les vraies règles',hot:true,desc:'Chacun choisit la longueur de son wagon, de 5 à 10 cartes.',fixed:0},
   express:{name:'EXPRESS',tag:'Partie rapide',desc:'Un wagon de 5 cartes pour tout le monde. Parfait pour enchaîner.',fixed:5},
   online:{name:'EN LIGNE',tag:'Course',desc:'Chacun sur son téléphone. Le premier qui finit son wagon gagne.',fixed:0,online:true,hidden:true},
+  marathon:{name:'MARATHON',tag:'Tout le monde au bout',hot:true,online:true,end:'all',
+    get desc(){return `Chacun finit son wagon. Le premier gagne, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.`}},
+  sprint:{name:'SPRINT',tag:'Le 1ᵉʳ arrête tout',online:true,end:'first',
+    get desc(){return `Dès que quelqu’un finit, c’est fini. Les autres ${sober()?'prennent':'boivent'} leurs cartes restantes.`}},
   rn:{name:'ROUGE OU NOIR',tag:'Pari en plus',desc:'Comme le Classique, mais tu peux aussi parier sur la couleur de la carte piochée.',fixed:0,color:true},
 };
 const NUMS=[1,2,3,4,5];
+const onlineModeMeta=()=>['2 à 8 téléphones',`${MIN_LEN} à ${MAX_LEN} cartes`,`${unit(stake())} / raté`];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newStats=()=>({games:0,rounds:0,wagons:0,sips:0,fails:0,biggest:0,perfect:0,longest:0,players:{},hist:[]});
@@ -673,7 +711,7 @@ function profileHTML(){
 
 
 const DEFAULT={tab:'play',screen:'home',sheet:null,univ:null,names:['',''],tie:'lose',ace:'high',vibe:true,mode:'classic',profile:null,
-  where:'local',players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
+  where:'local',olen:'6',players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
 let S=load();
 let busy=false, dealing=false, justDealt=false, flipAt=-1, sheetAnim=false, univOpen=false, editName=false, statTab=null, photo=null;
 try{photo=localStorage.getItem(PHOTO_KEY)}catch(e){}
@@ -882,12 +920,13 @@ function tabbar(){
   return `<div class="hm-spacer"></div><div class="hm-tabbar"><nav aria-label="Navigation">${t.map(([k,l,ic])=>`<button class="hm-tb${S.tab===k?' on':''}" data-action="tab" data-v="${k}"${S.tab===k?' aria-current="page"':''}>${ic}<span>${l}</span></button>`).join('')}</nav></div>`;
 }
 
+function modeCard(k,fan,blob){const m=MODES[k];return `<button class="hm-mode ${k}" data-action="sheet" data-v="mode-${k}"><span class="hm-blob" style="${blob}"></span>
+      <span class="hm-txt"><span class="hm-tag${m.hot?' hot':''}">${m.tag}</span><h2>${m.name}</h2><p>${m.desc}</p><span class="hm-meta">${m.online?onlineModeMeta().map(x=>`<span>${x}</span>`).join(''):`<span>1 à ${MAX_PLAYERS} joueurs</span><span>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</span><span>${unit(stake())} / raté</span>`}</span></span>${fan}</button>`}
 function homeHTML(){
   const names=cleanNames(), n=names.length;
   const avs=names.slice(0,3).map((nm,i)=>i===0?`<span class="hm-av" style="${myAvStyle()}">${photo?'':initial(nm)}</span>`:`<span class="hm-av" style="background:${avColor(i)}">${initial(nm)}</span>`).join('')+(n>3?`<span class="hm-av more">+${n-3}</span>`:'');
   const last=ST().hist[0];
-  const mode=(k,fan,blob)=>{const m=MODES[k];return `<button class="hm-mode ${k}" data-action="sheet" data-v="mode-${k}"><span class="hm-blob" style="${blob}"></span>
-      <span class="hm-txt"><span class="hm-tag${m.hot?' hot':''}">${m.tag}</span><h2>${m.name}</h2><p>${m.desc}</p><span class="hm-meta">${m.online?'<span>2 à 8 téléphones</span><span>Course</span><span>Code à 4 lettres</span>':`<span>1 à ${MAX_PLAYERS} joueurs</span><span>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</span><span>${unit(stake())} / raté</span>`}</span></span>${fan}</button>`};
+  const mode=modeCard;
   const L=levelOf(S.profile.xp);
   return `<div class="home">
   <div class="hm-top"><div class="hm-right"><button class="hm-me" data-action="tab" data-v="profile" aria-label="Ton profil, niveau ${L.lvl}">${avatarHTML(42)}<span class="hm-who"><b>${esc(meName())}</b><small>Niv. ${L.lvl} · ${titleOf(L.lvl)}</small></span></button><button class="hm-ibtn" data-action="sheet" data-v="settings" aria-label="Réglages">${ICON.gear}</button></div></div>
@@ -936,7 +975,7 @@ function rulesHTML(){
       <li>Mauvaise réponse : tu ${sober()?'prends':'bois'} le nombre de ${sober()?'points':'gorgées'} choisi, puis tu repars du début. Les cartes piochées restent posées.</li>
       <li>Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.</li></ol></section>
     <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Avant de jouer, vous choisissez combien coûte un raté : <b>1 à 5 ${sober()?'points':'gorgées'}</b>, dans chaque mode. En ce moment : <b style="color:var(--pink)">${unit(stake())}</b> par raté${S.colorN?`, et <b style="color:var(--gold)">${unit(colN())}</b> pour le pari couleur`:''}.</p></section>
-    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>En ligne</b> : chacun joue sur son téléphone, en même temps, avec le même nombre de cartes. Le premier qui finit son wagon gagne. Au choix : tout le monde va jusqu’au bout et le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}, ou la course s’arrête dès le premier arrivé et les autres ${sober()?'prennent':'boivent'} 1 par carte qu’il leur restait.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
+    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>En ligne · Marathon</b> : chacun sur son téléphone, en même temps, même nombre de cartes. Tout le monde va au bout : le premier gagne, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.</li><li><b>En ligne · Sprint</b> : pareil, mais dès que quelqu’un finit, la course s’arrête. Les autres ${sober()?'prennent':'boivent'} 1 par carte qu’il leur restait.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
     <section class="panel"><h3>Les cartes</h3><p>Ordre : 2, 3 … 10, J, Q, K${S.ace==='low'?', l’As tout en bas':', A (l’As est la plus forte)'}. Carte égale : <b>${S.tie==='lose'?'perdu':'ça passe'}</b>. Tu peux changer ça dans les réglages.</p></section>
     ${sober()?'':'<p class="foot">À consommer avec modération. Buvez de l’eau entre les wagons.</p>'}
   </div>`;
@@ -970,6 +1009,8 @@ function sheetHTML(){
     body=`<p>Dans l’ordre où vous allez jouer. Tu es toujours le joueur 1.</p><div class="players"><div class="prow me"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="me-name"><b>${esc(meName())}</b><small>C’est toi · niveau ${myLevel()}</small></span><button class="small-btn" data-action="tab" data-v="profile">Profil</button></div>${S.names.slice(1).map((n,j)=>{const i=j+1;return `<div class="prow"><span class="hm-av" style="background:${avColor(i)}">${n.trim()?initial(n):i+1}</span><input value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="20" aria-label="Nom du joueur ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-action="delPlayer" data-i="${i}" aria-label="Retirer ce joueur">×</button></div>`}).join('')}
       ${S.names.length<MAX_PLAYERS?`<button class="add" data-action="addPlayer">+ Ajouter un joueur</button>`:''}</div>`;
     cta=`<button class="primary" data-action="closeSheet">Valider</button>`;
+  }else if(S.sheet==='mode-marathon'||S.sheet==='mode-sprint'){
+    ({title,body,cta}=raceSheet(S.sheet.slice(5)));
   }else if(S.sheet==='join'){
     ({title,body,cta}=joinSheet());
   }else if(S.sheet.startsWith('mode-')){
@@ -1119,7 +1160,7 @@ function netFail(msg){netBusy=false;if(NET){try{NET.peer.destroy()}catch(e){}}NE
 function netLeave(){if(NET){const n=NET;NET=null;try{n.peer.destroy()}catch(e){}}clearInterval(cdTimer);netBusy=false}
 function meInfo(){return {name:meName().slice(0,14),col:S.profile.color|0}}
 
-async function netHost(){
+async function netHost(end){
   if(netBusy)return;netBusy=true;render();
   try{await loadPeer()}catch(e){return netFail('Impossible de charger le mode en ligne')}
   let tries=0;
@@ -1128,7 +1169,7 @@ async function netHost(){
     const to=setTimeout(()=>{try{peer.destroy()}catch(e){}netFail('Pas de connexion. Vérifie ton internet.')},12000);
     peer.on('open',id=>{clearTimeout(to);netBusy=false;
       NET={host:true,peer,id,code,conns:new Map(),room:null,recorded:-1,lastProg:''};
-      const r={code,phase:'lobby',round:0,len:6,end:'all',stake:stake(),done:0,players:[]};
+      const r={code,phase:'lobby',round:0,len:clampN(S.olen,MIN_LEN,MAX_LEN),end:end==='first'?'first':'all',stake:stake(),done:0,players:[]};
       r.players.push(netPlayer(id,meInfo(),true));
       S.sheet=null;S.mode='online';S.screen='lobby';hostSet(r);window.scrollTo({top:0});
     });
@@ -1273,7 +1314,7 @@ function netProg(){
 /* --- actions en ligne --- */
 Object.assign(A,{
   where(e){S.where=e.dataset.v==='online'?'online':'local';render()},
-  netHost(){netHost()},
+  netHost(e){netHost(e&&e.dataset?e.dataset.v:'all')},
   netJoin(){const i=$('#join-code');netJoin(i?i.value:joinCode)},
   netSet(e){if(!NET||!NET.host||NET.room.phase!=='lobby')return;const r=NET.room,k=e.dataset.k,v=e.dataset.v;
     if(k==='len')r.len=clampN(v,MIN_LEN,MAX_LEN);else if(k==='end')r.end=v==='first'?'first':'all';else if(k==='stake')r.stake=clampN(v,1,5);hostSet(r)},
@@ -1298,7 +1339,7 @@ function netAv(p,size=34){const me=NET&&p.id===NET.id, i=NET&&NET.room?Math.max(
 function codeCards(code){return `<div class="code-cards" aria-label="Code ${code}">${code.split('').map((c,i)=>`<span class="card code-c" style="--i:${i}">${c}</span>`).join('')}</div>`}
 function onlineTopbar(){
   const r=NET&&NET.room;
-  return `<div class="topbar">${WM}<span class="note" style="margin:0">En ligne${r?' · '+r.code:''}</span><button class="small-btn" data-action="quit">Quitter</button></div>
+  return `<div class="topbar">${WM}<span class="note" style="margin:0">${r?(r.end==='first'?'Sprint':'Marathon')+' · '+r.code:'En ligne'}</span><button class="small-btn" data-action="quit">Quitter</button></div>
   ${r&&r.phase!=='lobby'?`<div class="racebar" id="racebar">${racebarInner()}</div>`:''}`;
 }
 function racebarInner(){
@@ -1320,15 +1361,15 @@ function lobbyHTML(){
       ${n<2?'<p class="note" style="margin:4px 0 0">En attente d’au moins un autre joueur…</p>':''}</div></section>
     <section class="panel"><p class="label">Course${host?'':' · réglée par l’hôte'}</p>
       <div class="row stack"><span>Cartes dans le wagon</span>${segN('len',lens,r.len).replace('class="seg"','class="seg six"')}</div>
-      <div class="row stack"><span>Fin de la course</span>${segN('end',[['all','Jusqu’au bout'],['first','Le 1ᵉʳ arrête tout']],r.end).replace('class="seg"','class="seg two"')}
-        <small class="lob-why">${r.end==='all'?`Tout le monde finit son wagon. Le dernier ${sober()?`prend <b>+${CS_PTS} points</b>`:'boit un <b>cul-sec</b>'}.`:`Dès que le premier finit, c’est fini : les autres ${sober()?'prennent':'boivent'} <b>1 ${sober()?'point':'gorgée'} par carte</b> qu’il leur restait.`}</small></div>
+      <div class="row stack"><span>Mode</span><div class="lob-mode">${endCard(r.end)}</div>
+        <p class="ends-common"><b>Le premier au bout gagne</b> · chaque raté = <b>${unit(r.stake)}</b> + retour au début.</p></div>
       <div class="row stack"><span>${sober()?'Points':'Gorgées'} par raté</span>${segN('stake',NUMS.map(v=>[v,v]),r.stake)}</div>
     </section>
   </div>
   <div class="dock">${host?`<button class="primary" data-action="netStart"${n<2?' disabled':''}>${n<2?'En attente de joueurs':'Lancer la course'}</button>`:`<p class="lob-wait"><span class="dot"></span>En attente de l’hôte…</p>`}</div>`;
 }
 function countHTML(){
-  return `${onlineTopbar()}<div class="stage count"><p class="label">Tout le monde en même temps</p><div class="cd" aria-live="assertive">${cdN>0?cdN:'GO'}</div><p class="note">Wagon de ${S.len} cartes · le premier au bout gagne</p></div>`;
+  return `${onlineTopbar()}<div class="stage count"><p class="label">Tout le monde en même temps</p><div class="cd" aria-live="assertive">${cdN>0?cdN:'GO'}</div><p class="note">Wagon de ${S.len} cartes · le premier au bout gagne</p>${NET&&NET.room?`<p class="cd-rule">${endInfo(NET.room.end).ic} <b>${endInfo(NET.room.end).name}</b> : ${NET.room.end==='first'?`dès que quelqu’un finit, c’est fini. Les autres ${sober()?'prennent':'boivent'} 1 par carte restante.`:`tout le monde va au bout, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.`}</p>`:''}</div>`;
 }
 function raceHTML(){
   const r=NET&&NET.room;if(!r)return homeHTML();
@@ -1344,19 +1385,46 @@ function raceHTML(){
   <div class="dock btns">${dock}</div>`;
 }
 const onGh=()=>/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+/* les deux fins de course, bien expliquées (page En ligne, salon, compte à rebours) */
+function endInfo(k,len){
+  const u=sober()?'point':'gorgée', b=sober()?'prennent':'boivent';
+  return k==='first'
+    ?{ic:'⚡',name:'Sprint · le 1ᵉʳ arrête tout',li:[`<strong>Dès que quelqu’un finit son wagon</strong>, la course s’arrête pour tout le monde.`,`Les autres ${b} <strong>1 ${u} par carte</strong> qu’il leur restait.`],
+      ex:`Ex. : il te restait 3 cartes → <strong>+3 ${u}s</strong>.`}
+    :{ic:'🏁',name:'Marathon · tout le monde au bout',li:[`<strong>Tout le monde finit son wagon</strong>, même après le premier.`,`On fait un classement : 1ᵉʳ, 2ᵉ, 3ᵉ…`,`Le dernier ${sober()?`prend <strong>+${CS_PTS} points</strong>`:'boit un <strong>cul-sec</strong>'}.`],
+      ex:sober()?`Le dernier arrivé : <strong>+${CS_PTS} points</strong>.`:'Le dernier arrivé : <strong>cul-sec 🍺</strong>.'};
+}
+function endCard(k){const e=endInfo(k);return `<div class="end-c ${k}"><span class="ec-ic" aria-hidden="true">${e.ic}</span><h4>${e.name}</h4><ul>${e.li.map(l=>`<li>${l}</li>`).join('')}</ul><p class="ec-ex">${e.ex}</p></div>`}
+function endCards(sel,host){
+  return `<div class="ends" role="group" aria-label="Fin de la course">${['all','first'].map(k=>{const e=endInfo(k);
+    const inner=`<span class="ec-ic" aria-hidden="true">${e.ic}</span><h4>${e.name}</h4><ul>${e.li.map(l=>`<li>${l}</li>`).join('')}</ul><p class="ec-ex">${e.ex}</p>`;
+    return sel===undefined?`<div class="end-c ${k}">${inner}</div>`
+      :`<button class="end-c ${k}${sel===k?' on':''}" data-action="netSet" data-k="end" data-v="${k}"${host?'':' disabled'} aria-pressed="${sel===k}">${inner}</button>`}).join('')}</div>`;
+}
 function onlinePanel(){
-  return `<section class="on-acts">
-    <button class="on-act host" data-action="netHost"${netBusy?' disabled':''}><span class="on-ic">＋</span><b>${netBusy&&!joinCode?'Connexion…':'Créer une partie'}</b><small>Tu reçois un code à partager</small></button>
-    <button class="on-act join" data-action="sheet" data-v="join"${netBusy?' disabled':''}><span class="on-ic">#</span><b>${netBusy&&joinCode?'Connexion…':'Rejoindre'}</b><small>Avec le code de l’hôte</small></button>
-  </section>
+  return `<section class="hm-players on-join" aria-label="Rejoindre"><span class="on-ic2" aria-hidden="true">#</span>
+    <div class="hm-ptxt"><b>Rejoindre une partie</b><small>Avec le code à 4 lettres de l’hôte</small></div>
+    <button class="hm-edit" data-action="sheet" data-v="join"${netBusy?' disabled':''}>${netBusy&&joinCode?'…':'Rejoindre'}</button></section>
   ${onGh()?'':'<p class="on-warn">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}
-  <section class="panel on-how"><p class="label">La course</p>
-    <div class="on-step"><i>1</i><span>Un joueur crée la partie et donne le <b>code à 4 lettres</b>. Les autres le rejoignent, chacun sur son téléphone.</span></div>
-    <div class="on-step"><i>2</i><span>Tout le monde a un wagon du même nombre de cartes. Au top départ, vous jouez <b>en même temps</b>.</span></div>
-    <div class="on-step"><i>3</i><span><b>Le premier qui finit son wagon gagne.</b> Les ratés font ${sober()?'prendre des points':'boire'} comme d’habitude.</span></div>
-    <div class="on-step"><i>4</i><span>Fin au choix : tout le monde va jusqu’au bout et le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}, ou le 1ᵉʳ arrivé arrête tout.</span></div>
+  <p class="label" style="margin:4px 0 -4px">Ou crée une course</p>
+  <section class="hm-modes">
+    ${modeCard('marathon',fanHTML([['10','♥'],['back'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
+    ${modeCard('sprint',fanHTML([['back'],['3','♠'],['back']]),'width:150px;height:150px;right:-40px;bottom:-60px')}
   </section>
-  <p class="on-note">Chacun joue sur son téléphone · 2 à ${NET_MAX} joueurs · ton pseudo : ${esc(meName())}</p>`;
+  <p class="on-note">Chacun joue sur son téléphone, en même temps · le premier au bout gagne · ton pseudo : ${esc(meName())}</p>`;
+}
+function raceSheet(k){
+  const m=MODES[k], e=endInfo(m.end), lens=[];for(let n=MIN_LEN;n<=MAX_LEN;n++)lens.push([String(n),String(n)]);
+  const body=`<p>${m.desc}</p>
+    <ul class="sum"><li><b>1</b><span>Tu crées la partie et tu reçois un <strong>code à 4 lettres</strong>. Tes potes le rejoignent, chacun sur son téléphone (2 à ${NET_MAX}).</span></li>
+    <li><b>2</b><span>Tout le monde a un wagon du même nombre de cartes. Au top départ, vous jouez <strong>en même temps</strong>. Raté : <strong>${unit(stake())}</strong> et retour au début.</span></li>
+    <li><b>3</b><span>${e.li.join(' ')}</span></li>
+    <li><b>!</b><span>${e.ex}</span></li></ul>
+    <section class="panel"><p class="label">Réglages</p>
+      <div class="row stack"><span>Cartes dans le wagon</span>${seg('olen',lens).replace('class="seg"','class="seg six"')}</div>
+      ${stakeRows(false)}</section>`;
+  return {title:m.name,body,cta:`<button class="primary" data-action="netHost" data-v="${m.end}"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Créer la partie'}</button>`};
 }
 function joinSheet(){
   const body=`<p>Entre le code à 4 lettres que l’hôte t’a donné.</p>
