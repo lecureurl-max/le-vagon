@@ -480,10 +480,10 @@ details.rules b{color:var(--gold)}
 .hm-mode.online .hm-c:nth-child(3){animation:hop 2.2s ease-in-out infinite}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:700;margin:4px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.join-row{display:grid;gap:8px}
 .hm-sheet-body>*{min-width:0}
-.join .txt{text-align:center;font-family:var(--display);font-size:22px;letter-spacing:.3em;text-transform:uppercase;padding:10px 8px}
-.join .secondary{width:auto;padding:0 18px}
+.join-row .txt{text-align:center;font-family:var(--display);font-size:22px;letter-spacing:.3em;text-transform:uppercase;padding:10px 8px}
+.join-row .secondary{width:auto;padding:0 18px}
 .lobby{align-content:start;gap:14px}
 .lob-head{display:grid;justify-items:center;gap:10px;text-align:center}
 .lob-head .label{margin:0}
@@ -530,6 +530,24 @@ details.rules b{color:var(--gold)}
 .rk-bar i{display:block;height:100%;background:var(--cyan);border-radius:4px}
 .prk.top .rk-bar i{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.cd,.code-c,.dot{animation:none}}
+
+/* Jouer : sur ce téléphone / en ligne (comme BLACKOUT) */
+.hm-where{display:grid;grid-template-columns:1fr 1fr;width:100%;box-sizing:border-box;padding:4px;gap:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.hm-where button{padding:10px 8px;border:0;font-size:14px}
+.on-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.on-act{--c1:#ff6aae;--c2:#b0359a;position:relative;display:grid;justify-items:start;gap:3px;padding:14px;border-radius:20px;border:0;text-align:left;color:#fff;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 14px 30px -16px var(--c1),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .12s}
+.on-act:active{transform:scale(.97)}
+.on-act.join{--c1:#4fb8ff;--c2:#3b4fd1}
+.on-act b{font-family:var(--display);font-weight:400;font-size:16px;line-height:1.1}
+.on-act small{font-size:11.5px;font-weight:600;opacity:.85}
+.on-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;background:rgba(255,255,255,.22);font:900 20px Manrope,sans-serif}
+.on-note{margin:0;text-align:center;font-size:11.5px;color:var(--muted)}
+.on-how{display:grid;gap:10px}
+.on-how .label{margin:0}
+.on-step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.4}
+.on-step i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(79,216,255,.14);color:var(--cyan);font-family:var(--display);font-size:13px}
+.on-step b{color:var(--ink)}
+.on-warn{margin:0;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.4;color:#ffd9a0;background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.35)}
 </style>
 </head>
 <body>
@@ -545,7 +563,7 @@ const AV_COLS=['#ff4f9a','#4fd8ff','#f2b84b','#8f6bff','#5fd39a','#ff8a4f'];
 const MODES={
   classic:{name:'CLASSIQUE',tag:'Les vraies règles',hot:true,desc:'Chacun choisit la longueur de son wagon, de 5 à 10 cartes.',fixed:0},
   express:{name:'EXPRESS',tag:'Partie rapide',desc:'Un wagon de 5 cartes pour tout le monde. Parfait pour enchaîner.',fixed:5},
-  online:{name:'EN LIGNE',tag:'Course',desc:'Chacun sur son téléphone. Le premier qui finit son wagon gagne.',fixed:0,online:true},
+  online:{name:'EN LIGNE',tag:'Course',desc:'Chacun sur son téléphone. Le premier qui finit son wagon gagne.',fixed:0,online:true,hidden:true},
   rn:{name:'ROUGE OU NOIR',tag:'Pari en plus',desc:'Comme le Classique, mais tu peux aussi parier sur la couleur de la carte piochée.',fixed:0,color:true},
 };
 const NUMS=[1,2,3,4,5];
@@ -655,7 +673,7 @@ function profileHTML(){
 
 
 const DEFAULT={tab:'play',screen:'home',sheet:null,univ:null,names:['',''],tie:'lose',ace:'high',vibe:true,mode:'classic',profile:null,
-  players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
+  where:'local',players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
 let S=load();
 let busy=false, dealing=false, justDealt=false, flipAt=-1, sheetAnim=false, univOpen=false, editName=false, statTab=null, photo=null;
 try{photo=localStorage.getItem(PHOTO_KEY)}catch(e){}
@@ -714,7 +732,7 @@ const ICON={
 /* --- actions --- */
 const A={
   tab(e){readNames();S.tab=e.dataset.v;S.sheet=null;S.ret=null;editName=false;S.screen='home';render();window.scrollTo({top:0})},
-  sheet(e){readNames();const v=e.dataset.v;S.ret=(v==='players'&&S.sheet&&S.sheet.startsWith('mode-'))||(v==='wipe'&&S.sheet==='settings')?S.sheet:null;S.sheet=v;sheetAnim=!S.ret;render()},
+  sheet(e){readNames();const v=e.dataset.v;S.ret=(v==='players'&&S.sheet&&S.sheet.startsWith('mode-'))||(v==='wipe'&&S.sheet==='settings')?S.sheet:null;S.sheet=v;sheetAnim=!S.ret;render();if(v==='join')setTimeout(()=>$('#join-code')?.focus(),250)},
   closeSheet(){readNames();S.sheet=S.ret||null;S.ret=null;render()},
   univOpen(){univOpen=true;render()},
   univ(e){const ni=$('#univ-name');if(ni){const v=ni.value.trim().slice(0,14);if(v)S.profile.name=v;S.profile.named=true;S.names[0]=meName()}S.univ=e.dataset.v;univOpen=false;render();hsay(sober()?'Sans alcool : on joue aux points':'Avec alcool : on joue aux gorgées')},
@@ -874,18 +892,18 @@ function homeHTML(){
   return `<div class="home">
   <div class="hm-top"><div class="hm-right"><button class="hm-me" data-action="tab" data-v="profile" aria-label="Ton profil, niveau ${L.lvl}">${avatarHTML(42)}<span class="hm-who"><b>${esc(meName())}</b><small>Niv. ${L.lvl} · ${titleOf(L.lvl)}</small></span></button><button class="hm-ibtn" data-action="sheet" data-v="settings" aria-label="Réglages">${ICON.gear}</button></div></div>
   <header class="hero">${LOGO}<p>Le plus ou moins des soirées entre potes</p></header>
+  <div class="seg hm-where" role="group" aria-label="Où jouer"><button class="${S.where!=='online'?'on':''}" data-action="where" data-v="local" aria-pressed="${S.where!=='online'}">Sur ce téléphone</button><button class="${S.where==='online'?'on':''}" data-action="where" data-v="online" aria-pressed="${S.where==='online'}">En ligne</button></div>
   <button class="univ-chip" data-action="univOpen">${sober()?'🥤 Sans alcool':'🍺 Avec alcool'} · changer</button>
-  <section class="hm-players" aria-label="Joueurs">${n?`<div class="hm-avatars">${avs}</div>`:''}
+  ${S.where==='online'?onlinePanel():`<section class="hm-players" aria-label="Joueurs">${n?`<div class="hm-avatars">${avs}</div>`:''}
     <div class="hm-ptxt"><b>${n?plural(n,'joueur'):'Aucun joueur'}</b><small>${n?names.map(esc).join(', '):'Ajoute les joueurs de la soirée'}</small></div>
     <button class="hm-edit" data-action="sheet" data-v="players">${n?'Modifier':'Ajouter'}</button></section>
   <p class="label" style="margin:4px 0 -4px">Choisis ton mode</p>
   <section class="hm-modes">
     ${mode('classic',fanHTML([['8','♦'],['back'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
     ${mode('express',fanHTML([['K','♠'],['Q','♥'],['back']]),'width:140px;height:140px;right:-40px;bottom:-70px')}
-    ${mode('online',fanHTML([['back'],['7','♣'],['back']]),'width:150px;height:150px;right:-40px;bottom:-60px')}
     ${mode('rn',fanHTML([['A','♥'],['J','♠'],['back']]),'width:150px;height:150px;right:-30px;top:-70px')}
-  </section>
-  ${last?`<div class="hm-last"><span>${sober()?'👑':'🍻'}</span><div>Dernière manche : <b>${esc(last.top)}</b> ${sober()?`a gagné avec ${unit(last.v)}`:`a le plus bu, ${unit(last.v)}`}.</div></div>`:''}
+  </section>`}
+  ${last&&S.where!=='online'?`<div class="hm-last"><span>${sober()?'👑':'🍻'}</span><div>Dernière manche : <b>${esc(last.top)}</b> ${sober()?`a gagné avec ${unit(last.v)}`:`a le plus bu, ${unit(last.v)}`}.</div></div>`:''}
   </div>`;
 }
 
@@ -952,8 +970,8 @@ function sheetHTML(){
     body=`<p>Dans l’ordre où vous allez jouer. Tu es toujours le joueur 1.</p><div class="players"><div class="prow me"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="me-name"><b>${esc(meName())}</b><small>C’est toi · niveau ${myLevel()}</small></span><button class="small-btn" data-action="tab" data-v="profile">Profil</button></div>${S.names.slice(1).map((n,j)=>{const i=j+1;return `<div class="prow"><span class="hm-av" style="background:${avColor(i)}">${n.trim()?initial(n):i+1}</span><input value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="20" aria-label="Nom du joueur ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-action="delPlayer" data-i="${i}" aria-label="Retirer ce joueur">×</button></div>`}).join('')}
       ${S.names.length<MAX_PLAYERS?`<button class="add" data-action="addPlayer">+ Ajouter un joueur</button>`:''}</div>`;
     cta=`<button class="primary" data-action="closeSheet">Valider</button>`;
-  }else if(S.sheet==='mode-online'){
-    ({title,body,cta}=onlineSheet());
+  }else if(S.sheet==='join'){
+    ({title,body,cta}=joinSheet());
   }else if(S.sheet.startsWith('mode-')){
     const k=S.sheet.slice(5), m=MODES[k], names=cleanNames();
     title=m.name;
@@ -1186,7 +1204,7 @@ async function netJoin(code){
     });
     conn.on('data',d=>{
       if(!NET||NET.conn!==conn||!d||typeof d!=='object')return;
-      if(d.t==='no'){const w=String(d.why||'Impossible de rejoindre').slice(0,80);netLeave();S.screen='home';S.sheet='mode-online';render();hsay(w);return}
+      if(d.t==='no'){const w=String(d.why||'Impossible de rejoindre').slice(0,80);netLeave();S.screen='home';S.where='online';S.sheet='join';render();hsay(w);return}
       if(d.t==='room'&&d.room&&Array.isArray(d.room.players))onRoom(cleanRoom(d.room));
     });
     conn.on('close',()=>{if(NET&&NET.conn===conn){netLeave();S.screen='home';S.tab='play';S.sheet=null;render();hsay('La partie est terminée : l’hôte est parti')}});
@@ -1254,6 +1272,7 @@ function netProg(){
 
 /* --- actions en ligne --- */
 Object.assign(A,{
+  where(e){S.where=e.dataset.v==='online'?'online':'local';render()},
   netHost(){netHost()},
   netJoin(){const i=$('#join-code');netJoin(i?i.value:joinCode)},
   netSet(e){if(!NET||!NET.host||NET.room.phase!=='lobby')return;const r=NET.room,k=e.dataset.k,v=e.dataset.v;
@@ -1324,17 +1343,29 @@ function raceHTML(){
   <div class="stage"><div class="end-h">${head}</div><section class="podium">${rows}</section></div>
   <div class="dock btns">${dock}</div>`;
 }
-function onlineSheet(){
-  const body=`<p>Chacun joue sur son téléphone, en même temps. Même nombre de cartes pour tous : <b>le premier qui finit son wagon gagne</b>. Les ratés font ${sober()?'prendre des points':'boire'} comme d’habitude.</p>
-    <button class="primary" data-action="netHost"${netBusy?' disabled':''}>${netBusy&&!joinCode?'Connexion…':'Créer une partie'}</button>
-    <div class="or"><span>ou rejoins tes potes</span></div>
-    <div class="join"><input class="txt" id="join-code" value="${esc(joinCode)}" placeholder="CODE" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la partie" enterkeyhint="go"><button class="secondary" data-action="netJoin"${netBusy?' disabled':''}>${netBusy&&joinCode?'Connexion…':'Rejoindre'}</button></div>
-    <p class="note">Il faut internet sur chaque téléphone. Ton pseudo : <b>${esc(meName())}</b>.</p>
-    ${/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'':'<p class="note">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}`;
-  return {title:'En ligne',body,cta:''};
+const onGh=()=>/github\.io$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function onlinePanel(){
+  return `<section class="on-acts">
+    <button class="on-act host" data-action="netHost"${netBusy?' disabled':''}><span class="on-ic">＋</span><b>${netBusy&&!joinCode?'Connexion…':'Créer une partie'}</b><small>Tu reçois un code à partager</small></button>
+    <button class="on-act join" data-action="sheet" data-v="join"${netBusy?' disabled':''}><span class="on-ic">#</span><b>${netBusy&&joinCode?'Connexion…':'Rejoindre'}</b><small>Avec le code de l’hôte</small></button>
+  </section>
+  ${onGh()?'':'<p class="on-warn">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}
+  <section class="panel on-how"><p class="label">La course</p>
+    <div class="on-step"><i>1</i><span>Un joueur crée la partie et donne le <b>code à 4 lettres</b>. Les autres le rejoignent, chacun sur son téléphone.</span></div>
+    <div class="on-step"><i>2</i><span>Tout le monde a un wagon du même nombre de cartes. Au top départ, vous jouez <b>en même temps</b>.</span></div>
+    <div class="on-step"><i>3</i><span><b>Le premier qui finit son wagon gagne.</b> Les ratés font ${sober()?'prendre des points':'boire'} comme d’habitude.</span></div>
+    <div class="on-step"><i>4</i><span>Fin au choix : tout le monde va jusqu’au bout et le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}, ou le 1ᵉʳ arrivé arrête tout.</span></div>
+  </section>
+  <p class="on-note">Chacun joue sur son téléphone · 2 à ${NET_MAX} joueurs · ton pseudo : ${esc(meName())}</p>`;
+}
+function joinSheet(){
+  const body=`<p>Entre le code à 4 lettres que l’hôte t’a donné.</p>
+    <div class="join-row"><input class="txt" id="join-code" value="${esc(joinCode)}" placeholder="CODE" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la partie" enterkeyhint="go"></div>
+    <p class="note">Tu joueras sous le pseudo <b>${esc(meName())}</b>.</p>`;
+  return {title:'Rejoindre',body,cta:`<button class="primary" data-action="netJoin"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Rejoindre la partie'}</button>`};
 }
 
-{const jc=cleanCode(new URLSearchParams(location.search).get('join'));if(jc.length===4){joinCode=jc;S.screen='home';S.tab='play';S.sheet='mode-online';sheetAnim=true}}
+{const jc=cleanCode(new URLSearchParams(location.search).get('join'));if(jc.length===4){joinCode=jc;S.screen='home';S.tab='play';S.where='online';S.sheet='join';sheetAnim=true}}
 render();
 try{if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}catch(e){}
 </script>
