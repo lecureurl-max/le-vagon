@@ -538,7 +538,9 @@ details.rules b{color:var(--gold)}
 .on-act{--c1:#ff6aae;--c2:#b0359a;position:relative;display:grid;justify-items:start;gap:3px;padding:14px;border-radius:20px;border:0;text-align:left;color:#fff;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 14px 30px -16px var(--c1),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .12s}
 .on-act:active{transform:scale(.97)}
 .on-act.join{--c1:#4fb8ff;--c2:#3b4fd1}
-.on-act b{font-family:var(--display);font-weight:400;font-size:16px;line-height:1.1}
+.on-act{min-height:132px;display:flex;flex-direction:column;align-items:flex-start;padding:16px}
+.on-act:disabled{opacity:.6;cursor:default}
+.on-act b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;margin-top:auto;text-transform:uppercase;letter-spacing:.02em}
 .on-act small{font-size:11.5px;font-weight:600;opacity:.85}
 .on-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;background:rgba(255,255,255,.22);font:900 20px Manrope,sans-serif}
 .on-note{margin:0;text-align:center;font-size:11.5px;color:var(--muted)}
@@ -577,7 +579,6 @@ button.end-c.on:disabled{opacity:1}
 .hm-mode.sprint{background:linear-gradient(135deg,#4fd8ff 0%,#3b5bdb 50%,#8f6bff 100%);box-shadow:0 12px 30px -14px var(--cyan)}
 .hm-mode.sprint .hm-tag{background:rgba(5,20,40,.45);color:#fff}
 .hm-mode.marathon .hm-c:nth-child(1),.hm-mode.sprint .hm-c:nth-child(3){animation:hop 2.4s ease-in-out infinite}
-.on-join .on-ic2{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font:900 20px Manrope,sans-serif;color:#fff;background:linear-gradient(150deg,#4fb8ff,#3b4fd1);box-shadow:0 8px 20px -10px #4fb8ff}
 .lob-mode{display:grid}
 .lob-mode .end-c{grid-template-columns:auto 1fr;column-gap:12px}
 .lob-mode .end-c .ec-ic{grid-row:span 3;font-size:30px}
@@ -651,6 +652,8 @@ button.end-c.on:disabled{opacity:1}
 .hm-tb{font-size:9.5px!important;letter-spacing:0!important;min-width:0}
 .hm-tb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hm-tb:nth-child(5){--ac:var(--pink)}
+.hm-mode.bonus{background:linear-gradient(135deg,#8f6bff 0%,#4a1d7a 55%,#16091f 100%);box-shadow:0 12px 30px -14px var(--purple)}
+.hm-mode.bonus .hm-c:nth-child(2){animation:hop 2.5s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -671,11 +674,12 @@ const MODES={
     get desc(){return `Chacun finit son wagon. Le premier gagne, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.`}},
   sprint:{name:'SPRINT',tag:'Le 1ᵉʳ arrête tout',online:true,end:'first',
     get desc(){return `Dès que quelqu’un finit, c’est fini. Les autres ${sober()?'prennent':'boivent'} leurs cartes restantes.`}},
+  bonus:{name:'CARTES BONUS',tag:'Le chaos',desc:'Comme le Classique, avec des cartes spéciales : Dame de pique maudite, Roi de cœur et joker.',fixed:0,bonus:true},
   rn:{name:'ROUGE OU NOIR',tag:'Pari en plus',desc:'Comme le Classique, mais tu peux aussi parier sur la couleur de la carte piochée.',fixed:0,color:true},
 };
 const NUMS=[1,2,3,4,5];
 const CURSE_N=2, KING_N=3;
-const bonusOn=()=>S.bonus!=='off'&&S.mode!=='online';
+const bonusOn=()=>!!(MODES[S.mode]&&MODES[S.mode].bonus);
 const onlineModeMeta=()=>['2 à 8 téléphones',`${MIN_LEN} à ${MAX_LEN} cartes`,`${unit(stake())} / raté`];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -790,7 +794,7 @@ function profileHTML(){
 
 
 const DEFAULT={tab:'play',screen:'home',sheet:null,univ:null,names:['',''],tie:'lose',ace:'high',vibe:true,mode:'classic',profile:null,
-  where:'local',olen:'6',bonus:'on',players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
+  where:'local',olen:'6',oend:'all',players:[],cur:0,len:6,piles:[],seen:[],pos:0,result:null,bet:null,give:null,stake:'2',colorN:'2',round:1,shoe:[],stats:{a:newStats(),s:newStats()}};
 let S=load();
 let colTab='cb';
 let busy=false, dealing=false, justDealt=false, flipAt=-1, sheetAnim=false, univOpen=false, editName=false, statTab=null, photo=null;
@@ -1062,6 +1066,7 @@ function homeHTML(){
   <section class="hm-modes">
     ${mode('classic',fanHTML([['8','♦'],['back'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
     ${mode('express',fanHTML([['K','♠'],['Q','♥'],['back']]),'width:140px;height:140px;right:-40px;bottom:-70px')}
+    ${mode('bonus',fanHTML([['Q','♠'],['K','♥'],['back']]),'width:150px;height:150px;right:-40px;bottom:-60px')}
     ${mode('rn',fanHTML([['A','♥'],['J','♠'],['back']]),'width:150px;height:150px;right:-30px;top:-70px')}
   </section>`}
   ${last&&S.where!=='online'?`<div class="hm-last"><span>${sober()?'👑':'🍻'}</span><div>Dernière manche : <b>${esc(last.top)}</b> ${sober()?`a gagné avec ${unit(last.v)}`:`a le plus bu, ${unit(last.v)}`}.</div></div>`:''}
@@ -1097,8 +1102,8 @@ function rulesHTML(){
       <li>Mauvaise réponse : tu ${sober()?'prends':'bois'} le nombre de ${sober()?'points':'gorgées'} choisi, puis tu repars du début. Les cartes piochées restent posées.</li>
       <li>Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.</li></ol></section>
     <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Avant de jouer, vous choisissez combien coûte un raté : <b>1 à 5 ${sober()?'points':'gorgées'}</b>, dans chaque mode. En ce moment : <b style="color:var(--pink)">${unit(stake())}</b> par raté${S.colorN?`, et <b style="color:var(--gold)">${unit(colN())}</b> pour le pari couleur`:''}.</p></section>
-    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>En ligne · Marathon</b> : chacun sur son téléphone, en même temps, même nombre de cartes. Tout le monde va au bout : le premier gagne, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.</li><li><b>En ligne · Sprint</b> : pareil, mais dès que quelqu’un finit, la course s’arrête. Les autres ${sober()?'prennent':'boivent'} 1 par carte qu’il leur restait.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
-    <section class="panel"><h3>Les cartes bonus</h3><p>Activées dans les réglages du mode (pas en ligne).</p><ul class="bonus-l">
+    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>En ligne · Marathon</b> : chacun sur son téléphone, en même temps, même nombre de cartes. Tout le monde va au bout : le premier gagne, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.</li><li><b>En ligne · Sprint</b> : pareil, mais dès que quelqu’un finit, la course s’arrête. Les autres ${sober()?'prennent':'boivent'} 1 par carte qu’il leur restait.</li><li><b>Cartes bonus</b> : comme le Classique, avec la Dame de pique maudite, le Roi de cœur et un joker par wagon (détails juste en dessous).</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
+    <section class="panel"><h3>Les cartes bonus</h3><p>Seulement dans le mode <b>Cartes bonus</b>.</p><ul class="bonus-l">
       <li><span>💀</span><span><b>Carte maudite</b> : si quelqu’un pioche la <b>Dame de pique</b>, tout le monde ${sober()?'prend':'boit'} ${unit(CURSE_N)}.</span></li>
       <li><span>👑</span><span><b>Roi de cœur</b> : celui qui le pioche ${sober()?'donne':'distribue'} ${unit(KING_N)} à qui il veut.</span></li>
       <li><span>🃏</span><span><b>Joker</b> : un par wagon. Il annule un raté : pas de ${sober()?'points':'gorgées'}, et tu restes sur ta carte au lieu de repartir du début.</span></li></ul></section>
@@ -1107,7 +1112,6 @@ function rulesHTML(){
   </div>`;
 }
 
-function bonusRow(){return `<div class="row stack"><span>Cartes bonus <small>· 💀 Dame de pique, 👑 Roi de cœur, 🃏 joker</small></span>${seg('bonus',[['on','Oui'],['off','Non']]).replace('class="seg"','class="seg two"')}</div>`}
 function stakeRows(color){
   const nums=k=>seg(k,NUMS.map(n=>[String(n),String(n)]));
   return `<div class="row stack"><span>${sober()?'Points':'Gorgées'} par raté <small>· ${unit(stake())} à chaque erreur</small></span>${nums('stake')}</div>${color?`<div class="row stack"><span>Pari couleur <small>· ${unit(colN())} à ${sober()?'donner':'distribuer'} ou à ${sober()?'prendre':'boire'}</small></span>${nums('colorN')}</div>`:''}`;
@@ -1118,7 +1122,7 @@ function settingsHTML(){
     <div class="row"><span>Version</span><div class="seg"><button class="${!sober()?'on':''}" data-action="univ" data-v="a" aria-pressed="${!sober()}">🍺 Alcool</button><button class="${sober()?'on':''}" data-action="univ" data-v="s" aria-pressed="${sober()}">🥤 Sans</button></div></div>
     <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
     <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>
-    ${stakeRows(true)}${bonusRow()}
+    ${stakeRows(true)}
   </section>
   <section class="panel"><p class="label">Téléphone</p>
     <div class="row"><span>Vibrations</span><div class="seg"><button class="${S.vibe?'on':''}" data-action="vibe" data-v="1" aria-pressed="${S.vibe}">Oui</button><button class="${!S.vibe?'on':''}" data-action="vibe" data-v="0" aria-pressed="${!S.vibe}">Non</button></div></div>
@@ -1136,8 +1140,8 @@ function sheetHTML(){
     body=`<p>Dans l’ordre où vous allez jouer. Tu es toujours le joueur 1.</p><div class="players"><div class="prow me"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="me-name"><b>${esc(meName())}</b><small>C’est toi · niveau ${myLevel()}</small></span><button class="small-btn" data-action="tab" data-v="profile">Profil</button></div>${S.names.slice(1).map((n,j)=>{const i=j+1;return `<div class="prow"><span class="hm-av" style="background:${avColor(i)}">${n.trim()?initial(n):i+1}</span><input value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="20" aria-label="Nom du joueur ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-action="delPlayer" data-i="${i}" aria-label="Retirer ce joueur">×</button></div>`}).join('')}
       ${S.names.length<MAX_PLAYERS?`<button class="add" data-action="addPlayer">+ Ajouter un joueur</button>`:''}</div>`;
     cta=`<button class="primary" data-action="closeSheet">Valider</button>`;
-  }else if(S.sheet==='mode-marathon'||S.sheet==='mode-sprint'){
-    ({title,body,cta}=raceSheet(S.sheet.slice(5)));
+  }else if(S.sheet==='create'){
+    ({title,body,cta}=createSheet());
   }else if(S.sheet==='join'){
     ({title,body,cta}=joinSheet());
   }else if(S.sheet.startsWith('mode-')){
@@ -1147,10 +1151,13 @@ function sheetHTML(){
       <ul class="sum"><li><b>1</b><span>${m.fixed?`Ton wagon fait <strong>${m.fixed} cartes</strong>, la première est retournée.`:'Tu choisis ton wagon : <strong>5 à 10 cartes</strong>. La première est retournée.'}</span></li>
       <li><b>2</b><span>Plus ou moins ? On pioche une carte et on la pose sur celle du wagon.</span></li>
       <li><b>3</b><span>Raté : <strong>${unit(stake())}</strong>, et retour au début. Tu règles le nombre juste en dessous.</span></li>${m.color?`
-      <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(colN())}</strong>. Mauvaise : <strong>+${unit(colN())}</strong> pour toi.</span></li>`:''}</ul>
+      <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(colN())}</strong>. Mauvaise : <strong>+${unit(colN())}</strong> pour toi.</span></li>`:''}${m.bonus?`
+      <li><b>💀</b><span><strong>Dame de pique</strong> piochée : tout le monde ${sober()?'prend':'boit'} <strong>${unit(CURSE_N)}</strong>.</span></li>
+      <li><b>👑</b><span><strong>Roi de cœur</strong> pioché : tu ${sober()?'donnes':'distribues'} <strong>${unit(KING_N)}</strong> à qui tu veux.</span></li>
+      <li><b>🃏</b><span><strong>Un joker par wagon</strong> : il annule un raté, pas de ${sober()?'points':'gorgées'} et tu restes sur ta carte.</span></li>`:''}</ul>
       <section class="panel"><p class="label">Réglages</p>
         <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
-        <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>${stakeRows(m.color)}${bonusRow()}</section>
+        <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>${stakeRows(m.color)}</section>
       <div class="hm-players"><div class="hm-ptxt"><b>${names.length?plural(names.length,'joueur'):'Aucun joueur'}</b><small>${names.length?names.map(esc).join(', '):'Ajoute au moins un joueur'}</small></div><button class="hm-edit" data-action="sheet" data-v="players">Modifier</button></div>`;
     cta=`<button class="primary" data-action="start" data-v="${k}">Monter dans le wagon</button>`;
   }else if(S.sheet==='settings'){
@@ -1553,35 +1560,29 @@ function endInfo(k,len){
       ex:sober()?`Le dernier arrivé : <strong>+${CS_PTS} points</strong>.`:'Le dernier arrivé : <strong>cul-sec 🍺</strong>.'};
 }
 function endCard(k){const e=endInfo(k);return `<div class="end-c ${k}"><span class="ec-ic" aria-hidden="true">${e.ic}</span><h4>${e.name}</h4><ul>${e.li.map(l=>`<li>${l}</li>`).join('')}</ul><p class="ec-ex">${e.ex}</p></div>`}
-function endCards(sel,host){
+function endCards(sel,host,act='netSet',key='end'){
   return `<div class="ends" role="group" aria-label="Fin de la course">${['all','first'].map(k=>{const e=endInfo(k);
     const inner=`<span class="ec-ic" aria-hidden="true">${e.ic}</span><h4>${e.name}</h4><ul>${e.li.map(l=>`<li>${l}</li>`).join('')}</ul><p class="ec-ex">${e.ex}</p>`;
     return sel===undefined?`<div class="end-c ${k}">${inner}</div>`
-      :`<button class="end-c ${k}${sel===k?' on':''}" data-action="netSet" data-k="end" data-v="${k}"${host?'':' disabled'} aria-pressed="${sel===k}">${inner}</button>`}).join('')}</div>`;
+      :`<button class="end-c ${k}${sel===k?' on':''}" data-action="${act}" data-k="${key}" data-v="${k}"${host?'':' disabled'} aria-pressed="${sel===k}">${inner}</button>`}).join('')}</div>`;
 }
 function onlinePanel(){
-  return `<section class="hm-players on-join" aria-label="Rejoindre"><span class="on-ic2" aria-hidden="true">#</span>
-    <div class="hm-ptxt"><b>Rejoindre une partie</b><small>Avec le code à 4 lettres de l’hôte</small></div>
-    <button class="hm-edit" data-action="sheet" data-v="join"${netBusy?' disabled':''}>${netBusy&&joinCode?'…':'Rejoindre'}</button></section>
-  ${onGh()?'':'<p class="on-warn">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}
-  <p class="label" style="margin:4px 0 -4px">Ou crée une course</p>
-  <section class="hm-modes">
-    ${modeCard('marathon',fanHTML([['10','♥'],['back'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
-    ${modeCard('sprint',fanHTML([['back'],['3','♠'],['back']]),'width:150px;height:150px;right:-40px;bottom:-60px')}
+  return `${onGh()?'':'<p class="on-warn">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}
+  <section class="on-acts" aria-label="Partie en ligne">
+    <button class="on-act" data-action="sheet" data-v="create"${netBusy?' disabled':''}><span class="on-ic" aria-hidden="true">+</span><b>Créer un salon</b><small>Tu reçois un code à partager</small></button>
+    <button class="on-act join" data-action="sheet" data-v="join"${netBusy?' disabled':''}><span class="on-ic" aria-hidden="true">#</span><b>Rejoindre</b><small>${netBusy&&joinCode?'Connexion…':'Avec le code de l’hôte'}</small></button>
   </section>
-  <p class="on-note">Chacun joue sur son téléphone, en même temps · le premier au bout gagne · ton pseudo : ${esc(meName())}</p>`;
+  <p class="on-note">Chacun joue sur son téléphone · jusqu’à ${NET_MAX} joueurs par salon · ton pseudo : ${esc(meName())}</p>`;
 }
-function raceSheet(k){
-  const m=MODES[k], e=endInfo(m.end), lens=[];for(let n=MIN_LEN;n<=MAX_LEN;n++)lens.push([String(n),String(n)]);
-  const body=`<p>${m.desc}</p>
-    <ul class="sum"><li><b>1</b><span>Tu crées la partie et tu reçois un <strong>code à 4 lettres</strong>. Tes potes le rejoignent, chacun sur son téléphone (2 à ${NET_MAX}).</span></li>
-    <li><b>2</b><span>Tout le monde a un wagon du même nombre de cartes. Au top départ, vous jouez <strong>en même temps</strong>. Raté : <strong>${unit(stake())}</strong> et retour au début.</span></li>
-    <li><b>3</b><span>${e.li.join(' ')}</span></li>
-    <li><b>!</b><span>${e.ex}</span></li></ul>
+function createSheet(){
+  const end=S.oend==='first'?'first':'all', lens=[];for(let n=MIN_LEN;n<=MAX_LEN;n++)lens.push([String(n),String(n)]);
+  const body=`<p>Tu crées le salon et tu reçois un <strong>code à 4 lettres</strong>. Tes potes le rejoignent, chacun sur son téléphone (2 à ${NET_MAX}). Tout le monde joue <strong>en même temps</strong>, raté : <strong>${unit(stake())}</strong> et retour au début.</p>
+    <p class="label" style="margin:0">Choisis la course</p>
+    ${endCards(end,true,'set','oend')}
     <section class="panel"><p class="label">Réglages</p>
       <div class="row stack"><span>Cartes dans le wagon</span>${seg('olen',lens).replace('class="seg"','class="seg six"')}</div>
       ${stakeRows(false)}</section>`;
-  return {title:m.name,body,cta:`<button class="primary" data-action="netHost" data-v="${m.end}"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Créer la partie'}</button>`};
+  return {title:'Créer un salon',body,cta:`<button class="primary" data-action="netHost" data-v="${end}"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Créer le salon'}</button>`};
 }
 function joinSheet(){
   const body=`<p>Entre le code à 4 lettres que l’hôte t’a donné.</p>
