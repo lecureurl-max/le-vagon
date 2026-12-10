@@ -17,7 +17,8 @@ Version sans alcool : on compte des points de pénalité, le moins de points gag
 
 Construite comme BLACKOUT :
 
-- **Jouer** : les joueurs, et trois modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes), **Express** (5 cartes pour tout le monde), et **Rouge ou noir** (comme le Classique, avec un pari libre sur la couleur de la carte piochée : bonne couleur, tu distribues des gorgées ; mauvaise, tu en bois autant de plus ; le pari se règle de 1 à 5).
+- **Jouer** : les joueurs, et quatre modes. **Classique** (chacun choisit son wagon de 5 à 10 cartes), **Express** (5 cartes pour tout le monde), et **Rouge ou noir** (comme le Classique, avec un pari libre sur la couleur de la carte piochée : bonne couleur, tu distribues des gorgées ; mauvaise, tu en bois autant de plus ; le pari se règle de 1 à 5).
+- **En ligne** : chacun sur son téléphone. Un joueur crée la partie et donne le code à 4 lettres (ou le lien), les autres le rejoignent (2 à 8). L’hôte règle la longueur du wagon, les gorgées par raté et la fin : *jusqu’au bout* (le dernier boit un cul-sec) ou *le 1ᵉʳ arrête tout* (les autres boivent 1 gorgée par carte qu’il leur restait). Le premier qui finit son wagon gagne.
 - **Stats** : wagons traversés, gorgées bues, plus gros raté, sans-faute, classement des joueurs et dernières manches. Séparées avec et sans alcool, gardées sur le téléphone.
 - **Règles** : comment on joue, les modes et les réglages.
 - **Profil** : ton pseudo, ta photo ou ta couleur, ton niveau et ton titre (de « Sans billet » à « Légende du Vagon »), les dos de cartes à débloquer, les succès et tes stats perso. Tu es toujours le joueur 1 et c’est toi qui gagnes l’XP.
@@ -27,6 +28,8 @@ Construite comme BLACKOUT :
 ## Fichiers
 
 - `index.html` : tout le jeu.
+- `lib/peerjs.min.js` : [PeerJS](https://peerjs.com) 1.5.5 (licence MIT, `lib/peerjs-LICENSE`), pour relier les téléphones en mode en ligne. La connexion se fait de téléphone à téléphone, le serveur public de PeerJS sert juste à les mettre en relation.
+- Tester le mode en ligne en local : lancer un serveur `peer` et ouvrir `index.html?peer=127.0.0.1:9000`.
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` : installation sur l’écran d’accueil et jeu hors connexion.
 - Après un changement du jeu : `python3 tools/make_sw.py` (met à jour le hors connexion).
 - Icônes : `node tools/make_icons.js` (à partir de `tools/icon.html`).

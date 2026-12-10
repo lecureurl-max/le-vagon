@@ -1,7 +1,7 @@
 """Régénère sw.js (fonctionnement hors connexion) après chaque changement :  python3 tools/make_sw.py"""
 import os, hashlib, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files = ['index.html', 'manifest.webmanifest', 'fonts/fonts.css'] + sorted('fonts/' + f for f in os.listdir(os.path.join(ROOT, 'fonts')) if f.endswith('.woff2')) + ['icons/' + f for f in ('icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png')]
+files = ['index.html', 'manifest.webmanifest', 'fonts/fonts.css', 'lib/peerjs.min.js'] + sorted('fonts/' + f for f in os.listdir(os.path.join(ROOT, 'fonts')) if f.endswith('.woff2')) + ['icons/' + f for f in ('icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png')]
 h = hashlib.md5()
 for f in files:
     h.update(open(os.path.join(ROOT, f), 'rb').read())

@@ -473,6 +473,63 @@ details.rules b{color:var(--gold)}
 .pk-lens .lens{gap:8px}
 .pk-lens .len{aspect-ratio:auto;height:56px;font-size:20px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.pk-av,.pk-board .card.pk-new{animation:none}}
+
+/* mode en ligne */
+.hm-mode.online{background:linear-gradient(135deg,#4fd8ff 0%,#3b5bdb 50%,#8f6bff 100%);box-shadow:0 12px 30px -14px var(--cyan)}
+.hm-mode.online .hm-tag{background:rgba(5,20,40,.45);color:#fff}
+.hm-mode.online .hm-c:nth-child(3){animation:hop 2.2s ease-in-out infinite}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:700;margin:4px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.hm-sheet-body>*{min-width:0}
+.join .txt{text-align:center;font-family:var(--display);font-size:22px;letter-spacing:.3em;text-transform:uppercase;padding:10px 8px}
+.join .secondary{width:auto;padding:0 18px}
+.lobby{align-content:start;gap:14px}
+.lob-head{display:grid;justify-items:center;gap:10px;text-align:center}
+.lob-head .label{margin:0}
+.code-cards{display:flex;gap:10px}
+.code-c{--cw:56px;display:grid;place-items:center;font-family:var(--display);font-size:28px;color:var(--card-ink);animation:dealIn .4s calc(var(--i)*70ms) cubic-bezier(.2,.9,.3,1.2) both}
+.code-c:nth-child(odd){color:var(--card-red)}
+.lob-share{width:auto;padding:9px 18px;font-size:14px}
+.lob-list{display:grid;gap:8px}
+.lob-p{display:flex;align-items:center;gap:10px;font-size:15px}
+.lob-p b{flex:1;min-width:0;overflow-wrap:anywhere}
+.lob-p small{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(242,184,75,.16);color:var(--gold)}
+.lob-p small.me{background:rgba(79,216,255,.14);color:var(--cyan)}
+.lob-p .hm-av,.prk .hm-av{flex:none;font-size:13px;margin:0}
+.row.stack .seg.six{grid-template-columns:repeat(6,1fr)}
+.row.stack .seg.two{grid-template-columns:1fr 1fr}
+.row.stack .seg.two button{font-size:13px;padding:9px 4px}
+.row.stack .seg button:disabled{opacity:.55;cursor:default}
+.row.stack .seg button.on:disabled{opacity:1}
+.lob-why{display:block;line-height:1.4}
+.lob-why b{color:var(--ink)}
+.lob-wait{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:14px;border:1.5px dashed var(--line);color:var(--muted);font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.25}}
+.racebar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px -16px 0;padding:2px 16px}
+.racebar::-webkit-scrollbar{display:none}
+.rb{flex:none;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;row-gap:4px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:12.5px}
+.rb b{font-weight:800;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb em{font-style:normal;font-family:var(--display);font-size:10px;color:var(--muted);text-align:right}
+.rb i{grid-column:1/-1;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cyan) calc(var(--p)*100%),rgba(255,255,255,.12) 0)}
+.rb.me{border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.rb.ok{border-color:var(--win)}.rb.ok em{color:var(--win)}.rb.ok i{background:var(--win)}
+.rb.gone{opacity:.4}
+.count{justify-items:center;text-align:center;align-content:center}
+.count .label{margin:0}
+.cd{font-family:var(--display);font-size:120px;line-height:1;color:var(--gold);text-shadow:0 0 40px rgba(242,184,75,.6),0 6px 0 rgba(0,0,0,.35);animation:cdIn .8s ease-out both}
+@keyframes cdIn{from{transform:scale(1.8);opacity:0}30%{transform:scale(1);opacity:1}}
+.prk.rk{grid-template-columns:24px auto 1fr auto}
+.prk.rk.me{border-color:var(--cyan)}
+.prk.rk.top{border-color:var(--gold)}
+.prk.gone{opacity:.45}
+.prk .you{font-style:normal;font-size:11px;font-weight:800;color:var(--cyan);margin-left:4px}
+.prk .pen{color:var(--pink)!important;font-weight:800!important}
+.rk-bar{display:block;height:4px;margin-top:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.rk-bar i{display:block;height:100%;background:var(--cyan);border-radius:4px}
+.prk.top .rk-bar i{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){.cd,.code-c,.dot{animation:none}}
 </style>
 </head>
 <body>
@@ -488,6 +545,7 @@ const AV_COLS=['#ff4f9a','#4fd8ff','#f2b84b','#8f6bff','#5fd39a','#ff8a4f'];
 const MODES={
   classic:{name:'CLASSIQUE',tag:'Les vraies règles',hot:true,desc:'Chacun choisit la longueur de son wagon, de 5 à 10 cartes.',fixed:0},
   express:{name:'EXPRESS',tag:'Partie rapide',desc:'Un wagon de 5 cartes pour tout le monde. Parfait pour enchaîner.',fixed:5},
+  online:{name:'EN LIGNE',tag:'Course',desc:'Chacun sur son téléphone. Le premier qui finit son wagon gagne.',fixed:0,online:true},
   rn:{name:'ROUGE OU NOIR',tag:'Pari en plus',desc:'Comme le Classique, mais tu peux aussi parier sur la couleur de la carte piochée.',fixed:0,color:true},
 };
 const NUMS=[1,2,3,4,5];
@@ -497,10 +555,10 @@ const newStats=()=>({games:0,rounds:0,wagons:0,sips:0,fails:0,biggest:0,perfect:
 
 /* --- profil : niveau, XP, titres, dos de cartes, succès (comme BLACKOUT) --- */
 const PHOTO_KEY='vagon:photo', MAX_LVL=25;
-const XP_GOOD=2, XP_WAGON=15, XP_PERFECT=10, XP_ROUND=5, XP_ACH=20, XP_COLOR=3;
+const XP_GOOD=2, XP_WAGON=15, XP_PERFECT=10, XP_ROUND=5, XP_ACH=20, XP_COLOR=3, XP_RACE=25, CS_PTS=5;
 const TITLES=[[1,'Sans billet'],[3,'Passager'],[5,'Habitué du quai'],[8,'Contrôleur'],[11,'Chef de gare'],[14,'Conducteur'],[18,'Machiniste'],[22,'Roi du rail'],[25,'Légende du Vagon']];
 const BACKS=[['std','Classique',1],['rose','Rose',2],['lagon','Lagon',4],['minuit','Minuit',6],['damier','Damier',9],['disco','Disco',12],['neon','Néon',16],['or','Or',20]];
-const newPStats=()=>({games:0,rounds:0,wagons:0,perfect:0,perfect10:0,good:0,fails:0,sips:0,longest:0,colors:0});
+const newPStats=()=>({games:0,rounds:0,wagons:0,perfect:0,perfect10:0,good:0,fails:0,sips:0,longest:0,colors:0,races:0,raceWins:0});
 const newProfile=()=>({name:'',named:false,color:0,xp:0,cb:'std',stats:{a:newPStats(),s:newPStats()},ach:{}});
 const ACH=[
   ['first','🚃','Premier voyage','Traverser ton premier wagon',t=>t.wagons,1],
@@ -513,6 +571,7 @@ const ACH=[
   ['g100','👀','Œil de lynx','100 bonnes réponses',t=>t.good,100],
   ['r10','🌙','Train de nuit','Jouer 10 manches',t=>t.rounds,10],
   ['f50','💥','Déraillé','Te tromper 50 fois',t=>t.fails,50],
+  ['o1','🏁','Premier en gare','Gagner une course en ligne',t=>t.raceWins,1],
   ['c20','🃏','Croupier','Deviner 20 couleurs en Rouge ou noir',t=>t.colors,20],
 ];
 function levelOf(xp){let l=1,need=30;while(l<MAX_LVL&&xp>=need){xp-=need;l++;need=30+15*(l-1)}return {lvl:l,into:xp,need}}
@@ -582,14 +641,14 @@ function profileHTML(){
       ${photo?'<button class="small-btn" data-action="photoRemove">Retirer la photo</button>':''}</div>
     <div class="pcolors" role="group" aria-label="Couleur de l’avatar">${AV_COLS.map((c,i)=>`<button class="pcol${P.color===i?' on':''}" style="background:${c}" data-action="profColor" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${P.color===i}"></button>`).join('')}</div>
   </section>
-  <section><p class="label">Gagner de l’XP</p><div class="xp-rules"><span><b>+${XP_GOOD}</b> par bonne réponse</span><span><b>+${XP_WAGON}</b> par wagon traversé</span><span><b>+${XP_PERFECT}</b> s’il est sans faute</span><span><b>+${XP_ROUND}</b> par manche</span><span><b>+${XP_COLOR}</b> par bonne couleur</span><span><b>+${XP_ACH}</b> par succès</span></div></section>
+  <section><p class="label">Gagner de l’XP</p><div class="xp-rules"><span><b>+${XP_GOOD}</b> par bonne réponse</span><span><b>+${XP_WAGON}</b> par wagon traversé</span><span><b>+${XP_PERFECT}</b> s’il est sans faute</span><span><b>+${XP_ROUND}</b> par manche</span><span><b>+${XP_COLOR}</b> par bonne couleur</span><span><b>+${XP_RACE}</b> par course gagnée</span><span><b>+${XP_ACH}</b> par succès</span></div></section>
   ${miles.length?`<section><p class="label">Prochains paliers</p><div class="road">${miles.map(([l,b,tt])=>`<div class="step ${tierOf(l)}"><span class="step-l">Niv. ${l}</span><span class="step-r">${b?`<span class="rw"><span class="card back cb-${b[0]}" style="--cw:18px"></span>Dos « ${b[1]} »</span>`:''}${tt?`<span class="rw t">Titre « ${tt[1]} »</span>`:''}</span></div>`).join('')}</div></section>`:''}
   <section><p class="label">Dos de cartes</p><div class="backs">${BACKS.map(([id,name,lv])=>{const own=L.lvl>=lv,on=P.cb===id;
     return `<button class="bk${on?' on':''}${own?'':' lock'}" data-action="cb" data-v="${id}"${own?'':' aria-disabled="true"'} aria-pressed="${on}"><span class="card back cb-${id}" style="--cw:46px"></span><b>${name}</b><small>${on?'Équipé':own?'Choisir':'🔒 Niv. '+lv}</small></button>`}).join('')}</div></section>
   <section><p class="label">Succès · ${done}/${ACH.length}</p><div class="achs">${ACH.map(([id,ic,name,desc,get,goal])=>{const v=Math.min(get(t),goal),ok=!!P.ach[id];
     return `<div class="ach${ok?' done':''}"><span class="ach-med${ok?'':' lock'}">${ic}</span><span><span class="ach-t"><b>${name}</b><small>${ok?'Fait':`${v}/${goal}`}</small></span><p>${desc}</p><span class="ach-bar"><i style="width:${v/goal*100}%"></i></span></span></div>`}).join('')}</div></section>
   <section><p class="label">Mes statistiques</p><div class="seg st-tabs" role="group"><button class="${sb?'':'on'}" data-action="statTab" data-v="a" aria-pressed="${!sb}">🍺 Avec alcool</button><button class="${sb?'on':''}" data-action="statTab" data-v="s" aria-pressed="${sb}">🥤 Sans alcool</button></div>
-    <div class="pstats">${stat(x.games,'parties')}${stat(x.rounds,'manches')}${stat(x.wagons,'wagons traversés')}${stat(x.perfect,'sans faute')}${stat(x.good,'bonnes réponses')}${stat(x.colors,'bonnes couleurs')}${stat(x.fails,'essais ratés')}${stat(rate+' %','de réussite')}${stat(x.longest||'–','plus long wagon')}${stat(x.sips,sb?'points pris':'gorgées bues')}</div></section>
+    <div class="pstats">${stat(x.games,'parties')}${stat(x.rounds,'manches')}${stat(x.wagons,'wagons traversés')}${stat(x.perfect,'sans faute')}${stat(x.good,'bonnes réponses')}${stat(x.colors,'bonnes couleurs')}${stat(x.raceWins,'courses gagnées')}${stat(x.fails,'essais ratés')}${stat(rate+' %','de réussite')}${stat(x.longest||'–','plus long wagon')}${stat(x.sips,sb?'points pris':'gorgées bues')}</div></section>
   <section><p class="label">Titres</p><div class="titles">${TITLES.map(([l,tt])=>`<span class="ttl${L.lvl>=l?' on':''}">${tt}<small>Niv. ${l}</small></span>`).join('')}</div></section>
   <p class="note">Ton profil est enregistré sur ce téléphone. En partie, tu es toujours le joueur 1 avec ce pseudo, et c’est toi qui gagnes l’XP.</p>`;
 }
@@ -613,6 +672,7 @@ function load(){
     if(!Array.isArray(s.names)||!s.names.length)s.names=['',''];
     if(s.screen==='play'&&!(s.piles&&s.piles.length))s.screen=s.players.length?'pick':'home';
     if(s.screen!=='home'&&!s.players.length)s.screen='home';
+    if(s.mode==='online'||['lobby','count','race'].includes(s.screen)){s.mode='classic';s.screen='home';s.players=[]}
     s.sheet=null;s.ret=null;return s;
   }catch(e){return JSON.parse(JSON.stringify(DEFAULT))}
 }
@@ -686,7 +746,7 @@ const A={
   next(){nextPlayer()},
   again(){S.players.forEach(p=>{p.done=false});S.round++;S.cur=0;S.result=null;S.piles=[];S.screen='pick';render()},
   reset(){S.players.forEach(p=>Object.assign(p,{sips:0,fails:0,tf:0,done:false}));S.round=1;S.cur=0;S.result=null;S.piles=[];S.screen='pick';ST().games++;PS().games++;render()},
-  home(){S.screen='home';S.tab='play';S.result=null;S.piles=[];S.sheet=null;render();window.scrollTo({top:0})},
+  home(){netLeave();S.screen='home';S.tab='play';S.result=null;S.piles=[];S.sheet=null;render();window.scrollTo({top:0})},
   quit(){S.sheet='quit';sheetAnim=true;render()},
   wipe(){S.stats[sober()?'s':'a']=newStats();S.sheet=S.ret||null;S.ret=null;render();hsay('Statistiques remises à zéro')},
 };
@@ -732,6 +792,7 @@ function guess(dir){
   document.querySelectorAll('.pm button').forEach(b=>b.disabled=true);
   const i=S.pos, pile=S.piles[i], cur=pile[pile.length-1], nx=draw(1)[0];
   fly(nx,i,()=>{
+    if(S.screen!=='play'){busy=false;return}
     pile.push(nx);
     const d=val(nx)-val(cur);
     const ok=d===0?S.tie==='pass':Math.sign(d)===dir;
@@ -785,11 +846,13 @@ function render(){
   save();
   let h;
   if(S.screen==='home')h=({play:homeHTML,stats:statsHTML,rules:rulesHTML,profile:profileHTML}[S.tab]||homeHTML)()+tabbar();
-  else h=({pick:pickHTML,play:playHTML,end:endHTML}[S.screen]||homeHTML)();
+  else{if(['lobby','count','race'].includes(S.screen)&&!NET)S.screen='home';
+    h=S.screen==='home'?homeHTML()+tabbar():({pick:pickHTML,play:playHTML,end:endHTML,lobby:lobbyHTML,count:countHTML,race:raceHTML}[S.screen]||homeHTML)()}
   $('#app').innerHTML=h;
   $('#over').innerHTML=sheetHTML()+((!S.univ||univOpen)?univHTML():'');
   $('#over').className=sheetAnim?'anim':'';sheetAnim=false;
   document.body.dataset.cb=S.profile.cb||'std';
+  if(S.mode==='online'&&S.screen==='play')netProg();
 }
 
 const WM=`<span class="wm" aria-label="LE VAGON">LE VA<span>GON</span></span>`;
@@ -806,7 +869,7 @@ function homeHTML(){
   const avs=names.slice(0,3).map((nm,i)=>i===0?`<span class="hm-av" style="${myAvStyle()}">${photo?'':initial(nm)}</span>`:`<span class="hm-av" style="background:${avColor(i)}">${initial(nm)}</span>`).join('')+(n>3?`<span class="hm-av more">+${n-3}</span>`:'');
   const last=ST().hist[0];
   const mode=(k,fan,blob)=>{const m=MODES[k];return `<button class="hm-mode ${k}" data-action="sheet" data-v="mode-${k}"><span class="hm-blob" style="${blob}"></span>
-      <span class="hm-txt"><span class="hm-tag${m.hot?' hot':''}">${m.tag}</span><h2>${m.name}</h2><p>${m.desc}</p><span class="hm-meta"><span>1 à ${MAX_PLAYERS} joueurs</span><span>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</span><span>${unit(stake())} / raté</span></span></span>${fan}</button>`};
+      <span class="hm-txt"><span class="hm-tag${m.hot?' hot':''}">${m.tag}</span><h2>${m.name}</h2><p>${m.desc}</p><span class="hm-meta">${m.online?'<span>2 à 8 téléphones</span><span>Course</span><span>Code à 4 lettres</span>':`<span>1 à ${MAX_PLAYERS} joueurs</span><span>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</span><span>${unit(stake())} / raté</span>`}</span></span>${fan}</button>`};
   const L=levelOf(S.profile.xp);
   return `<div class="home">
   <div class="hm-top"><div class="hm-right"><button class="hm-me" data-action="tab" data-v="profile" aria-label="Ton profil, niveau ${L.lvl}">${avatarHTML(42)}<span class="hm-who"><b>${esc(meName())}</b><small>Niv. ${L.lvl} · ${titleOf(L.lvl)}</small></span></button><button class="hm-ibtn" data-action="sheet" data-v="settings" aria-label="Réglages">${ICON.gear}</button></div></div>
@@ -819,6 +882,7 @@ function homeHTML(){
   <section class="hm-modes">
     ${mode('classic',fanHTML([['8','♦'],['back'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
     ${mode('express',fanHTML([['K','♠'],['Q','♥'],['back']]),'width:140px;height:140px;right:-40px;bottom:-70px')}
+    ${mode('online',fanHTML([['back'],['7','♣'],['back']]),'width:150px;height:150px;right:-40px;bottom:-60px')}
     ${mode('rn',fanHTML([['A','♥'],['J','♠'],['back']]),'width:150px;height:150px;right:-30px;top:-70px')}
   </section>
   ${last?`<div class="hm-last"><span>${sober()?'👑':'🍻'}</span><div>Dernière manche : <b>${esc(last.top)}</b> ${sober()?`a gagné avec ${unit(last.v)}`:`a le plus bu, ${unit(last.v)}`}.</div></div>`:''}
@@ -854,7 +918,7 @@ function rulesHTML(){
       <li>Mauvaise réponse : tu ${sober()?'prends':'bois'} le nombre de ${sober()?'points':'gorgées'} choisi, puis tu repars du début. Les cartes piochées restent posées.</li>
       <li>Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.</li></ol></section>
     <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Avant de jouer, vous choisissez combien coûte un raté : <b>1 à 5 ${sober()?'points':'gorgées'}</b>, dans chaque mode. En ce moment : <b style="color:var(--pink)">${unit(stake())}</b> par raté${S.colorN?`, et <b style="color:var(--gold)">${unit(colN())}</b> pour le pari couleur`:''}.</p></section>
-    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
+    <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>En ligne</b> : chacun joue sur son téléphone, en même temps, avec le même nombre de cartes. Le premier qui finit son wagon gagne. Au choix : tout le monde va jusqu’au bout et le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}, ou la course s’arrête dès le premier arrivé et les autres ${sober()?'prennent':'boivent'} 1 par carte qu’il leur restait.</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
     <section class="panel"><h3>Les cartes</h3><p>Ordre : 2, 3 … 10, J, Q, K${S.ace==='low'?', l’As tout en bas':', A (l’As est la plus forte)'}. Carte égale : <b>${S.tie==='lose'?'perdu':'ça passe'}</b>. Tu peux changer ça dans les réglages.</p></section>
     ${sober()?'':'<p class="foot">À consommer avec modération. Buvez de l’eau entre les wagons.</p>'}
   </div>`;
@@ -888,6 +952,8 @@ function sheetHTML(){
     body=`<p>Dans l’ordre où vous allez jouer. Tu es toujours le joueur 1.</p><div class="players"><div class="prow me"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="me-name"><b>${esc(meName())}</b><small>C’est toi · niveau ${myLevel()}</small></span><button class="small-btn" data-action="tab" data-v="profile">Profil</button></div>${S.names.slice(1).map((n,j)=>{const i=j+1;return `<div class="prow"><span class="hm-av" style="background:${avColor(i)}">${n.trim()?initial(n):i+1}</span><input value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="20" aria-label="Nom du joueur ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-action="delPlayer" data-i="${i}" aria-label="Retirer ce joueur">×</button></div>`}).join('')}
       ${S.names.length<MAX_PLAYERS?`<button class="add" data-action="addPlayer">+ Ajouter un joueur</button>`:''}</div>`;
     cta=`<button class="primary" data-action="closeSheet">Valider</button>`;
+  }else if(S.sheet==='mode-online'){
+    ({title,body,cta}=onlineSheet());
   }else if(S.sheet.startsWith('mode-')){
     const k=S.sheet.slice(5), m=MODES[k], names=cleanNames();
     title=m.name;
@@ -920,6 +986,7 @@ function univHTML(){
 }
 
 function topbar(){
+  if(S.mode==='online')return onlineTopbar();
   return `<div class="topbar">${WM}<span class="note" style="margin:0">${MODES[S.mode].name.toLowerCase().replace(/^./,c=>c.toUpperCase())} · manche ${S.round}</span><button class="small-btn" data-action="quit">Quitter</button></div>
   ${S.players.length>1?`<div class="scores">${S.players.map((p,i)=>`<span class="sc${i===S.cur&&S.screen!=='end'?' on':''}${p.done&&(i!==S.cur||S.screen==='end')?' ok':''}">${esc(p.name)} <em>${short(p.sips)}</em></span>`).join('')}</div>`:''}`;
 }
@@ -975,7 +1042,7 @@ function playHTML(){
     const last=S.players.every((q,i)=>q.done||i===S.cur);
     dock=`<div class="res win" role="status"><h3>Wagon traversé&nbsp;!</h3><p>${p.tf?`Après ${plural(p.tf,'essai')} raté${p.tf>1?'s':''}`:'Du premier coup, sans faute'}.</p>
       <p class="big">Total&nbsp;: ${unit(p.sips)}</p>${colLine(S.result.col)}${S.cur===0&&S.txp?`<p class="xp-gain">+${S.txp} XP pour ton profil</p>`:''}</div>
-      <button class="primary" data-action="next">${last?'Voir le bilan':'Joueur suivant'}</button>`;
+      ${S.mode==='online'?'<button class="primary" data-action="raceView">Voir la course</button>':`<button class="primary" data-action="next">${last?'Voir le bilan':'Joueur suivant'}</button>`}`;
   }else{
     const pile=S.piles[S.pos], cur=pile[pile.length-1], wait=dealing||flipAt>=0;
     dock=`<div class="ask"><p class="q">${dealing?'Distribution…':`Plus ou moins que le <b>${cname(cur)}</b> ?`}</p>
@@ -1014,6 +1081,259 @@ function confetti(){
   document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
 }
 
+/* --- mode EN LIGNE : chacun sur son téléphone, le premier qui finit son wagon gagne --- */
+const NET_MAX=8, CODE_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ', NET_PREFIX='levagon-';
+let NET=null, netBusy=false, joinCode='', cdN=0, cdTimer=0;
+function peerOpts(){
+  const q=new URLSearchParams(location.search).get('peer');
+  if(q){const [host,port]=q.split(':');return {host,port:+port||9000,path:'/',secure:false,debug:0}}
+  return {debug:0};
+}
+function loadPeer(){
+  if(window.Peer)return Promise.resolve();
+  return new Promise((ok,ko)=>{const s=document.createElement('script');s.src='lib/peerjs.min.js';s.onload=ok;s.onerror=()=>ko(new Error('lib'));document.head.appendChild(s)});
+}
+const newCode=()=>Array.from({length:4},()=>CODE_ABC[Math.floor(Math.random()*CODE_ABC.length)]).join('');
+const cleanCode=v=>String(v||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+const netMe=()=>NET&&NET.room?NET.room.players.find(p=>p.id===NET.id):null;
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v||0)));
+function netFail(msg){netBusy=false;if(NET){try{NET.peer.destroy()}catch(e){}}NET=null;render();hsay(msg)}
+function netLeave(){if(NET){const n=NET;NET=null;try{n.peer.destroy()}catch(e){}}clearInterval(cdTimer);netBusy=false}
+function meInfo(){return {name:meName().slice(0,14),col:S.profile.color|0}}
+
+async function netHost(){
+  if(netBusy)return;netBusy=true;render();
+  try{await loadPeer()}catch(e){return netFail('Impossible de charger le mode en ligne')}
+  let tries=0;
+  const go=()=>{
+    const code=newCode(), peer=new Peer(NET_PREFIX+code.toLowerCase(),peerOpts());
+    const to=setTimeout(()=>{try{peer.destroy()}catch(e){}netFail('Pas de connexion. Vérifie ton internet.')},12000);
+    peer.on('open',id=>{clearTimeout(to);netBusy=false;
+      NET={host:true,peer,id,code,conns:new Map(),room:null,recorded:-1,lastProg:''};
+      const r={code,phase:'lobby',round:0,len:6,end:'all',stake:stake(),done:0,players:[]};
+      r.players.push(netPlayer(id,meInfo(),true));
+      S.sheet=null;S.mode='online';S.screen='lobby';hostSet(r);window.scrollTo({top:0});
+    });
+    peer.on('connection',conn=>{
+      conn.on('data',d=>hostRecv(conn,d));
+      conn.on('close',()=>hostDrop(conn.peer));
+      conn.on('error',()=>hostDrop(conn.peer));
+    });
+    peer.on('disconnected',()=>{try{if(NET&&NET.peer===peer)peer.reconnect()}catch(e){}});
+    peer.on('error',e=>{clearTimeout(to);
+      if(e.type==='unavailable-id'&&tries++<4){try{peer.destroy()}catch(x){}go();return}
+      if(!NET||NET.peer!==peer){try{peer.destroy()}catch(x){}netFail('Connexion impossible. Réessaie dans un instant.')}
+    });
+  };
+  go();
+}
+function netPlayer(id,info,host){return {id,name:String(info.name||'Joueur').slice(0,14)||'Joueur',col:clampN(info.col,0,AV_COLS.length-1),host:!!host,pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false,left:false}}
+function hostRecv(conn,d){
+  if(!NET||!NET.host||!d||typeof d!=='object')return;
+  const r=NET.room;let p=r.players.find(x=>x.id===conn.peer);
+  if(d.t==='hello'){
+    if(!p){
+      if(r.phase!=='lobby'){conn.send({t:'no',why:'La course a déjà commencé. Attends la prochaine.'});setTimeout(()=>conn.close(),400);return}
+      if(r.players.length>=NET_MAX){conn.send({t:'no',why:'La partie est pleine (8 joueurs).'});setTimeout(()=>conn.close(),400);return}
+      NET.conns.set(conn.peer,conn);r.players.push(netPlayer(conn.peer,d,false));
+      hostSet(r);hsay(`${r.players[r.players.length-1].name} a rejoint la partie`);
+    }else{NET.conns.set(conn.peer,conn);hostSet(r)}
+    return;
+  }
+  if(d.t==='prog'&&p)hostProg(p,d);
+}
+function hostProg(p,d){
+  const r=NET.room;if(r.phase!=='race'||p.left||d.round!==r.round)return;
+  if(p.done)return;
+  p.pos=clampN(d.pos,0,r.len);p.sips=clampN(d.sips,0,9999);p.fails=clampN(d.fails,0,9999);
+  if(d.done&&p.pos>=r.len){p.done=true;p.rank=++r.done}
+  hostCheckEnd(r);hostSet(r);
+}
+function hostCheckEnd(r){
+  if(r.phase!=='race')return;
+  const live=r.players.filter(p=>!p.left);
+  if(r.end==='first'&&r.done>0){
+    r.players.forEach(p=>{if(!p.done&&!p.left)p.pen=r.len-p.pos});r.phase='end';return;
+  }
+  if(live.length&&live.every(p=>p.done)){
+    if(live.length>1){const last=live.reduce((a,b)=>b.rank>a.rank?b:a);last.cs=true}
+    r.phase='end';
+  }
+}
+function hostDrop(id){
+  if(!NET||!NET.host)return;const r=NET.room,i=r.players.findIndex(p=>p.id===id);NET.conns.delete(id);
+  if(i<0)return;const name=r.players[i].name;
+  if(r.phase==='lobby')r.players.splice(i,1);else{r.players[i].left=true;hostCheckEnd(r)}
+  hostSet(r);hsay(`${name} a quitté la partie`);
+}
+function hostSet(r){
+  NET.room=r;const msg={t:'room',room:r};
+  NET.conns.forEach(c=>{try{if(c.open)c.send(msg)}catch(e){}});
+  onRoom(JSON.parse(JSON.stringify(r)));
+}
+
+async function netJoin(code){
+  code=cleanCode(code);if(code.length!==4){hsay('Le code fait 4 lettres');return}
+  if(netBusy)return;netBusy=true;joinCode=code;render();
+  try{await loadPeer()}catch(e){return netFail('Impossible de charger le mode en ligne')}
+  const peer=new Peer(peerOpts());let ok=false;
+  const to=setTimeout(()=>{if(!ok){try{peer.destroy()}catch(e){}netFail('Pas de réponse. Vérifie le code et ton internet.')}},15000);
+  peer.on('open',id=>{
+    const conn=peer.connect(NET_PREFIX+code.toLowerCase(),{reliable:true});
+    conn.on('open',()=>{ok=true;clearTimeout(to);netBusy=false;
+      NET={host:false,peer,id,code,conn,room:null,recorded:-1,lastProg:''};
+      conn.send({t:'hello',...meInfo()});
+    });
+    conn.on('data',d=>{
+      if(!NET||NET.conn!==conn||!d||typeof d!=='object')return;
+      if(d.t==='no'){const w=String(d.why||'Impossible de rejoindre').slice(0,80);netLeave();S.screen='home';S.sheet='mode-online';render();hsay(w);return}
+      if(d.t==='room'&&d.room&&Array.isArray(d.room.players))onRoom(cleanRoom(d.room));
+    });
+    conn.on('close',()=>{if(NET&&NET.conn===conn){netLeave();S.screen='home';S.tab='play';S.sheet=null;render();hsay('La partie est terminée : l’hôte est parti')}});
+  });
+  peer.on('disconnected',()=>{try{if(NET&&NET.peer===peer)peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{if(ok&&NET&&NET.peer===peer)return;clearTimeout(to);try{peer.destroy()}catch(x){}
+    netFail(e.type==='peer-unavailable'?`Aucune partie avec le code ${code}`:'Connexion impossible. Réessaie dans un instant.')});
+}
+
+/* ce qui vient du réseau n'est jamais du code : on remet tout au propre */
+function cleanRoom(r){
+  const len=clampN(r.len,MIN_LEN,MAX_LEN);
+  return {code:cleanCode(r.code).padEnd(4,'?'),phase:['lobby','race','end'].includes(r.phase)?r.phase:'lobby',round:clampN(r.round,0,1e6),len,end:r.end==='first'?'first':'all',stake:clampN(r.stake,1,5),done:clampN(r.done,0,NET_MAX),
+    players:r.players.slice(0,NET_MAX).map(p=>({id:String(p&&p.id).slice(0,80),name:String(p&&p.name||'Joueur').slice(0,14),col:clampN(p&&p.col,0,AV_COLS.length-1),host:!!(p&&p.host),pos:clampN(p&&p.pos,0,len),sips:clampN(p&&p.sips,0,9999),fails:clampN(p&&p.fails,0,9999),done:!!(p&&p.done),rank:clampN(p&&p.rank,0,NET_MAX),pen:clampN(p&&p.pen,0,MAX_LEN),cs:!!(p&&p.cs),left:!!(p&&p.left)}))};
+}
+/* réception de l'état de la partie (hôte et invités) */
+function onRoom(r){
+  if(!NET)return;
+  const was=NET.prevPhase, wasRound=NET.prevRound;NET.room=r;NET.prevPhase=r.phase;NET.prevRound=r.round;
+  S.mode='online';
+  if(r.phase==='race'&&(was!=='race'||wasRound!==r.round)){startRace();return}
+  if(r.phase==='end'&&was!=='end'){endRace();return}
+  if(r.phase==='lobby'&&S.screen!=='lobby'){S.screen='lobby';S.sheet=null;joinCode='';window.scrollTo({top:0});S.result=null;S.piles=[];clearInterval(cdTimer);render();return}
+  if(S.screen==='play'){const b=$('#racebar');if(b)b.innerHTML=racebarInner();else render();return}
+  if(['lobby','race','count'].includes(S.screen))render();
+}
+function startRace(){
+  const r=NET.room;
+  S.players=[{name:meName().slice(0,20),sips:0,fails:0,tf:0,done:false}];S.cur=0;S.round=r.round;S.len=r.len;
+  S.shoe=newShoe();S.result=null;S.piles=[];S.bet=null;S.give=null;S.sheet=null;NET.lastProg='';
+  ST().games++;PS().games++;PS().races++;
+  S.screen='count';cdN=3;render();buzz(40);
+  clearInterval(cdTimer);
+  cdTimer=setInterval(()=>{cdN--;if(!NET||S.screen!=='count'){clearInterval(cdTimer);return}
+    if(cdN<=0){clearInterval(cdTimer);deal();return}render();buzz(40)},800);
+}
+function endRace(){
+  const r=NET.room;clearInterval(cdTimer);
+  if(S.screen!=='race'){S.screen='race';busy=false;dealing=false;flipAt=-1;S.result=null}
+  if(NET.recorded!==r.round){NET.recorded=r.round;
+    const list=raceRank(r), me=list.find(p=>p.id===NET.id), st=ST();
+    st.rounds++;st.hist.unshift({t:Date.now(),mode:'online',top:list[0].name,v:list[0].tot,n:list.length});st.hist=st.hist.slice(0,12);
+    PS().rounds++;S.txp=0;gainXP(XP_ROUND);
+    if(me&&me.place===1){PS().raceWins++;gainXP(XP_RACE);confetti();buzz([40,60,40])}
+    if(me&&(me.pen||(me.cs&&sober()))){const n=me.pen||CS_PTS;st.sips+=n;PS().sips+=n}
+    achCheck();
+  }
+  render();window.scrollTo({top:0});
+}
+function raceRank(r){
+  const l=r.players.map(p=>({...p,tot:p.sips+(p.pen||0)+(p.cs&&sober()?CS_PTS:0)}));
+  l.sort((a,b)=>(a.left-b.left)||((b.done-a.done))||(a.done?a.rank-b.rank:b.pos-a.pos)||(a.sips-b.sips));
+  l.forEach((p,i)=>p.place=i+1);return l;
+}
+/* envoie ma progression à l'hôte (appelé à chaque affichage pendant la course) */
+function netProg(){
+  if(!NET||!NET.room||NET.room.phase!=='race')return;
+  const p=P();if(!p)return;
+  const win=S.result?.type==='win';
+  const d={t:'prog',round:NET.room.round,pos:win?S.len:S.pos,sips:p.sips,fails:p.fails,done:win};
+  const k=JSON.stringify(d);if(k===NET.lastProg)return;NET.lastProg=k;
+  if(NET.host){const me=netMe();if(me)hostProg(me,d)}
+  else try{NET.conn.send(d)}catch(e){}
+}
+
+/* --- actions en ligne --- */
+Object.assign(A,{
+  netHost(){netHost()},
+  netJoin(){const i=$('#join-code');netJoin(i?i.value:joinCode)},
+  netSet(e){if(!NET||!NET.host||NET.room.phase!=='lobby')return;const r=NET.room,k=e.dataset.k,v=e.dataset.v;
+    if(k==='len')r.len=clampN(v,MIN_LEN,MAX_LEN);else if(k==='end')r.end=v==='first'?'first':'all';else if(k==='stake')r.stake=clampN(v,1,5);hostSet(r)},
+  netStart(){if(!NET||!NET.host)return;const r=NET.room;if(r.players.filter(p=>!p.left).length<2){hsay('Il faut au moins 2 joueurs');return}
+    r.players=r.players.filter(p=>!p.left);r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false}));
+    r.round++;r.done=0;r.phase='race';hostSet(r)},
+  netAgain(){if(!NET||!NET.host)return;const r=NET.room;r.players=r.players.filter(p=>!p.left);
+    r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false}));r.phase='lobby';r.done=0;hostSet(r)},
+  netShare(){if(!NET)return;const url=location.origin+location.pathname+'?join='+NET.code;
+    const txt=`Rejoins ma course sur LE VAGON avec le code ${NET.code}`;
+    if(navigator.share)navigator.share({title:'LE VAGON',text:txt,url}).catch(()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>hsay('Lien copié'),()=>hsay(`Code : ${NET.code}`));
+    else hsay(`Code : ${NET.code}`)},
+  raceView(){S.screen='race';render();window.scrollTo({top:0})},
+  netQuit(){netLeave();S.screen='home';S.tab='play';S.result=null;S.piles=[];S.sheet=null;render();window.scrollTo({top:0})},
+});
+document.addEventListener('input',e=>{if(e.target.id==='join-code'){const v=cleanCode(e.target.value);if(e.target.value!==v)e.target.value=v;joinCode=v}});
+document.addEventListener('keydown',e=>{if(e.target.id==='join-code'&&e.key==='Enter'){e.preventDefault();A.netJoin()}});
+
+/* --- écrans en ligne --- */
+function netAv(p,size=34){const me=NET&&p.id===NET.id, i=NET&&NET.room?Math.max(0,NET.room.players.findIndex(x=>x.id===p.id)):0;return `<span class="hm-av" style="width:${size}px;height:${size}px;${me?myAvStyle():'background:'+avColor(i)}">${me&&photo?'':initial(p.name)}</span>`}
+function codeCards(code){return `<div class="code-cards" aria-label="Code ${code}">${code.split('').map((c,i)=>`<span class="card code-c" style="--i:${i}">${c}</span>`).join('')}</div>`}
+function onlineTopbar(){
+  const r=NET&&NET.room;
+  return `<div class="topbar">${WM}<span class="note" style="margin:0">En ligne${r?' · '+r.code:''}</span><button class="small-btn" data-action="quit">Quitter</button></div>
+  ${r&&r.phase!=='lobby'?`<div class="racebar" id="racebar">${racebarInner()}</div>`:''}`;
+}
+function racebarInner(){
+  const r=NET&&NET.room;if(!r)return '';
+  return raceRank(r).map(p=>{const me=p.id===NET.id, pos=me&&S.screen==='play'&&r.phase==='race'?(S.result?.type==='win'?S.len:S.pos):p.pos;
+    return `<span class="rb${me?' me':''}${p.done?' ok':''}${p.left?' gone':''}"><b>${esc(p.name)}</b><i style="--p:${pos/r.len}"></i><em>${p.done?(p.rank===1?'🏁':p.rank+'ᵉ'):pos+'/'+r.len}</em></span>`}).join('');
+}
+function lobbyHTML(){
+  const r=NET&&NET.room;if(!r)return `${onlineTopbar()}<div class="stage"><div class="empty"><b>Connexion…</b></div></div>`;
+  const host=NET.host, live=r.players.filter(p=>!p.left), n=live.length;
+  const segN=(k,items,cur)=>`<div class="seg">${items.map(([v,t])=>`<button class="${String(cur)===String(v)?'on':''}" data-action="netSet" data-k="${k}" data-v="${v}"${host?'':' disabled'} aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('')}</div>`;
+  const lens=[];for(let k=MIN_LEN;k<=MAX_LEN;k++)lens.push([k,k]);
+  return `${onlineTopbar()}
+  <div class="stage lobby">
+    <div class="lob-head"><p class="label">Code de la partie</p>${codeCards(r.code)}
+      <p class="note" style="margin:0">${host?'Tes potes ouvrent LE VAGON, choisissent <b>En ligne</b> et entrent ce code.':'Tu es dans la partie. L’hôte va lancer la course.'}</p>
+      ${host?`<button class="secondary lob-share" data-action="netShare">Partager le code</button>`:''}</div>
+    <section class="panel"><p class="label">Joueurs · ${n}/${NET_MAX}</p><div class="lob-list">${live.map(p=>`<div class="lob-p">${netAv(p)}<b>${esc(p.name)}</b>${p.host?'<small>Hôte</small>':''}${p.id===NET.id?'<small class="me">Toi</small>':''}</div>`).join('')}
+      ${n<2?'<p class="note" style="margin:4px 0 0">En attente d’au moins un autre joueur…</p>':''}</div></section>
+    <section class="panel"><p class="label">Course${host?'':' · réglée par l’hôte'}</p>
+      <div class="row stack"><span>Cartes dans le wagon</span>${segN('len',lens,r.len).replace('class="seg"','class="seg six"')}</div>
+      <div class="row stack"><span>Fin de la course</span>${segN('end',[['all','Jusqu’au bout'],['first','Le 1ᵉʳ arrête tout']],r.end).replace('class="seg"','class="seg two"')}
+        <small class="lob-why">${r.end==='all'?`Tout le monde finit son wagon. Le dernier ${sober()?`prend <b>+${CS_PTS} points</b>`:'boit un <b>cul-sec</b>'}.`:`Dès que le premier finit, c’est fini : les autres ${sober()?'prennent':'boivent'} <b>1 ${sober()?'point':'gorgée'} par carte</b> qu’il leur restait.`}</small></div>
+      <div class="row stack"><span>${sober()?'Points':'Gorgées'} par raté</span>${segN('stake',NUMS.map(v=>[v,v]),r.stake)}</div>
+    </section>
+  </div>
+  <div class="dock">${host?`<button class="primary" data-action="netStart"${n<2?' disabled':''}>${n<2?'En attente de joueurs':'Lancer la course'}</button>`:`<p class="lob-wait"><span class="dot"></span>En attente de l’hôte…</p>`}</div>`;
+}
+function countHTML(){
+  return `${onlineTopbar()}<div class="stage count"><p class="label">Tout le monde en même temps</p><div class="cd" aria-live="assertive">${cdN>0?cdN:'GO'}</div><p class="note">Wagon de ${S.len} cartes · le premier au bout gagne</p></div>`;
+}
+function raceHTML(){
+  const r=NET&&NET.room;if(!r)return homeHTML();
+  const end=r.phase==='end', list=raceRank(r), me=list.find(p=>p.id===NET.id);
+  const head=end?(me&&me.place===1?`<p class="label" style="margin:0">Course terminée</p><h2>🏁 <span>Tu as gagné&nbsp;!</span></h2>`:`<p class="label" style="margin:0">Course terminée · gagnant</p><h2>🏁 <span>${esc(list[0].name)}</span></h2>`)
+    :`<p class="label" style="margin:0">${me&&me.done?`Tu as fini ${me.rank===1?'premier':me.rank+'ᵉ'}`:'Course en cours'}</p><h2>On attend <span>les autres</span></h2>`;
+  const rows=list.map(p=>{const pen=p.pen?`<small class="pen">+${unit(p.pen)} (cartes restantes)</small>`:p.cs?`<small class="pen">${sober()?`+${CS_PTS} points (dernier)`:'Cul-sec 🍺 (dernier)'}</small>`:'';
+    return `<div class="prk rk${end&&p.place===1?' top':''}${p.id===NET.id?' me':''}${p.left?' gone':''}"><span class="n">${p.done?p.rank:'–'}</span>${netAv(p,30)}<b>${esc(p.name)}${p.id===NET.id?' <em class="you">toi</em>':''}<small>${p.left?'a quitté':p.done?'wagon fini':`${p.pos}/${r.len} cartes`}</small>${pen}<span class="rk-bar"><i style="width:${(p.done?1:p.pos/r.len)*100}%"></i></span></b><span class="v">${p.tot} <small>${unitW(p.tot)}</small></span></div>`}).join('');
+  const dock=end?(NET.host?`<button class="primary" data-action="netAgain">Revanche</button><button class="secondary" data-action="netQuit">Quitter la partie</button>`:`<p class="lob-wait"><span class="dot"></span>L’hôte peut lancer une revanche…</p><button class="secondary" data-action="netQuit">Quitter la partie</button>`)
+    :`<button class="secondary" data-action="quit">Quitter la course</button>`;
+  return `${onlineTopbar().replace(/<div class="racebar"[\s\S]*<\/div>$/,'')}
+  <div class="stage"><div class="end-h">${head}</div><section class="podium">${rows}</section></div>
+  <div class="dock btns">${dock}</div>`;
+}
+function onlineSheet(){
+  const body=`<p>Chacun joue sur son téléphone, en même temps. Même nombre de cartes pour tous : <b>le premier qui finit son wagon gagne</b>. Les ratés font ${sober()?'prendre des points':'boire'} comme d’habitude.</p>
+    <button class="primary" data-action="netHost"${netBusy?' disabled':''}>${netBusy&&!joinCode?'Connexion…':'Créer une partie'}</button>
+    <div class="or"><span>ou rejoins tes potes</span></div>
+    <div class="join"><input class="txt" id="join-code" value="${esc(joinCode)}" placeholder="CODE" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la partie" enterkeyhint="go"><button class="secondary" data-action="netJoin"${netBusy?' disabled':''}>${netBusy&&joinCode?'Connexion…':'Rejoindre'}</button></div>
+    <p class="note">Il faut internet sur chaque téléphone. Ton pseudo : <b>${esc(meName())}</b>.</p>`;
+  return {title:'En ligne',body,cta:''};
+}
+
+{const jc=cleanCode(new URLSearchParams(location.search).get('join'));if(jc.length===4){joinCode=jc;S.screen='home';S.tab='play';S.sheet='mode-online';sheetAnim=true}}
 render();
 try{if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}catch(e){}
 </script>
