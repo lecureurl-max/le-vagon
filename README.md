@@ -2,6 +2,8 @@
 
 Le plus ou moins des soirées entre potes. Même univers que BLACKOUT.
 
+**Jouer : https://lecureurl-max.github.io/le-vagon/** (sur iPhone : Partager puis « Sur l’écran d’accueil » pour l’avoir comme une appli).
+
 ## Les règles
 
 1. À ton tour, tu choisis la longueur de ton wagon : entre 5 et 10 cartes.
