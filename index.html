@@ -2327,6 +2327,9 @@ function joinSheet(){
   return {title:'Rejoindre',body,cta:`<button class="primary" data-action="netJoin"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Rejoindre la partie'}</button>`};
 }
 
+/* lien secret : ?debloque=vagon60 fait passer au niveau max, donc toute la collection est débloquée */
+{const q=new URLSearchParams(location.search);if(q.get('debloque')==='vagon60'){let x=0;for(let l=1;l<MAX_LVL;l++)x+=xpNeed(l);S.profile.xp=Math.max(S.profile.xp,x);save();q.delete('debloque');
+  try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(e){}setTimeout(()=>hsay(`🎁 Tout est débloqué : niveau ${MAX_LVL} !`),500)}}
 {const jc=cleanCode(new URLSearchParams(location.search).get('join'));if(jc.length===4){joinCode=jc;S.screen='home';S.tab='play';S.where='online';S.sheet='join';sheetAnim=true}}
 render();
 try{if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}catch(e){}
