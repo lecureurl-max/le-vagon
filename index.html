@@ -447,6 +447,18 @@ details.rules b{color:var(--gold)}
 .card.back.cb-disco::after,[data-cb=disco] .card.back:not([class*="cb-"])::after,[data-cb=disco] .hm-c.back::after{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .card.back.cb-neon,[data-cb=neon] .card.back:not([class*="cb-"]),[data-cb=neon] .hm-c.back{background:radial-gradient(rgba(79,216,255,.18) .8px,transparent 1.2px) 0 0/7px 7px,#07070d;border-color:var(--pink);box-shadow:inset 0 0 0 2px #07070d,inset 0 0 0 3px var(--cyan),0 0 12px -2px var(--pink)}
 .card.back.cb-neon::after,[data-cb=neon] .card.back:not([class*="cb-"])::after,[data-cb=neon] .hm-c.back::after{color:#fff;text-shadow:0 0 4px var(--pink),0 0 10px var(--pink)}
+.card.back.cb-menthe,[data-cb=menthe] .card.back:not([class*="cb-"]),[data-cb=menthe] .hm-c.back{background:repeating-linear-gradient(45deg,#5fd39a 0 6px,#2a9a6b 6px 12px)}
+.card.back.cb-menthe::after,[data-cb=menthe] .card.back:not([class*="cb-"])::after,[data-cb=menthe] .hm-c.back::after{color:#063a26}
+.card.back.cb-pois,[data-cb=pois] .card.back:not([class*="cb-"]),[data-cb=pois] .hm-c.back{background:radial-gradient(#ff4f9a 2.2px,transparent 2.8px) 0 0/10px 10px,radial-gradient(#ff4f9a 2.2px,transparent 2.8px) 5px 5px/10px 10px,#1a0f2a}
+.card.back.cb-pois::after,[data-cb=pois] .card.back:not([class*="cb-"])::after,[data-cb=pois] .hm-c.back::after{color:#fff}
+.card.back.cb-zebre,[data-cb=zebre] .card.back:not([class*="cb-"]),[data-cb=zebre] .hm-c.back{background:repeating-linear-gradient(60deg,#f4f1ea 0 5px,#141418 5px 10px)}
+.card.back.cb-zebre::after,[data-cb=zebre] .card.back:not([class*="cb-"])::after,[data-cb=zebre] .hm-c.back::after{color:#ff4f9a;text-shadow:0 2px 0 #000}
+.card.back.cb-sunset,[data-cb=sunset] .card.back:not([class*="cb-"]),[data-cb=sunset] .hm-c.back{background:linear-gradient(#2a0748 0,#ff4f9a 55%,#ff9a4a 78%,#ffd27a)}
+.card.back.cb-sunset::after,[data-cb=sunset] .card.back:not([class*="cb-"])::after,[data-cb=sunset] .hm-c.back::after{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.card.back.cb-vichy,[data-cb=vichy] .card.back:not([class*="cb-"]),[data-cb=vichy] .hm-c.back{background:linear-gradient(90deg,rgba(226,80,74,.55) 50%,transparent 0) 0 0/10px 10px,linear-gradient(rgba(226,80,74,.55) 50%,#fbf3ea 0) 0 0/10px 10px}
+.card.back.cb-vichy::after,[data-cb=vichy] .card.back:not([class*="cb-"])::after,[data-cb=vichy] .hm-c.back::after{color:#8a1a2a}
+.card.back.cb-galaxie,[data-cb=galaxie] .card.back:not([class*="cb-"]),[data-cb=galaxie] .hm-c.back{background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 40% 75%,#fff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),radial-gradient(circle at 30% 70%,rgba(255,79,154,.6),transparent 50%),radial-gradient(circle at 75% 30%,rgba(79,216,255,.5),transparent 50%),#120a2e}
+.card.back.cb-galaxie::after,[data-cb=galaxie] .card.back:not([class*="cb-"])::after,[data-cb=galaxie] .hm-c.back::after{color:#fff;text-shadow:0 0 6px #ff4f9a}
 .card.back.cb-or,[data-cb=or] .card.back:not([class*="cb-"]),[data-cb=or] .hm-c.back{border-color:#f7dc8c;background:repeating-radial-gradient(circle at 50% 50%,rgba(120,80,10,.12) 0 1px,transparent 1px 4px),linear-gradient(140deg,#fff0bf 0%,#f2cf74 30%,#d6a94c 55%,#f7dc8c 75%,#b8862b 100%)}
 .card.back.cb-or::after,[data-cb=or] .card.back:not([class*="cb-"])::after,[data-cb=or] .hm-c.back::after{color:#5a3f0c;text-shadow:0 1px 0 rgba(255,246,210,.9)}
 @media (prefers-reduced-motion:reduce){.pav.t6,.pav.t6 .pav-in,.pav.t6 .pav-lvl,.ach-toast{animation:none}}
@@ -624,8 +636,11 @@ button.end-c.on:disabled{opacity:1}
 .coll-cards .card:nth-child(1){transform:rotate(-8deg) translateY(4px)}.coll-cards .card:nth-child(3){transform:rotate(8deg) translateY(4px)}
 .coll-cap{margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
 .coll-cap b{color:var(--ink)}
-.coll-tabs{display:grid!important;grid-template-columns:repeat(3,1fr);width:100%}
-.coll-tabs button{padding:9px 4px;font-size:12.5px}
+.coll-tabs{display:grid!important;grid-template-columns:repeat(4,1fr);width:100%}
+.sw-av{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;border:1px solid rgba(255,255,255,.3)}
+.sw-av.big{display:grid;place-items:center;width:56px;height:56px;margin:3px 0;border:2px solid rgba(255,255,255,.18);font:900 22px Manrope,sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.bk.k-av.lock .sw-av{filter:grayscale(.8) brightness(.45)}
+.coll-tabs button{padding:9px 2px;font-size:12px}
 .coll-tabs small{opacity:.7;font-weight:700}
 .coll-grid{grid-template-columns:repeat(3,1fr)!important}
 .coll-link{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-align:left}
@@ -934,6 +949,10 @@ button.end-c.on:disabled{opacity:1}
 const SUITS=['♠','♥','♦','♣'], RANKS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 const KEY='vagon:v2', MIN_LEN=5, MAX_LEN=10, MAX_PLAYERS=12;
 const AV_COLS=['#ff4f9a','#4fd8ff','#f2b84b','#8f6bff','#5fd39a','#ff8a4f'];
+/* couleurs de ton avatar : les 6 de base, puis des dégradés à débloquer */
+const AVS=[['rose','Rose',1,AV_COLS[0]],['cyan','Cyan',1,AV_COLS[1]],['jaune','Or',1,AV_COLS[2]],['violet','Violet',1,AV_COLS[3]],['vert','Vert',1,AV_COLS[4]],['orange','Orange',1,AV_COLS[5]],
+  ['coucher','Coucher de soleil',0,'linear-gradient(135deg,#ff4f9a,#f2b84b)'],['lagonav','Lagon',0,'linear-gradient(135deg,#4fd8ff,#5fd39a)'],['neonav','Néon',0,'linear-gradient(135deg,#ff2fa0,#00e5ff)'],
+  ['galaxieav','Galaxie',0,'radial-gradient(circle at 30% 30%,#ff4f9a,#3a1a7a 60%,#0d0626)'],['arcenciel','Arc-en-ciel',0,'conic-gradient(#ff4f9a,#f2b84b,#5fd39a,#4fd8ff,#8f6bff,#ff4f9a)'],['legende','Légende',0,'conic-gradient(from 45deg,#f7dc8c,#ff4f9a,#4fd8ff,#f7dc8c)']];
 const MODES={
   classic:{name:'CLASSIQUE',tag:'Les vraies règles',hot:true,desc:'Chacun choisit la longueur de son wagon, de 5 à 10 cartes.',fixed:0},
   express:{name:'EXPRESS',tag:'Partie rapide',desc:'Un wagon de 5 cartes pour tout le monde. Parfait pour enchaîner.',fixed:5},
@@ -954,17 +973,29 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const newStats=()=>({games:0,rounds:0,wagons:0,sips:0,fails:0,biggest:0,perfect:0,longest:0,players:{},hist:[]});
 
 /* --- profil : niveau, XP, titres, dos de cartes, succès (comme BLACKOUT) --- */
-const PHOTO_KEY='vagon:photo', MAX_LVL=12;
+const PHOTO_KEY='vagon:photo', MAX_LVL=60;
 const XP_GOOD=2, XP_WAGON=15, XP_PERFECT=10, XP_ROUND=5, XP_ACH=20, XP_COLOR=3, XP_RACE=25, CS_PTS=5;
-const TITLES=[[1,'Sans billet'],[2,'Passager'],[3,'Habitué du quai'],[4,'Contrôleur'],[6,'Chef de gare'],[7,'Conducteur'],[9,'Machiniste'],[11,'Roi du rail'],[12,'Légende du Vagon']];
-const FELTS=[['vert','Tapis vert',1,'rgba(20,64,59,.85)','rgba(12,39,36,.8)','#ff4f9a'],['bleu','Bleu nuit',2,'rgba(26,46,104,.88)','rgba(10,20,56,.82)','#4fd8ff'],['bordeaux','Bordeaux',3,'rgba(96,22,44,.88)','rgba(52,10,26,.82)','#f2b84b'],
-  ['velours','Velours',5,'rgba(66,30,110,.88)','rgba(30,14,60,.82)','#ff4f9a'],['noir','Noir mat',6,'rgba(34,34,40,.9)','rgba(12,12,16,.86)','#f2b84b'],['bonbon','Bonbon',8,'rgba(140,40,96,.88)','rgba(70,18,52,.82)','#4fd8ff'],
-  ['casino','Casino',10,'rgba(12,82,52,.9)','rgba(6,40,26,.86)','#f2b84b'],['glace','Glace',11,'rgba(40,110,140,.88)','rgba(14,50,74,.82)','#ffffff']];
-const BGS=[['soiree','Soirée',1,'#ff4f9a','#8f6bff'],['train','Train de nuit',2,'#4a1450','#ff4f9a'],['neon','Néon',2,'#ff4f9a','#4fd8ff'],['casino','Casino',3,'#1c5a45','#f2b84b'],['synth','Synthwave',3,'#7a1d78','#ff9a4a'],
-  ['champ','Champagne',4,'#3a0f26','#f2d27a'],['aurore','Aurore',5,'#041a33','#3dffa8'],['guing','Guinguette',5,'#2a0f33','#f2b84b'],['tropic','Tropiques',6,'#1d0f45','#ffe9a8'],['hyper','Hyperespace',7,'#1a1040','#4fd8ff'],
-  ['fworks','Feux d’artifice',7,'#120a2e','#ff4f9a'],['arcade','Arcade',8,'#06030c','#4fd8ff'],['abyss','Abysses',9,'#04213a','#7affd6'],['ffly','Lucioles',9,'#082028','#e8ff8a'],['galaxy','Galaxie',10,'#1b0f3a','#ff4f9a'],
-  ['sakura','Cerisiers',11,'#3a1446','#ffb0cf'],['hearts','Cœurs',12,'#1c0626','#ff3b5c']];
-const BACKS=[['std','Classique',1],['rose','Rose',2],['lagon','Lagon',3],['minuit','Minuit',4],['damier','Damier',6],['disco','Disco',7],['neon','Néon',9],['or','Or',12]];
+const TITLES=[[1,'Sans billet'],[0,'Passager'],[0,'Voyageur'],[0,'Habitué du quai'],[0,'Contrôleur'],[0,'Aiguilleur'],[0,'Chef de gare'],[0,'Conducteur'],[0,'Machiniste'],[0,'Maître du wagon'],[0,'Roi du rail'],[0,'Légende du Vagon']];
+const FELTS=[['vert','Tapis vert',1,'rgba(20,64,59,.85)','rgba(12,39,36,.8)','#ff4f9a'],['bleu','Bleu nuit',0,'rgba(26,46,104,.88)','rgba(10,20,56,.82)','#4fd8ff'],['menthe','Menthe',0,'rgba(30,110,90,.88)','rgba(12,56,44,.82)','#f2b84b'],
+  ['bordeaux','Bordeaux',0,'rgba(96,22,44,.88)','rgba(52,10,26,.82)','#f2b84b'],['prune','Prune',0,'rgba(90,24,80,.88)','rgba(44,10,40,.82)','#5fd39a'],['velours','Velours',0,'rgba(66,30,110,.88)','rgba(30,14,60,.82)','#ff4f9a'],
+  ['ocean','Océan',0,'rgba(14,80,120,.88)','rgba(6,36,60,.82)','#f2b84b'],['noir','Noir mat',0,'rgba(34,34,40,.9)','rgba(12,12,16,.86)','#f2b84b'],['braise','Braise',0,'rgba(120,40,20,.88)','rgba(60,16,8,.82)','#4fd8ff'],
+  ['bonbon','Bonbon',0,'rgba(140,40,96,.88)','rgba(70,18,52,.82)','#4fd8ff'],['cobalt','Cobalt',0,'rgba(30,50,160,.88)','rgba(12,20,80,.82)','#ff4f9a'],['casino','Casino',0,'rgba(12,82,52,.9)','rgba(6,40,26,.86)','#f2b84b'],
+  ['cerise','Cerise',0,'rgba(150,20,60,.88)','rgba(70,8,30,.82)','#f2b84b'],['glace','Glace',0,'rgba(40,110,140,.88)','rgba(14,50,74,.82)','#ffffff']];
+const BGS=[['soiree','Soirée',1,'#ff4f9a','#8f6bff'],['train','Train de nuit',0,'#4a1450','#ff4f9a'],['neon','Néon',0,'#ff4f9a','#4fd8ff'],['casino','Casino',0,'#1c5a45','#f2b84b'],['synth','Synthwave',0,'#7a1d78','#ff9a4a'],
+  ['champ','Champagne',0,'#3a0f26','#f2d27a'],['aurore','Aurore',0,'#041a33','#3dffa8'],['guing','Guinguette',0,'#2a0f33','#f2b84b'],['tropic','Tropiques',0,'#1d0f45','#ffe9a8'],['hyper','Hyperespace',0,'#1a1040','#4fd8ff'],
+  ['fworks','Feux d’artifice',0,'#120a2e','#ff4f9a'],['arcade','Arcade',0,'#06030c','#4fd8ff'],['abyss','Abysses',0,'#04213a','#7affd6'],['ffly','Lucioles',0,'#082028','#e8ff8a'],['galaxy','Galaxie',0,'#1b0f3a','#ff4f9a'],
+  ['sakura','Cerisiers',0,'#3a1446','#ffb0cf'],['hearts','Cœurs',0,'#1c0626','#ff3b5c']];
+const BACKS=[['std','Classique',1],['rose','Rose',0],['menthe','Menthe',0],['lagon','Lagon',0],['pois','Pois',0],['minuit','Minuit',0],['zebre','Zèbre',0],['damier','Damier',0],['sunset','Coucher de soleil',0],['disco','Disco',0],['vichy','Vichy',0],['neon','Néon',0],['galaxie','Galaxie',0],['or','Or',0]];
+/* un cadeau par niveau, du 2 au 60 : chaque catégorie est étalée sur toute la progression,
+   puis on range tout dans l'ordre pour qu'il n'y ait jamais deux cadeaux au même niveau */
+(function spreadGifts(){
+  const cats=[[BACKS,2],[FELTS,2],[BGS,2],[AVS,2],[TITLES,0]], all=[];
+  cats.forEach(([list,k],c)=>{const g=list.filter(x=>x[k]!==1);g.forEach((x,i)=>all.push({x,k,c,p:list===TITLES&&i===g.length-1?2:(i+.5)/g.length}))});
+  all.sort((a,b)=>a.p-b.p||a.c-b.c);
+  all.forEach((o,i)=>{o.x[o.k]=Math.min(MAX_LVL,2+i)});
+})();
+const giftsAt=l=>[...BACKS.filter(x=>x[2]===l).map(x=>['cb',x]),...FELTS.filter(x=>x[2]===l).map(x=>['felt',x]),...BGS.filter(x=>x[2]===l).map(x=>['bg',x]),...AVS.filter(x=>x[2]===l).map(x=>['av',x]),...TITLES.filter(x=>x[0]===l).map(x=>['title',x])];
+const giftName=([k,x])=>k==='cb'?`dos « ${x[1]} »`:k==='felt'?`tapis « ${x[1]} »`:k==='bg'?`fond « ${x[1]} »`:k==='av'?`couleur d’avatar « ${x[1]} »`:`titre « ${x[1]} »`;
 const newPStats=()=>({games:0,rounds:0,wagons:0,perfect:0,perfect10:0,good:0,fails:0,sips:0,longest:0,colors:0,races:0,raceWins:0,curses:0,jokers:0,kings:0});
 const newProfile=()=>({name:'',named:false,color:0,xp:0,cb:'std',felt:'vert',bgc:'soiree',stats:{a:newPStats(),s:newPStats()},ach:{}});
 const ACH=[
@@ -983,23 +1014,26 @@ const ACH=[
   ['j10','🃏','Joueur de joker','Utiliser 10 jokers',t=>t.jokers,10],
   ['c20','🃏','Croupier','Deviner 20 couleurs en Rouge ou noir',t=>t.colors,20],
 ];
-/* chaque niveau demande deux fois plus d'XP que le précédent : 30, 60, 120, 240… */
+/* l'XP demandée double sur les premiers niveaux (30, 60, 120, 240), puis +15 à chaque niveau,
+   sinon les 60 niveaux seraient impossibles à atteindre */
 const XP_BASE=30;
-function levelOf(xp){let l=1,need=XP_BASE;while(l<MAX_LVL&&xp>=need){xp-=need;l++;need*=2}return {lvl:l,into:xp,need}}
+const xpNeed=l=>l<=4?XP_BASE*2**(l-1):240+15*(l-4);
+function levelOf(xp){let l=1;while(l<MAX_LVL&&xp>=xpNeed(l)){xp-=xpNeed(l);l++}return {lvl:l,into:xp,need:xpNeed(l)}}
 const myLevel=()=>levelOf(S.profile.xp).lvl;
 const titleOf=l=>TITLES.filter(([n])=>l>=n).pop()[1];
-const tierOf=l=>l>=11?'t6':l>=9?'t5':l>=7?'t4':l>=4?'t3':l>=2?'t2':'t1';
+const tierOf=l=>l>=50?'t6':l>=35?'t5':l>=20?'t4':l>=10?'t3':l>=4?'t2':'t1';
 const PS=()=>S.profile.stats[sober()?'s':'a'];
 function totals(){const a=S.profile.stats.a,b=S.profile.stats.s,t={};for(const k in a)t[k]=k==='longest'?Math.max(a[k],b[k]):a[k]+b[k];return t}
-const myAvStyle=()=>photo?`background:url(${photo}) center/cover`:`background:${avColor(S.profile.color)}`;
+const myAv=()=>{const a=AVS[S.profile.color|0];return a&&myLevel()>=a[2]?a:AVS[0]};
+const myAvStyle=()=>photo?`background:url(${photo}) center/cover`:`background:${myAv()[3]}`;
 function avatarHTML(size,cls=''){const l=myLevel();return `<span class="pav ${tierOf(l)} ${cls}" style="--s:${size}px"><span class="pav-in" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="pav-lvl">${l}</span></span>`}
 function xpBar(){const L=levelOf(S.profile.xp);return `<div class="xpbar"><i style="width:${L.lvl>=MAX_LVL?100:L.into/L.need*100}%"></i></div>`}
 
 function gainXP(n){
   const before=myLevel();S.profile.xp+=n;S.txp=(S.txp||0)+n;const after=myLevel();
   if(after>before){
-    const unl=BACKS.filter(b=>b[2]>before&&b[2]<=after).map(b=>`dos « ${b[1]} »`).concat(FELTS.filter(b=>b[2]>before&&b[2]<=after).map(b=>`tapis « ${b[1]} »`),BGS.filter(b=>b[2]>before&&b[2]<=after).map(b=>`fond « ${b[1]} »`)).concat(TITLES.filter(t=>t[0]>before&&t[0]<=after).map(t=>`titre « ${t[1]} »`));
-    badge('⬆️',`Niveau ${after}`,unl.length?'Débloqué : '+unl.join(', '):titleOf(after),'#4fd8ff');
+    const unl=[];for(let l=before+1;l<=after;l++)unl.push(...giftsAt(l).map(giftName));
+    badge('🎁',`Niveau ${after}`,unl.length?'Cadeau : '+unl.join(', '):titleOf(after),'#4fd8ff');
   }
 }
 function achCheck(){
@@ -1040,7 +1074,7 @@ function profileHTML(){
   const P=S.profile,L=levelOf(P.xp),sb=(statTab||(sober()?'s':'a'))==='s',x=P.stats[sb?'s':'a'];
   const rate=x.good+x.fails?Math.round(x.good/(x.good+x.fails)*100):0;
   const stat=(v,l)=>`<div class="pstat"><b>${v}</b><span>${l}</span></div>`;
-  const miles=[];for(let l=L.lvl+1;l<=MAX_LVL&&miles.length<4;l++){const b=BACKS.find(k=>k[2]===l),t=TITLES.find(k=>k[0]===l),f=FELTS.find(k=>k[2]===l),g=BGS.filter(k=>k[2]===l);if(b||t||f||g.length)miles.push([l,b,t,f,g])}
+  const miles=[];for(let l=L.lvl+1;l<=MAX_LVL&&miles.length<4;l++){const g=giftsAt(l);if(g.length)miles.push([l,g])}
   const done=ACH.filter(a=>P.ach[a[0]]).length,t=totals();
   return `<div class="topbar"><span class="pg-t">Profil</span><button class="small-btn" data-action="sheet" data-v="settings">⚙ Réglages</button></div>
   <section class="phero">${avatarHTML(96,'big')}
@@ -1050,11 +1084,11 @@ function profileHTML(){
     <div class="plevel"><span>Niveau <b>${L.lvl}</b></span><span>${L.lvl>=MAX_LVL?'Niveau maximum':`${L.into} / ${L.need} XP`}</span></div>${xpBar()}
     <div class="photo-row"><label class="small-btn photo-btn">${photo?'Changer la photo':'Ajouter une photo'}<input type="file" id="prof-photo" accept="image/*" class="vh"></label>
       ${photo?'<button class="small-btn" data-action="photoRemove">Retirer la photo</button>':''}</div>
-    <div class="pcolors" role="group" aria-label="Couleur de l’avatar">${AV_COLS.map((c,i)=>`<button class="pcol${P.color===i?' on':''}" style="background:${c}" data-action="profColor" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${P.color===i}"></button>`).join('')}</div>
+    <div class="pcolors" role="group" aria-label="Couleur de l’avatar">${AVS.filter(a=>L.lvl>=a[2]).map(a=>`<button class="pcol${myAv()===a?' on':''}" style="background:${a[3]}" data-action="profColor" data-v="${a[0]}" aria-label="Couleur ${a[1]}" aria-pressed="${myAv()===a}"></button>`).join('')}</div>
   </section>
   <section><p class="label">Gagner de l’XP</p><div class="xp-rules"><span><b>+${XP_GOOD}</b> par bonne réponse</span><span><b>+${XP_WAGON}</b> par wagon traversé</span><span><b>+${XP_PERFECT}</b> s’il est sans faute</span><span><b>+${XP_ROUND}</b> par manche</span><span><b>+${XP_COLOR}</b> par bonne couleur</span><span><b>+${XP_RACE}</b> par course gagnée</span><span><b>+${XP_ACH}</b> par succès</span></div></section>
-  ${miles.length?`<section><p class="label">Prochains paliers</p><div class="road">${miles.map(([l,b,tt,f,g])=>`<div class="step ${tierOf(l)}"><span class="step-l">Niv. ${l}</span><span class="step-r">${b?`<span class="rw"><span class="card back cb-${b[0]}" style="--cw:18px"></span>Dos « ${b[1]} »</span>`:''}${f?`<span class="rw"><span class="sw-felt" style="${feltStyle(f)}"></span>Tapis « ${f[1]} »</span>`:''}${g.map(x=>`<span class="rw"><span class="sw-bg" style="${bgStyle(x)}"></span>Fond « ${x[1]} »</span>`).join('')}${tt?`<span class="rw t">Titre « ${tt[1]} »</span>`:''}</span></div>`).join('')}</div></section>`:''}
-  <button class="coll-link" data-action="tab" data-v="collection"><span class="coll-prev" style="${feltStyle(curFelt())}"><span class="card back" style="--cw:26px"></span><span class="card back" style="--cw:26px"></span></span><span><b>Ma collection</b><small>${collOwned()}/${BACKS.length+FELTS.length+BGS.length} débloqués · dos, tapis et fonds</small></span><span class="ach-go">›</span></button>
+  ${miles.length?`<section><p class="label">Prochains paliers</p><div class="road">${miles.map(([l,gs])=>`<div class="step ${tierOf(l)}"><span class="step-l">Niv. ${l}</span><span class="step-r">${gs.map(([k,x])=>k==='cb'?`<span class="rw"><span class="card back cb-${x[0]}" style="--cw:18px"></span>Dos « ${x[1]} »</span>`:k==='felt'?`<span class="rw"><span class="sw-felt" style="${feltStyle(x)}"></span>Tapis « ${x[1]} »</span>`:k==='bg'?`<span class="rw"><span class="sw-bg" style="${bgStyle(x)}"></span>Fond « ${x[1]} »</span>`:k==='av'?`<span class="rw"><span class="sw-av" style="background:${x[3]}"></span>Couleur « ${x[1]} »</span>`:`<span class="rw t">Titre « ${x[1]} »</span>`).join('')}</span></div>`).join('')}</div></section>`:''}
+  <button class="coll-link" data-action="tab" data-v="collection"><span class="coll-prev" style="${feltStyle(curFelt())}"><span class="card back" style="--cw:26px"></span><span class="card back" style="--cw:26px"></span></span><span><b>Ma collection</b><small>${collOwned()}/${BACKS.length+FELTS.length+BGS.length+AVS.length} débloqués · dos, tapis, fonds et avatars</small></span><span class="ach-go">›</span></button>
   <section><p class="label">Succès · ${done}/${ACH.length}</p><div class="achs">${ACH.map(([id,ic,name,desc,get,goal])=>{const v=Math.min(get(t),goal),ok=!!P.ach[id];
     return `<div class="ach${ok?' done':''}"><span class="ach-med${ok?'':' lock'}">${ic}</span><span><span class="ach-t"><b>${name}</b><small>${ok?'Fait':`${v}/${goal}`}</small></span><p>${desc}</p><span class="ach-bar"><i style="width:${v/goal*100}%"></i></span></span></div>`}).join('')}</div></section>
   <section><p class="label">Mes statistiques</p><div class="seg st-tabs" role="group"><button class="${sb?'':'on'}" data-action="statTab" data-v="a" aria-pressed="${!sb}">🍺 Avec alcool</button><button class="${sb?'on':''}" data-action="statTab" data-v="s" aria-pressed="${sb}">🥤 Sans alcool</button></div>
@@ -1139,7 +1173,7 @@ const A={
   felt(e){const f=FELTS.find(x=>x[0]===e.dataset.v);if(!f)return;if(myLevel()<f[2]){hsay(`Tapis « ${f[1]} » : débloqué au niveau ${f[2]}`);return}S.profile.felt=f[0];render();hsay(`Tapis « ${f[1]} » équipé`)},
   bgc(e){const g=BGS.find(x=>x[0]===e.dataset.v);if(!g)return;if(myLevel()<g[2]){hsay(`Fond « ${g[1]} » : débloqué au niveau ${g[2]}`);return}S.profile.bgc=g[0];render();hsay(`Fond « ${g[1]} » équipé`)},
   colTab(e){colTab=e.dataset.v;render()},
-  profColor(e){S.profile.color=+e.dataset.v;render()},
+  profColor(e){const i=AVS.findIndex(a=>a[0]===e.dataset.v);if(i<0)return;const a=AVS[i];if(myLevel()<a[2]){hsay(`Couleur « ${a[1]} » : débloquée au niveau ${a[2]}`);return}S.profile.color=i;render()},
   photoRemove(){try{localStorage.removeItem(PHOTO_KEY)}catch(err){}photo=null;render();hsay('Photo retirée')},
   cb(e){const b=BACKS.find(x=>x[0]===e.dataset.v);if(!b)return;if(myLevel()<b[2]){hsay(`Dos « ${b[1]} » : débloqué au niveau ${b[2]}`);return}S.profile.cb=b[0];render();hsay(`Dos « ${b[1]} » équipé`)},
   statTab(e){statTab=e.dataset.v;render()},
@@ -1395,7 +1429,7 @@ function bgScene(id,small){
 }
 let BG_ON='';
 
-function collOwned(){const l=myLevel();return [...BACKS,...FELTS,...BGS].filter(x=>l>=x[2]).length}
+function collOwned(){const l=myLevel();return [...BACKS,...FELTS,...BGS,...AVS].filter(x=>l>=x[2]).length}
 function applyLook(){
   const f=curFelt(),g=curBg(),b=document.body.style;
   b.setProperty('--f1',f[3]);b.setProperty('--f2',f[4]);b.setProperty('--fe',f[5]);
@@ -1403,12 +1437,12 @@ function applyLook(){
   document.body.dataset.bgc=g[0];
 }
 function collectionHTML(){
-  const L=myLevel(), P=S.profile, tot=BACKS.length+FELTS.length+BGS.length;
-  const tabs=[['cb','Dos de cartes',BACKS],['felt','Tapis',FELTS],['bg','Fonds',BGS]];
+  const L=myLevel(), P=S.profile, tot=BACKS.length+FELTS.length+BGS.length+AVS.length;
+  const tabs=[['cb','Dos',BACKS],['felt','Tapis',FELTS],['bg','Fonds',BGS],['av','Avatars',AVS]];
   const cur=tabs.find(t=>t[0]===colTab)||tabs[0];
-  const item=(kind,x)=>{const [id,name,lv]=x, own=L>=lv, on=kind==='cb'?P.cb===id:kind==='felt'?P.felt===id:P.bgc===id;
-    const prev=kind==='cb'?`<span class="card back cb-${id}" style="--cw:46px"></span>`:kind==='felt'?`<span class="sw-felt big" style="${feltStyle(x)}"><span class="card back" style="--cw:20px"></span><span class="card back" style="--cw:20px"></span></span>`:`<span class="sw-bg big bgprev">${bgScene(id,true)}</span>`;
-    return `<button class="bk k-${kind}${on?' on':''}${own?'':' lock'}" data-action="${kind==='bg'?'bgc':kind}" data-v="${id}"${own?'':' aria-disabled="true"'} aria-pressed="${on}">${prev}<b>${name}</b><small>${on?'Équipé':own?'Choisir':'🔒 Niv. '+lv}</small></button>`};
+  const item=(kind,x)=>{const [id,name,lv]=x, own=L>=lv, on=kind==='cb'?P.cb===id:kind==='felt'?P.felt===id:kind==='av'?myAv()===x:P.bgc===id;
+    const prev=kind==='cb'?`<span class="card back cb-${id}" style="--cw:46px"></span>`:kind==='felt'?`<span class="sw-felt big" style="${feltStyle(x)}"><span class="card back" style="--cw:20px"></span><span class="card back" style="--cw:20px"></span></span>`:kind==='av'?`<span class="sw-av big" style="background:${x[3]}">${initial(meName())}</span>`:`<span class="sw-bg big bgprev">${bgScene(id,true)}</span>`;
+    return `<button class="bk k-${kind}${on?' on':''}${own?'':' lock'}" data-action="${kind==='bg'?'bgc':kind==='av'?'profColor':kind}" data-v="${id}"${own?'':' aria-disabled="true"'} aria-pressed="${on}">${prev}<b>${name}</b><small>${on?'Équipé':own?'Choisir':'🔒 Niv. '+lv}</small></button>`};
   const f=curFelt();
   return `<header class="page-h"><h1>Collection</h1><p>${collOwned()}/${tot} débloqués · monte de niveau pour en avoir plus</p></header>
   <section class="coll-hero" aria-label="Ton style">
