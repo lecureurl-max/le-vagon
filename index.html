@@ -667,6 +667,139 @@ button.end-c.on:disabled{opacity:1}
 .hm-mode.bonus{background:linear-gradient(135deg,#8f6bff 0%,#4a1d7a 55%,#16091f 100%);box-shadow:0 12px 30px -14px var(--purple)}
 .hm-mode.bonus .hm-c:nth-child(2){animation:hop 2.5s ease-in-out infinite}
 
+/* ---------- Collection (comme BLACKOUT) ---------- */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.item{display:grid;gap:8px;align-content:start;padding:12px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line);--rc:var(--muted);min-width:0}
+.item.r-r{--rc:var(--cyan)}.item.r-e{--rc:var(--purple)}.item.r-l{--rc:var(--gold)}
+.item.owned{border-color:color-mix(in srgb,var(--rc) 55%,transparent)}
+.item.eq{border-color:var(--rc);box-shadow:0 0 22px -8px var(--rc)}
+.item .name{font-weight:800;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.rar{justify-self:start;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rc)}
+.prev{height:108px;display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.25);--cw:50px;overflow:hidden}
+.item .buy{padding:9px;border-radius:10px;font-weight:800;font-size:13px;background:var(--gold);color:var(--gold-ink)}
+.item .buy.ghost-b{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.item .buy.on{background:transparent;color:var(--rc);border:1.5px solid var(--rc)}
+.col-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.col-sum .cs-box{padding:10px 4px;font-size:11px}.col-sum .cs-box b{font-size:17px}
+.cs-box{display:grid;gap:2px;justify-items:center;padding:12px 6px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line);color:var(--muted);font-size:12px;font-weight:700}
+.cs-box b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--ink)}
+.cs-box b small{font-size:12px;color:var(--muted)}
+.cs-box.on{border-color:var(--gold);background:rgba(242,184,75,.12);color:var(--ink);box-shadow:0 0 20px -8px var(--gold)}
+.item.locked .prev{filter:saturate(.45) brightness(.8);opacity:.75}
+.item.locked{position:relative}
+.item.locked .prev::after{content:'';position:absolute;inset:0}
+.item.locked .name{color:var(--muted)}
+.lock-t{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--muted);padding:6px 0}
+.lock-t svg{width:12px;height:12px;flex:none}
+.buy.ghost-b[data-action=equip]{background:linear-gradient(180deg,#ff6aae,#e23d86);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:800 14px Manrope,sans-serif;box-shadow:0 6px 16px -6px rgba(255,79,154,.9),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;transition:transform .12s,filter .12s}
+.buy.ghost-b[data-action=equip]:hover{filter:brightness(1.08)}
+.buy.ghost-b[data-action=equip]:active{transform:scale(.96)}
+.buy.ghost-b[data-action=equip]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.item .buy.on,.col-info .buy.on{font:800 14px Manrope,sans-serif;padding:9px 14px;border-radius:10px}
+.item .buy.on::before,.col-info .buy.on::before{content:"✓ "}
+.item .buy.on,.col-info .buy.on{opacity:1;color:var(--win);border:1.5px solid var(--win);background:rgba(95,211,154,.14)}
+.tb-dot{position:absolute;top:3px;right:calc(50% - 22px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#ff3b30;color:#fff;font:800 10px/17px Manrope,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #120b22,0 0 10px rgba(255,59,48,.7);animation:dotPop .4s cubic-bezier(.2,.9,.3,1.4) both;pointer-events:none}
+.tb-dot.dot{min-width:11px;width:11px;height:11px;padding:0;top:6px;right:calc(50% - 16px)}
+@keyframes dotPop{from{transform:scale(0)}}
+.cs-box{position:relative}.cs-box .tb-dot{top:-5px;right:-4px}
+.tabs .tab{position:relative}.tabs .tab .tb-dot{top:-3px;right:-3px}
+.item,.coldeck{position:relative}
+.new-tag{position:absolute;top:-7px;left:50%;translate:-50% 0;z-index:3;padding:2px 9px;border-radius:999px;background:#ff3b30;color:#fff;font:800 10px/1.5 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 12px rgba(255,59,48,.6);pointer-events:none}
+.col-hero{position:relative;display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;padding:12px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -22px rgba(0,0,0,.8);overflow:hidden;margin-bottom:12px}
+.col-hero::before{content:'';position:absolute;inset:-40% -10% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,184,75,.22),transparent 70%);pointer-events:none}
+.ch-scene{position:relative;height:150px;border-radius:16px;overflow:hidden;border:2px solid #05030a;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 24px -10px rgba(0,0,0,.9)}
+.ch-scene>.bgx{position:absolute;inset:0}
+.ch-felt{position:absolute;left:-8%;right:-8%;bottom:-30px;height:92px;padding:0;border-radius:50% 50% 0 0/40px 40px 0 0;border-top:3px solid var(--pink);border-bottom:0;box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+.ch-cards{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;--cw:40px}
+.ch-cards .card{box-shadow:0 6px 14px rgba(0,0,0,.55)}
+.ch-cards .card:nth-child(1){rotate:-14deg;translate:10px 4px}
+.ch-cards .card:nth-child(2){z-index:1;translate:0 -4px}
+.ch-cards .card:nth-child(3){rotate:12deg;translate:-10px 4px}
+.ch-info{position:relative;display:grid;gap:3px;min-width:0}
+.ch-k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ch-pct{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--ink)}
+.ch-pct small{font-size:20px;margin-left:2px;color:var(--muted)}
+.ch-sub{font-size:12px;font-weight:700;color:var(--muted)}
+.ch-track{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 2px}
+.ch-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--gold));box-shadow:0 0 12px rgba(242,184,75,.6)}
+
+.col-sum{gap:8px;margin-bottom:6px}
+.cs-box{gap:4px;padding:10px 6px 9px;border-radius:16px;font-size:11px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));transition:transform .15s,border-color .15s}
+.cs-box:active{transform:scale(.96)}
+.cs-box b{font-size:17px;line-height:1}
+.cs-box .cs-l{font-weight:800;line-height:1.15;text-align:center}
+.cs-box.on{background:linear-gradient(180deg,rgba(242,184,75,.22),rgba(242,184,75,.06));color:var(--ink)}
+.cs-bar{width:70%;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.cs-bar i{display:block;height:100%;background:var(--gold);border-radius:inherit}
+.cs-box>i[class^=ci-]{position:relative;display:block;width:30px;height:24px;margin-bottom:2px}
+.ci-back::before,.ci-back::after{content:'';position:absolute;width:15px;height:21px;border-radius:3px;border:2px solid #f6eedf;background:repeating-linear-gradient(45deg,#ff4f9a 0 3px,#7a2c6e 3px 6px);top:1px}
+.ci-back::before{left:4px;rotate:-12deg}.ci-back::after{left:11px;rotate:10deg;background:repeating-linear-gradient(45deg,#f2b84b 0 3px,#6b4a12 3px 6px)}
+.ci-felt{border-radius:50% 50% 6px 6px/60% 60% 6px 6px;background:radial-gradient(120% 120% at 50% 0,#1f8f6a,#0c3d31);border-top:2px solid var(--pink);height:18px!important;margin-top:4px}
+.ci-face{display:grid!important;place-items:center;width:18px!important;height:24px!important;border-radius:3px;background:#f6eedf;color:#e2335a;font:800 12px Manrope,sans-serif;box-shadow:5px 2px 0 -1px #c9bfae}
+.ci-face b{font-size:12px}
+.ci-bg{width:18px!important;height:26px!important;border-radius:4px;background:radial-gradient(circle at 70% 25%,#fff8 0 2px,transparent 3px),linear-gradient(180deg,#3a1d6b,#ff4f9a);border:2px solid #05030a;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+
+.col-tip{margin:4px 0 0}
+.rar-h{--rc:#b9b3c9;display:flex;align-items:center;gap:8px;margin:18px 0 10px}
+.rar-h.r-r{--rc:var(--cyan)}.rar-h.r-e{--rc:var(--purple)}.rar-h.r-l{--rc:var(--gold)}
+.rar-gem{width:12px;height:12px;rotate:45deg;border-radius:3px;background:linear-gradient(135deg,#fff,var(--rc) 45%,color-mix(in srgb,var(--rc) 50%,#000));box-shadow:0 0 10px var(--rc)}
+.rar-h b{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--rc)}
+.rar-n{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--rc) 18%,transparent);color:var(--rc)}
+.rar-line{flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 60%,transparent),transparent)}
+
+.it2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item.it2{position:relative;padding:0;gap:0;border-radius:20px;overflow:visible;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1.5px solid color-mix(in srgb,var(--rc) 30%,rgba(255,255,255,.08));--rc:#b9b3c9}
+.item.it2.r-r{--rc:var(--cyan)}.item.it2.r-e{--rc:var(--purple)}.item.it2.r-l{--rc:var(--gold)}
+.item.it2.owned{border-color:color-mix(in srgb,var(--rc) 55%,transparent)}
+.item.it2.eq{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 10px 30px -10px var(--rc)}
+.it-art{position:relative;height:132px;display:grid;place-items:center;border-radius:18px 18px 12px 12px;margin:5px 5px 0;overflow:hidden;background:radial-gradient(90% 80% at 50% 35%,color-mix(in srgb,var(--rc) 34%,transparent),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 8px,transparent 8px 16px),rgba(0,0,0,.32)}
+.item.it2.r-l .it-art::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,180,.28) 50%,transparent 65%);background-size:250% 100%;animation:itShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes itShine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.it2-grid.bgs .it-art{height:196px}
+.art-bg{position:relative;width:62%;height:86%;border-radius:14px;overflow:hidden;border:3px solid #05030a;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 24px -8px rgba(0,0,0,.9)}
+.art-bg>.bgx{position:absolute;inset:0}
+.art-back{position:relative;width:100%;height:100%;--cw:56px}
+.art-back .card{position:absolute;left:50%;top:50%;margin:calc(var(--cw)*-.7) 0 0 calc(var(--cw)*-.5);box-shadow:0 10px 20px rgba(0,0,0,.6)}
+.art-back .card:first-child{rotate:-13deg;translate:-16px 4px;filter:brightness(.8)}
+.art-back .card:last-child{rotate:8deg;translate:12px -2px}
+.art-felt{position:relative;width:100%;height:100%}
+.art-felt .vfelt{position:absolute;inset:14% -14% -30%;padding:0;border-radius:50% 50% 0 0/30% 30% 0 0;border-top:3px solid var(--pink);border-bottom:0;box-shadow:inset 0 10px 30px rgba(0,0,0,.35)}
+.art-fcards{position:absolute;left:50%;top:40%;translate:-50% 0;display:flex;gap:4px;--cw:34px}
+.art-fcards .card:first-child{rotate:-6deg}.art-fcards .card:last-child{rotate:6deg}
+.it-eq{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--win);color:#062a19;font:900 14px Manrope,sans-serif;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 14px var(--win)}
+.it-lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,6,20,.45);backdrop-filter:grayscale(.7) blur(1.5px);-webkit-backdrop-filter:grayscale(.7) blur(1.5px)}
+.it-lock svg{width:22px;height:22px;padding:10px;box-sizing:content-box;border-radius:50%;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.18);color:#fff}
+.item.it2.locked .prev{filter:none;opacity:1}
+.it-foot{display:grid;gap:2px;padding:9px 11px 11px}
+.item.it2 .name{font-size:14px;line-height:1.2}
+.it-rar{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rc,var(--muted))}
+.item.it2 .buy,.dk2 .buy{margin-top:7px;padding:9px 10px;font-size:13px;border-radius:12px}
+.item.it2 .buy.on,.dk2 .buy.on{padding:8px 10px;font-size:13px}
+.item.it2 .lock-t{padding:7px 0 0;font-size:11px;line-height:1.3}
+.item.it2.locked .name{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.col-hero,.cs-box,.item.it2,.coldeck.dk2{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.col-hero{background:linear-gradient(135deg,rgba(46,30,78,.94),rgba(22,14,42,.94))}
+.cs-box{background:linear-gradient(180deg,rgba(40,27,68,.94),rgba(24,16,44,.94))}
+.cs-box.on{background:linear-gradient(180deg,rgba(92,66,40,.96),rgba(40,28,40,.96))}
+.item.it2,.coldeck.dk2{background:linear-gradient(180deg,rgba(40,27,68,.93),rgba(20,13,38,.95))}
+.dk-info .buy.on{font:800 13px Manrope,sans-serif;opacity:1;color:var(--win);border:1.5px solid var(--win);background:rgba(95,211,154,.14)}
+.dk-info .buy.on::before{content:"✓ "}
+.cs-box .cs-l{min-height:2.3em;display:grid;place-items:center}
+
+/* collection du Vagon : tapis et avatars dans le style BLACKOUT */
+.ch-felt,.art-felt .vfelt{background:radial-gradient(120% 140% at 50% 0%,var(--f1),var(--f2));border-top-color:var(--fe)!important}
+.art-felt .vfelt{position:absolute}
+.ch-scene>.bgx-base,.art-bg>.bgx-base{background:radial-gradient(60% 40% at 15% 10%,rgba(255,79,154,.55),transparent 70%),radial-gradient(55% 40% at 95% 45%,rgba(79,216,255,.35),transparent 70%),radial-gradient(60% 45% at 40% 100%,rgba(143,107,255,.55),transparent 70%),#0f0a1d}
+.ci-av{width:22px!important;height:22px!important;border-radius:50%;margin-top:1px;background:conic-gradient(#ff4f9a,#f2b84b,#5fd39a,#4fd8ff,#8f6bff,#ff4f9a);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.art-av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:900 36px Manrope,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);box-shadow:0 0 0 4px rgba(255,255,255,.14),0 10px 26px -8px rgba(0,0,0,.6)}
+.buy.ghost-b[data-action=cb],.buy.ghost-b[data-action=felt],.buy.ghost-b[data-action=bgc],.buy.ghost-b[data-action=profColor]{background:linear-gradient(180deg,#ff6aae,#e23d86);color:#fff;border:0;box-shadow:0 8px 18px -8px rgba(255,79,154,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.it2 .buy.ghost-b:active{transform:scale(.96)}
+.it-lock{pointer-events:none}
+.ch-cards .card{--cw:44px}
+.hm-tb .tb-dot{right:calc(50% - 24px)}
+.col-page{display:grid;gap:12px}
+.col-page .rar-h{margin:8px 0 0}
+
 /* ---------- Fonds animés (comme BLACKOUT) ---------- */
 .bgx{position:absolute;inset:0;overflow:hidden}
 .bgx-base{background:radial-gradient(60% 40% at 15% 10%,rgba(255,79,154,.55),transparent 70%),radial-gradient(55% 40% at 95% 45%,rgba(79,216,255,.35),transparent 70%),radial-gradient(60% 45% at 40% 100%,rgba(143,107,255,.55),transparent 70%),#0f0a1d}
@@ -997,7 +1130,7 @@ const BACKS=[['std','Classique',1],['rose','Rose',0],['menthe','Menthe',0],['lag
 const giftsAt=l=>[...BACKS.filter(x=>x[2]===l).map(x=>['cb',x]),...FELTS.filter(x=>x[2]===l).map(x=>['felt',x]),...BGS.filter(x=>x[2]===l).map(x=>['bg',x]),...AVS.filter(x=>x[2]===l).map(x=>['av',x]),...TITLES.filter(x=>x[0]===l).map(x=>['title',x])];
 const giftName=([k,x])=>k==='cb'?`dos « ${x[1]} »`:k==='felt'?`tapis « ${x[1]} »`:k==='bg'?`fond « ${x[1]} »`:k==='av'?`couleur d’avatar « ${x[1]} »`:`titre « ${x[1]} »`;
 const newPStats=()=>({games:0,rounds:0,wagons:0,perfect:0,perfect10:0,good:0,fails:0,sips:0,longest:0,colors:0,races:0,raceWins:0,curses:0,jokers:0,kings:0});
-const newProfile=()=>({name:'',named:false,color:0,xp:0,cb:'std',felt:'vert',bgc:'soiree',stats:{a:newPStats(),s:newPStats()},ach:{}});
+const newProfile=()=>({name:'',named:false,color:0,xp:0,cb:'std',felt:'vert',bgc:'soiree',seen:[],stats:{a:newPStats(),s:newPStats()},ach:{}});
 const ACH=[
   ['first','🚃','Premier voyage','Traverser ton premier wagon',t=>t.wagons,1],
   ['w10','🎫','Habitué','Traverser 10 wagons',t=>t.wagons,10],
@@ -1300,6 +1433,7 @@ function ranked(){const l=S.players.map(p=>({...p}));l.sort((a,b)=>sober()?a.sip
 
 /* --- affichage --- */
 function render(){
+  if(!(S.screen==='home'&&S.tab==='collection'))newShown.clear();
   save();
   let h;
   if(S.screen==='home')h=({play:homeHTML,stats:statsHTML,collection:collectionHTML,rules:rulesHTML,profile:profileHTML}[S.tab]||homeHTML)()+tabbar();
@@ -1319,7 +1453,7 @@ function fanHTML(cards){return `<span class="hm-fan" aria-hidden="true">${cards.
 
 function tabbar(){
   const t=[['play','Jouer',ICON.play],['stats','Stats',ICON.chart],['collection','Collection',ICON.stack],['rules','Règles',ICON.doc],['profile','Profil',ICON.user]];
-  return `<div class="hm-spacer"></div><div class="hm-tabbar"><nav aria-label="Navigation">${t.map(([k,l,ic])=>`<button class="hm-tb${S.tab===k?' on':''}" data-action="tab" data-v="${k}"${S.tab===k?' aria-current="page"':''}>${ic}<span>${l}</span></button>`).join('')}</nav></div>`;
+  return `<div class="hm-spacer"></div><div class="hm-tabbar"><nav aria-label="Navigation">${t.map(([k,l,ic])=>{const n=k==='collection'&&S.tab!=='collection'?unseen().length:0;return `<button class="hm-tb${S.tab===k?' on':''}" data-action="tab" data-v="${k}"${S.tab===k?' aria-current="page"':''}>${ic}<span>${l}</span>${n?`<i class="tb-dot">${n>9?'9+':n}</i>`:''}</button>`}).join('')}</nav></div>`;
 }
 
 function modeCard(k,fan,blob){const m=MODES[k];return `<button class="hm-mode ${k}" data-action="sheet" data-v="mode-${k}"><span class="hm-blob" style="${blob}"></span>
@@ -1436,22 +1570,46 @@ function applyLook(){
   if(g[0]!==BG_ON){const el=document.getElementById('appbg');if(el){BG_ON=g[0];el.innerHTML=bgScene(g[0],false)}}
   document.body.dataset.bgc=g[0];
 }
+/* raretés selon le niveau où l'objet se débloque */
+const RAR={c:['Commun','#b9b3c9'],r:['Rare','#4fd8ff'],e:['Épique','#8f6bff'],l:['Légendaire','#f2b84b']};
+const rarOf=lv=>lv>=46?'l':lv>=31?'e':lv>=16?'r':'c';
+const COLL={cb:BACKS,felt:FELTS,bg:BGS,av:AVS};
+const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+/* « Nouveau » : objets débloqués que tu n'as pas encore vus dans la Collection */
+const itemKey=(k,x)=>k+':'+x[0];
+function seenL(){const P=S.profile;if(!Array.isArray(P.seen)){const l=myLevel();P.seen=[];for(const k in COLL)COLL[k].forEach(x=>{if(l>=x[2])P.seen.push(itemKey(k,x))})}return P.seen}
+const unseen=k=>{const l=myLevel(),sn=seenL();return (k?[k]:Object.keys(COLL)).flatMap(c=>COLL[c].filter(x=>x[2]>1&&l>=x[2]&&!sn.includes(itemKey(c,x))).map(x=>itemKey(c,x)))};
+let newShown=new Set();
+function markSeen(k){const u=unseen(k);if(!u.length)return;u.forEach(x=>newShown.add(x));S.profile.seen.push(...u);save()}
+const isEq=(k,x)=>{const P=S.profile;return k==='cb'?P.cb===x[0]:k==='felt'?P.felt===x[0]:k==='bg'?curBg()===x:myAv()===x};
+function artHTML(k,x){
+  if(k==='bg')return `<div class="art-bg">${bgScene(x[0],true)}</div>`;
+  if(k==='cb')return `<div class="art-back"><span class="card back cb-${x[0]}"></span><span class="card back cb-${x[0]}"></span></div>`;
+  if(k==='felt')return `<div class="art-felt" style="${feltStyle(x)}"><div class="vfelt"></div><div class="art-fcards">${cardFace({r:'10',s:'♦'})}<span class="card back"></span></div></div>`;
+  return `<span class="art-av" style="background:${x[3]}">${initial(meName())}</span>`;
+}
 function collectionHTML(){
-  const L=myLevel(), P=S.profile, tot=BACKS.length+FELTS.length+BGS.length+AVS.length;
-  const tabs=[['cb','Dos',BACKS],['felt','Tapis',FELTS],['bg','Fonds',BGS],['av','Avatars',AVS]];
-  const cur=tabs.find(t=>t[0]===colTab)||tabs[0];
-  const item=(kind,x)=>{const [id,name,lv]=x, own=L>=lv, on=kind==='cb'?P.cb===id:kind==='felt'?P.felt===id:kind==='av'?myAv()===x:P.bgc===id;
-    const prev=kind==='cb'?`<span class="card back cb-${id}" style="--cw:46px"></span>`:kind==='felt'?`<span class="sw-felt big" style="${feltStyle(x)}"><span class="card back" style="--cw:20px"></span><span class="card back" style="--cw:20px"></span></span>`:kind==='av'?`<span class="sw-av big" style="background:${x[3]}">${initial(meName())}</span>`:`<span class="sw-bg big bgprev">${bgScene(id,true)}</span>`;
-    return `<button class="bk k-${kind}${on?' on':''}${own?'':' lock'}" data-action="${kind==='bg'?'bgc':kind==='av'?'profColor':kind}" data-v="${id}"${own?'':' aria-disabled="true"'} aria-pressed="${on}">${prev}<b>${name}</b><small>${on?'Équipé':own?'Choisir':'🔒 Niv. '+lv}</small></button>`};
-  const f=curFelt();
-  return `<header class="page-h"><h1>Collection</h1><p>${collOwned()}/${tot} débloqués · monte de niveau pour en avoir plus</p></header>
-  <section class="coll-hero" aria-label="Ton style">
-    <div class="table coll-table"><div class="coll-cards"><span class="card back" style="--cw:52px"></span>${cardFace({r:'K',s:'♥'})}<span class="card back" style="--cw:52px"></span></div></div>
-    <p class="coll-cap">Dos <b>${(BACKS.find(b=>b[0]===P.cb)||BACKS[0])[1]}</b> · tapis <b>${f[1]}</b> · fond <b>${curBg()[1]}</b></p>
-  </section>
-  <div class="seg coll-tabs" role="group" aria-label="Catégorie">${tabs.map(([k,l,list])=>`<button class="${cur[0]===k?'on':''}" data-action="colTab" data-v="${k}" aria-pressed="${cur[0]===k}">${l} <small>${list.filter(x=>L>=x[2]).length}/${list.length}</small></button>`).join('')}</div>
-  <div class="backs coll-grid${cur[0]==='bg'?' bgs':''}">${cur[2].map(x=>item(cur[0],x)).join('')}</div>
-  <p class="note" style="text-align:center">Niveau ${L} · gagne de l’XP en jouant pour débloquer la suite.</p>`;
+  const L=myLevel(), tab=COLL[colTab]?colTab:'cb';
+  const tabs=[['cb','Dos de cartes'],['felt','Tapis'],['bg','Fonds'],['av','Avatars']].map(([k,l])=>[k,l,COLL[k].filter(x=>L>=x[2]).length,COLL[k].length]);
+  const tabIc={cb:'<i class="ci-back"></i>',felt:'<i class="ci-felt"></i>',bg:'<i class="ci-bg"></i>',av:'<i class="ci-av"></i>'};
+  const own=tabs.reduce((a,t)=>a+t[2],0), tot=tabs.reduce((a,t)=>a+t[3],0), pct=Math.round(own/tot*100), f=curFelt();
+  const hero=`<section class="col-hero">
+    <div class="ch-scene" aria-hidden="true" style="${feltStyle(f)}">${bgScene(curBg()[0],true)}<div class="ch-felt"></div>
+      <div class="ch-cards"><span class="card back"></span>${cardFace({r:'A',s:'♠'})}${cardFace({r:'K',s:'♥'})}</div></div>
+    <div class="ch-info"><span class="ch-k">Ton style</span><b class="ch-pct">${pct}<small>%</small></b><span class="ch-sub">de la collection</span>
+      <div class="ch-track"><i style="width:${pct}%"></i></div><span class="ch-sub">${own} / ${tot} objets · niveau ${L}</span></div></section>`;
+  const sum=`<div class="col-sum">${tabs.map(([k,l,a,b])=>{const nu=k!==tab&&unseen(k).length;return `<button class="cs-box${tab===k?' on':''}" data-action="colTab" data-v="${k}" aria-pressed="${tab===k}">${tabIc[k]}<span class="cs-l">${l}</span><b>${a}<small>/${b}</small></b><span class="cs-bar"><i style="width:${a/b*100}%"></i></span>${nu?`<i class="tb-dot">${nu}</i>`:''}</button>`}).join('')}</div>`;
+  const act=tab==='bg'?'bgc':tab==='av'?'profColor':tab;
+  const isNew=x=>x[2]>1&&L>=x[2]&&(!seenL().includes(itemKey(tab,x))||newShown.has(itemKey(tab,x)));
+  const groups=['l','e','r','c'].map(r=>[r,COLL[tab].filter(x=>rarOf(x[2])===r)]).filter(([,g])=>g.length);
+  const body=groups.map(([r,g])=>`<div class="rar-h r-${r}"><i class="rar-gem"></i><b>${RAR[r][0]}</b><span class="rar-n">${g.filter(x=>L>=x[2]).length}/${g.length}</span><span class="rar-line"></span></div>
+    <div class="items it2-grid${tab==='bg'?' bgs':''}">${g.map(x=>{const o=L>=x[2],e=o&&isEq(tab,x);
+      return `<div class="item it2 c-${tab} r-${r}${o?' owned':' locked'}${e?' eq':''}">${o&&isNew(x)?'<span class="new-tag">Nouveau</span>':''}
+      <div class="it-art">${artHTML(tab,x)}${e?'<span class="it-eq" aria-label="Équipé">✓</span>':''}${o?'':`<span class="it-lock">${LOCK_SVG}</span>`}</div>
+      <div class="it-foot"><span class="name">${x[1]}</span><span class="it-rar">${RAR[r][0]}</span>
+      ${e?'<button class="buy on" disabled>Équipé</button>':o?`<button class="buy ghost-b" data-action="${act}" data-v="${x[0]}">Équiper</button>`:`<span class="lock-t">${LOCK_SVG}Niveau ${x[2]}</span>`}</div></div>`}).join('')}</div>`).join('');
+  setTimeout(()=>{if(S.screen==='home'&&S.tab==='collection'){const had=unseen(tab).length;markSeen(tab);if(had){const b=document.querySelector('.hm-tb[data-v=collection]');if(b){const d=b.querySelector('.tb-dot');if(d)d.remove();const n=unseen().length;if(n)b.insertAdjacentHTML('beforeend',`<i class="tb-dot">${n>9?'9+':n}</i>`)}}}},0);
+  return `<div class="col-page"><header class="page-h"><h1>Collection</h1><p>Un cadeau à chaque niveau, jusqu’au niveau ${MAX_LVL}</p></header>${hero}${sum}${body}</div>`;
 }
 function homeHTML(){
   const names=cleanNames(), n=names.length;
