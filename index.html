@@ -667,6 +667,100 @@ button.end-c.on:disabled{opacity:1}
 .hm-mode.bonus{background:linear-gradient(135deg,#8f6bff 0%,#4a1d7a 55%,#16091f 100%);box-shadow:0 12px 30px -14px var(--purple)}
 .hm-mode.bonus .hm-c:nth-child(2){animation:hop 2.5s ease-in-out infinite}
 
+/* ---------- Profil (comme BLACKOUT) ---------- */
+.ach-card{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:12px;border-radius:18px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ach-ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.1) 0);position:relative;flex:none}
+.ach-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#170f2c}
+.ach-ring b{position:relative;font:400 13px var(--display)}
+.ach-sum-t{display:grid;gap:3px}.ach-sum-t strong{font-size:15px}.ach-sum-t small{font-size:12px;color:var(--muted)}
+.ach-meds{display:flex;gap:9px;font-size:12px;font-weight:800}.ach-meds span{display:inline-flex;align-items:center;gap:4px}.ach-meds i{width:9px;height:9px;border-radius:50%}
+.ach-go{font-size:26px;color:var(--muted)}
+@keyframes achIn{from{transform:translateY(-140%);opacity:0}}
+@keyframes achOut{to{transform:translateY(-140%);opacity:0}}
+@keyframes achSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.ach-sum{margin-bottom:12px}
+.pf-hero{position:relative;margin:0 0 12px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(40,27,68,.95),rgba(20,13,38,.97));border:1.5px solid rgba(255,255,255,.1)}
+.pf-cover{position:relative;height:112px;overflow:hidden}
+.pf-cover>.bgx{position:absolute;inset:0}
+.pf-fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(28,18,50,.96))}
+.pf-id{position:relative;display:grid;justify-items:center;gap:4px;margin-top:-58px;padding:0 14px 14px;text-align:center}
+.pf-id .pav{filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.pf-name{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:24px}
+.pf-pen{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--muted);font-size:14px;cursor:pointer;display:grid;place-items:center}
+.pf-title{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pf-custom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding:6px 8px;border-radius:99px;background:rgba(0,0,0,.28)}
+.pf-cam{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;border:0;background:rgba(255,255,255,.08);color:var(--ink);font:800 12px Manrope,sans-serif;cursor:pointer}
+.pf-sep{width:1px;height:18px;background:rgba(255,255,255,.15)}
+.pf-custom .pcolors{gap:6px;margin:0}
+.pf-custom .pcol{width:22px;height:22px}
+.pf-card{display:grid;gap:10px;padding:14px;border-radius:20px;margin-bottom:12px;background:linear-gradient(180deg,rgba(40,27,68,.94),rgba(20,13,38,.95));border:1.5px solid rgba(255,255,255,.09)}
+.pf-card .label{margin:0}
+.pf-lvl-top{display:flex;align-items:baseline;gap:8px}
+.pf-k{font-size:12px;font-weight:800;color:var(--muted)}
+.pf-big{font-family:var(--display);font-size:34px;line-height:1;color:var(--ink)}
+.pf-xp{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.pf-lvl .xpbar{height:10px}
+.pf-next{margin:0;font-size:12.5px;color:var(--muted)}
+.pf-next b{color:var(--ink)}
+.pf-rw{display:inline-flex;vertical-align:middle;transform:scale(.85);transform-origin:left center}
+.pf-xprules{margin:-4px 0 0;font-size:11px;color:var(--muted);opacity:.8}
+.pf-road{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:2px -14px 0;padding:2px 14px 4px}
+.pf-road::-webkit-scrollbar{display:none}
+.pf-step{flex:none;display:grid;justify-items:center;align-content:center;gap:2px;min-width:72px;padding:8px 6px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;color:var(--muted)}
+.pf-step b{font-size:13px}
+.pf-step small{font-size:10px;color:var(--pink)}
+.pf-step.big{border-color:rgba(255,79,154,.45);background:rgba(255,79,154,.1)}
+.pf-head{display:flex;align-items:center;justify-content:space-between}
+.pf-sw{display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(0,0,0,.3)}
+.pf-sw button{padding:5px 11px;color:var(--ink);font:800 12px Manrope,sans-serif;border:0;border-radius:99px;background:none;font-size:15px;cursor:pointer;filter:grayscale(.9);opacity:.6}
+.pf-sw button.on{background:rgba(255,255,255,.14);filter:none;opacity:1}
+.pf-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pf-keys div{display:grid;justify-items:center;gap:2px;padding:12px 4px;border-radius:16px;background:rgba(0,0,0,.25)}
+.pf-keys b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1}
+.pf-keys b small{font-size:13px;color:var(--muted)}
+.pf-keys div:nth-child(2) b{color:var(--gold)}
+.pf-keys span{font-size:11px;font-weight:700;color:var(--muted)}
+.pf-lines{list-style:none;margin:0;padding:0}
+.pf-lines li{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.pf-lines li:last-child{border-bottom:0}
+.pf-lines span{color:var(--muted);font-weight:600}
+.pf-cap{display:none}
+.pf-titles{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:4px 14px 2px}
+.pf-titles::-webkit-scrollbar{display:none}
+.pf-t{position:relative;flex:none;display:grid;justify-items:center;gap:3px;width:88px;text-align:center;color:var(--muted)}
+.pf-t::before{content:'';position:absolute;top:8px;left:0;right:0;height:2px;background:rgba(255,255,255,.12)}
+.pf-t:first-child::before{left:50%}.pf-t:last-child::before{right:50%}
+.pf-t.on::before{background:var(--gold)}
+.pf-t i{position:relative;width:18px;height:18px;border-radius:50%;background:#2a2140;border:2px solid rgba(255,255,255,.2)}
+.pf-t.on i{background:var(--gold);border-color:#ffe3a3;box-shadow:0 0 10px rgba(242,184,75,.6)}
+.pf-t.cur i{width:22px;height:22px;margin-top:-2px;box-shadow:0 0 0 4px rgba(242,184,75,.25),0 0 14px var(--gold)}
+.pf-t b{font-size:11.5px;line-height:1.2;padding:0 4px}
+.pf-t.on b{color:var(--ink)}
+.pf-t.cur b{color:var(--gold)}
+.pf-t small{font-size:10px;font-weight:700}
+.ach-sum{margin-bottom:12px}
+.pf-card~.xfer{padding:14px;border-radius:20px;margin-bottom:12px;background:linear-gradient(180deg,rgba(40,27,68,.94),rgba(20,13,38,.95));border:1.5px solid rgba(255,255,255,.09)}
+.pf-card~.xfer .label{margin-top:0}
+.pf-card~.xfer .ghost{border-style:solid;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink);font-size:14px;padding:11px 8px}
+.pf-step b .coins,.pf-step b>span{font-size:13px}
+.pf-cover{height:128px}
+.ban-fill{position:absolute;inset:0}
+.pf-banbtn{position:absolute;top:10px;right:10px;z-index:2;padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(10,6,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:800 12px Manrope,sans-serif;cursor:pointer}
+.pf-id{margin-top:-62px}
+
+/* profil du Vagon : petits visuels des cadeaux sur la route */
+.pf-step{min-width:74px}
+.pf-gift{display:grid;place-items:center;height:30px}
+.pf-gift .card{--cw:20px;border-width:1.5px;box-shadow:none}.pf-gift .card::after{display:none}
+.pf-gift .sw-felt,.pf-gift .sw-bg{width:30px;height:22px;border-radius:6px}
+.pf-gift .sw-av{width:22px;height:22px}
+.pf-gift i{font-style:normal;font-size:20px}
+.pf-step small{max-width:78px;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.pf-next .gf{color:var(--gold);font-weight:800}
+.pf-cover>.bgx-base{background:radial-gradient(60% 40% at 15% 10%,rgba(255,79,154,.55),transparent 70%),radial-gradient(55% 40% at 95% 45%,rgba(79,216,255,.35),transparent 70%),radial-gradient(60% 45% at 40% 100%,rgba(143,107,255,.55),transparent 70%),#0f0a1d}
+.pf-cover .bgx-train .wf{display:none}
+.ach-sheet .achs{margin:0}
+
 /* ---------- Collection (comme BLACKOUT) ---------- */
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .item{display:grid;gap:8px;align-content:start;padding:12px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line);--rc:var(--muted);min-width:0}
@@ -1203,30 +1297,55 @@ function loadPhoto(file){
 }
 document.addEventListener('change',e=>{if(e.target.id==='prof-photo'){loadPhoto(e.target.files&&e.target.files[0]);e.target.value=''}});
 
+function giftMini([k,x]){
+  if(k==='cb')return [`<span class="card back cb-${x[0]}"></span>`,'Dos'];
+  if(k==='felt')return [`<span class="sw-felt" style="${feltStyle(x)}"></span>`,'Tapis'];
+  if(k==='bg')return [`<span class="sw-bg" style="${bgStyle(x)}"></span>`,'Fond'];
+  if(k==='av')return [`<span class="sw-av" style="background:${x[3]}"></span>`,'Avatar'];
+  return ['<i>👑</i>','Titre'];
+}
+function achListHTML(){const P=S.profile,t=totals();
+  return `<div class="achs">${ACH.map(([id,ic,name,desc,get,goal])=>{const v=Math.min(get(t),goal),ok=!!P.ach[id];
+    return `<div class="ach${ok?' done':''}"><span class="ach-med${ok?'':' lock'}">${ic}</span><span><span class="ach-t"><b>${name}</b><small>${ok?'Fait':`${v}/${goal}`}</small></span><p>${desc}</p><span class="ach-bar"><i style="width:${v/goal*100}%"></i></span></span></div>`}).join('')}</div>`}
 function profileHTML(){
-  const P=S.profile,L=levelOf(P.xp),sb=(statTab||(sober()?'s':'a'))==='s',x=P.stats[sb?'s':'a'];
+  const P=S.profile,L=levelOf(P.xp),max=L.lvl>=MAX_LVL,sb=(statTab||(sober()?'s':'a'))==='s',x=P.stats[sb?'s':'a'];
   const rate=x.good+x.fails?Math.round(x.good/(x.good+x.fails)*100):0;
-  const stat=(v,l)=>`<div class="pstat"><b>${v}</b><span>${l}</span></div>`;
-  const miles=[];for(let l=L.lvl+1;l<=MAX_LVL&&miles.length<4;l++){const g=giftsAt(l);if(g.length)miles.push([l,g])}
-  const done=ACH.filter(a=>P.ach[a[0]]).length,t=totals();
+  const line=(l,v)=>`<li><span>${l}</span><b>${v}</b></li>`;
+  const road=[];for(let l=L.lvl+1;l<=Math.min(MAX_LVL,L.lvl+6);l++)road.push(l);
+  const nx=max?[]:giftsAt(L.lvl+1);
+  const done=ACH.filter(a=>P.ach[a[0]]).length, pc=Math.round(done/ACH.length*100);
+  const tIdx=TITLES.filter(([l])=>L.lvl>=l).length-1;
+  setTimeout(()=>{const t=document.querySelector('.pf-titles'),c=t&&t.querySelector('.pf-t.cur');if(c)t.scrollLeft=c.offsetLeft-t.clientWidth/2+c.offsetWidth/2},0);
   return `<div class="topbar"><span class="pg-t">Profil</span><button class="small-btn" data-action="sheet" data-v="settings">⚙ Réglages</button></div>
-  <section class="phero">${avatarHTML(96,'big')}
-    ${editName?`<div class="pname-edit"><input class="txt" id="prof-name" maxlength="14" value="${esc(P.name)}" placeholder="Ton pseudo" aria-label="Ton pseudo" enterkeyhint="done"><button class="small-btn" data-action="profSave">OK</button></div>`
-      :`<h2 class="pname">${esc(meName())}</h2><button class="small-btn" data-action="profEdit">Modifier le pseudo</button>`}
-    <span class="ptitle">${titleOf(L.lvl)}</span>
-    <div class="plevel"><span>Niveau <b>${L.lvl}</b></span><span>${L.lvl>=MAX_LVL?'Niveau maximum':`${L.into} / ${L.need} XP`}</span></div>${xpBar()}
-    <div class="photo-row"><label class="small-btn photo-btn">${photo?'Changer la photo':'Ajouter une photo'}<input type="file" id="prof-photo" accept="image/*" class="vh"></label>
-      ${photo?'<button class="small-btn" data-action="photoRemove">Retirer la photo</button>':''}</div>
-    <div class="pcolors" role="group" aria-label="Couleur de l’avatar">${AVS.filter(a=>L.lvl>=a[2]).map(a=>`<button class="pcol${myAv()===a?' on':''}" style="background:${a[3]}" data-action="profColor" data-v="${a[0]}" aria-label="Couleur ${a[1]}" aria-pressed="${myAv()===a}"></button>`).join('')}</div>
+  <section class="pf-hero">
+    <div class="pf-cover">${bgScene(curBg()[0],true)}<span class="pf-fade"></span></div>
+    <div class="pf-id">${avatarHTML(92,'big')}
+      ${editName?`<div class="pname-edit"><input class="txt" id="prof-name" maxlength="14" value="${esc(P.name)}" placeholder="Ton pseudo" aria-label="Ton pseudo" enterkeyhint="done"><button class="small-btn" data-action="profSave">OK</button></div>`
+        :`<h2 class="pf-name">${esc(meName())}<button class="pf-pen" data-action="profEdit" aria-label="Modifier le pseudo">✎</button></h2>`}
+      <span class="pf-title">${titleOf(L.lvl)}</span>
+      <div class="pf-custom">
+        <label class="pf-cam" title="${photo?'Changer la photo':'Ajouter une photo'}">📷<span>${photo?'Changer':'Photo'}</span><input type="file" id="prof-photo" accept="image/*" class="vh"></label>
+        ${photo?'<button class="pf-cam" data-action="photoRemove">✕<span>Retirer</span></button>':`<span class="pf-sep"></span>
+        <div class="pcolors" role="group" aria-label="Couleur de l’avatar">${AVS.filter(a=>L.lvl>=a[2]).map(a=>`<button class="pcol${myAv()===a?' on':''}" style="background:${a[3]}" data-action="profColor" data-v="${a[0]}" aria-label="Couleur ${a[1]}" aria-pressed="${myAv()===a}"></button>`).join('')}</div>`}
+      </div>
+    </div>
   </section>
-  <section><p class="label">Gagner de l’XP</p><div class="xp-rules"><span><b>+${XP_GOOD}</b> par bonne réponse</span><span><b>+${XP_WAGON}</b> par wagon traversé</span><span><b>+${XP_PERFECT}</b> s’il est sans faute</span><span><b>+${XP_ROUND}</b> par manche</span><span><b>+${XP_COLOR}</b> par bonne couleur</span><span><b>+${XP_RACE}</b> par course gagnée</span><span><b>+${XP_ACH}</b> par succès</span></div></section>
-  ${miles.length?`<section><p class="label">Prochains paliers</p><div class="road">${miles.map(([l,gs])=>`<div class="step ${tierOf(l)}"><span class="step-l">Niv. ${l}</span><span class="step-r">${gs.map(([k,x])=>k==='cb'?`<span class="rw"><span class="card back cb-${x[0]}" style="--cw:18px"></span>Dos « ${x[1]} »</span>`:k==='felt'?`<span class="rw"><span class="sw-felt" style="${feltStyle(x)}"></span>Tapis « ${x[1]} »</span>`:k==='bg'?`<span class="rw"><span class="sw-bg" style="${bgStyle(x)}"></span>Fond « ${x[1]} »</span>`:k==='av'?`<span class="rw"><span class="sw-av" style="background:${x[3]}"></span>Couleur « ${x[1]} »</span>`:`<span class="rw t">Titre « ${x[1]} »</span>`).join('')}</span></div>`).join('')}</div></section>`:''}
-  <button class="coll-link" data-action="tab" data-v="collection"><span class="coll-prev" style="${feltStyle(curFelt())}"><span class="card back" style="--cw:26px"></span><span class="card back" style="--cw:26px"></span></span><span><b>Ma collection</b><small>${collOwned()}/${BACKS.length+FELTS.length+BGS.length+AVS.length} débloqués · dos, tapis, fonds et avatars</small></span><span class="ach-go">›</span></button>
-  <section><p class="label">Succès · ${done}/${ACH.length}</p><div class="achs">${ACH.map(([id,ic,name,desc,get,goal])=>{const v=Math.min(get(t),goal),ok=!!P.ach[id];
-    return `<div class="ach${ok?' done':''}"><span class="ach-med${ok?'':' lock'}">${ic}</span><span><span class="ach-t"><b>${name}</b><small>${ok?'Fait':`${v}/${goal}`}</small></span><p>${desc}</p><span class="ach-bar"><i style="width:${v/goal*100}%"></i></span></span></div>`}).join('')}</div></section>
-  <section><p class="label">Mes statistiques</p><div class="seg st-tabs" role="group"><button class="${sb?'':'on'}" data-action="statTab" data-v="a" aria-pressed="${!sb}">🍺 Avec alcool</button><button class="${sb?'on':''}" data-action="statTab" data-v="s" aria-pressed="${sb}">🥤 Sans alcool</button></div>
-    <div class="pstats">${stat(x.games,'parties')}${stat(x.rounds,'manches')}${stat(x.wagons,'wagons traversés')}${stat(x.perfect,'sans faute')}${stat(x.good,'bonnes réponses')}${stat(x.colors,'bonnes couleurs')}${stat(x.raceWins,'courses gagnées')}${stat(x.fails,'essais ratés')}${stat(rate+' %','de réussite')}${stat(x.longest||'–','plus long wagon')}${stat(x.sips,sb?'points pris':'gorgées bues')}</div></section>
-  <section><p class="label">Titres</p><div class="titles">${TITLES.map(([l,tt])=>`<span class="ttl${L.lvl>=l?' on':''}">${tt}<small>Niv. ${l}</small></span>`).join('')}</div></section>
+  <section class="pf-card pf-lvl">
+    <div class="pf-lvl-top"><span class="pf-k">Niveau</span><b class="pf-big">${L.lvl}</b><span class="pf-xp">${max?'Niveau maximum':`${L.into} / ${L.need} XP`}</span></div>
+    ${xpBar()}
+    ${max?'':`<p class="pf-next">Encore <b>${L.need-L.into} XP</b> pour le niveau ${L.lvl+1}${nx.length?` · 🎁 <span class="gf">${nx.map(giftName).join(', ')}</span>`:''}</p>`}
+    <p class="pf-xprules">+${XP_GOOD} XP par bonne réponse · +${XP_WAGON} par wagon · +${XP_PERFECT} sans faute · +${XP_ROUND} par manche · +${XP_RACE} par course gagnée · +${XP_ACH} par succès</p>
+    ${road.length?`<div class="pf-road">${road.map(l=>{const g=giftsAt(l)[0];const [vis,lab]=g?giftMini(g):['<i>⭐</i>',''];return `<div class="pf-step ${tierOf(l)}${g&&(g[0]==='title'||g[0]==='bg')?' big':''}"><span>Niv. ${l}</span><b class="pf-gift">${vis}</b>${g?`<small>${lab} · ${g[1][1]}</small>`:''}</div>`}).join('')}</div>`:''}
+  </section>
+  <section class="ach-sum"><p class="label">Succès</p><button class="ach-card" data-action="sheet" data-v="ach"><span class="ach-ring" style="--p:${pc}"><b>${pc}%</b></span><span class="ach-sum-t"><strong>${done} succès sur ${ACH.length}</strong>
+    <small>+${XP_ACH} XP à chaque succès débloqué</small></span><span class="ach-go">›</span></button></section>
+  <section class="pf-card">
+    <div class="pf-head"><p class="label">Statistiques</p><div class="pf-sw" role="tablist"><button class="${sb?'':'on'}" data-action="statTab" data-v="a" aria-pressed="${!sb}">🍺 Avec</button><button class="${sb?'on':''}" data-action="statTab" data-v="s" aria-pressed="${sb}">🥤 Sans</button></div></div>
+    <div class="pf-keys"><div><b>${x.games}</b><span>parties</span></div><div><b>${rate}<small>%</small></b><span>réussite</span></div><div><b>${x.wagons}</b><span>wagons</span></div></div>
+    <ul class="pf-lines">${line('Manches jouées',x.rounds)}${line('Bonnes réponses',x.good)}${line('Essais ratés',x.fails)}${line('Wagons sans faute',x.perfect)}${line('Plus long wagon',x.longest||'–')}${line('Bonnes couleurs',x.colors)}${line('Courses gagnées',x.raceWins)}${line(sb?'Points pris':'Gorgées bues',x.sips)}</ul>
+  </section>
+  <section class="pf-card"><p class="label">Titres</p>
+    <div class="pf-titles">${TITLES.map(([l,tt],i)=>`<div class="pf-t${L.lvl>=l?' on':''}${i===tIdx?' cur':''}"><i></i><b>${tt}</b><small>Niv. ${l}</small></div>`).join('')}</div></section>
   <p class="note">Ton profil est enregistré sur ce téléphone. En partie, tu es toujours le joueur 1 avec ce pseudo, et c’est toi qui gagnes l’XP.</p>`;
 }
 
@@ -1698,7 +1817,9 @@ function settingsHTML(){
 function sheetHTML(){
   if(!S.sheet)return '';
   let title='',body='',cta='';
-  if(S.sheet==='players'){
+  if(S.sheet==='ach'){
+    title='Succès';body=`<div class="ach-sheet">${achListHTML()}</div>`;cta='';
+  }else if(S.sheet==='players'){
     title='Joueurs';
     body=`<p>Dans l’ordre où vous allez jouer. Tu es toujours le joueur 1.</p><div class="players"><div class="prow me"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="me-name"><b>${esc(meName())}</b><small>C’est toi · niveau ${myLevel()}</small></span><button class="small-btn" data-action="tab" data-v="profile">Profil</button></div>${S.names.slice(1).map((n,j)=>{const i=j+1;return `<div class="prow"><span class="hm-av" style="background:${avColor(i)}">${n.trim()?initial(n):i+1}</span><input value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="20" aria-label="Nom du joueur ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-action="delPlayer" data-i="${i}" aria-label="Retirer ce joueur">×</button></div>`}).join('')}
       ${S.names.length<MAX_PLAYERS?`<button class="add" data-action="addPlayer">+ Ajouter un joueur</button>`:''}</div>`;
