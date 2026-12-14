@@ -1568,7 +1568,8 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}accPush()}
 const sober=()=>S.univ==='s';
 const ST=()=>S.stats[sober()?'s':'a'];
-const stake=()=>Math.min(5,Math.max(1,+S.stake||2));
+/* un raté coûte toujours 1 gorgée (1 point sans alcool) : ce n'est plus réglable */
+const stake=()=>1;
 const colN=()=>Math.min(5,Math.max(1,+S.colorN||2));
 
 /* --- cartes --- */
@@ -1980,7 +1981,7 @@ function rulesHTML(){
       <li>Bonne réponse : tu passes à la carte suivante du wagon, on la retourne.</li>
       <li>Mauvaise réponse : tu ${sober()?'prends':'bois'} le nombre de ${sober()?'points':'gorgées'} choisi, puis tu repars du début. Les cartes piochées restent posées.</li>
       <li>Ton tour s’arrête quand tu arrives au bout. Puis c’est au suivant.</li></ol></section>
-    <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Avant de jouer, vous choisissez combien coûte un raté : <b>1 à 5 ${sober()?'points':'gorgées'}</b>, dans chaque mode. En ce moment : <b style="color:var(--pink)">${unit(stake())}</b> par raté${S.colorN?`, et <b style="color:var(--gold)">${unit(colN())}</b> pour le pari couleur`:''}.</p></section>
+    <section class="panel"><h3>${sober()?'Les points':'Les gorgées'}</h3><p>Chaque raté coûte <b style="color:var(--pink)">${unit(1)}</b>, dans tous les modes, et on repart du début. Dans Rouge ou noir, le pari couleur se règle à part (en ce moment : <b style="color:var(--gold)">${unit(colN())}</b>).</p></section>
     <section class="panel"><h3>Les modes</h3><ul><li><b>Classique</b> : chacun choisit la longueur de son wagon.</li><li><b>Express</b> : 5 cartes pour tout le monde.</li><li><b>En ligne · Marathon</b> : chacun sur son téléphone, en même temps, même nombre de cartes. Tout le monde va au bout : le premier gagne, le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}.</li><li><b>En ligne · Sprint</b> : pareil, mais dès que quelqu’un finit, la course s’arrête. Les autres ${sober()?'prennent':'boivent'} 1 par carte qu’il leur restait.</li><li><b>Cartes bonus</b> : comme le Classique, avec la Dame de pique maudite, le Roi de cœur et un joker par wagon (détails juste en dessous).</li><li><b>Rouge ou noir</b> : comme le Classique, et à chaque carte tu peux parier sur la couleur de la carte piochée (♥♦ rouge, ♠♣ noir). Bonne couleur : tu ${sober()?'donnes':'distribues'} des ${sober()?'points':'gorgées'} à qui tu veux. Mauvaise couleur : tu en ${sober()?'prends':'bois'} autant de plus (réglable de 1 à 5). Le pari est libre, tu peux jouer sans.</li></ul></section>
     <section class="panel"><h3>Les cartes bonus</h3><p>Seulement dans le mode <b>Cartes bonus</b>.</p><ul class="bonus-l">
       <li><span>💀</span><span><b>Carte maudite</b> : si quelqu’un pioche la <b>Dame de pique</b>, tout le monde ${sober()?'prend':'boit'} ${unit(CURSE_N)}.</span></li>
@@ -1993,7 +1994,7 @@ function rulesHTML(){
 
 function stakeRows(color){
   const nums=k=>seg(k,NUMS.map(n=>[String(n),String(n)]));
-  return `<div class="row stack"><span>${sober()?'Points':'Gorgées'} par raté <small>· ${unit(stake())} à chaque erreur</small></span>${nums('stake')}</div>${color?`<div class="row stack"><span>Pari couleur <small>· ${unit(colN())} à ${sober()?'donner':'distribuer'} ou à ${sober()?'prendre':'boire'}</small></span>${nums('colorN')}</div>`:''}`;
+  return `${color?`<div class="row stack"><span>Pari couleur <small>· ${unit(colN())} à ${sober()?'donner':'distribuer'} ou à ${sober()?'prendre':'boire'}</small></span>${nums('colorN')}</div>`:''}`;
 }
 function seg(k,items){return `<div class="seg">${items.map(([v,t])=>`<button class="${S[k]===v?'on':''}" data-action="set" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('')}</div>`}
 function settingsHTML(){
@@ -2031,7 +2032,7 @@ function sheetHTML(){
     body=`<p>${m.desc}</p>
       <ul class="sum"><li><b>1</b><span>${m.fixed?`Ton wagon fait <strong>${m.fixed} cartes</strong>, la première est retournée.`:'Tu choisis ton wagon : <strong>5 à 10 cartes</strong>. La première est retournée.'}</span></li>
       <li><b>2</b><span>Plus ou moins ? On pioche une carte et on la pose sur celle du wagon.</span></li>
-      <li><b>3</b><span>Raté : <strong>${unit(stake())}</strong>, et retour au début. Tu règles le nombre juste en dessous.</span></li>${m.color?`
+      <li><b>3</b><span>Raté : <strong>${unit(stake())}</strong>, et retour au début. C’est la règle, pas de réglage.</span></li>${m.color?`
       <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(colN())}</strong>. Mauvaise : <strong>+${unit(colN())}</strong> pour toi.</span></li>`:''}${m.bonus?`
       <li><b>💀</b><span><strong>Dame de pique</strong> piochée : tout le monde ${sober()?'prend':'boit'} <strong>${unit(CURSE_N)}</strong>.</span></li>
       <li><b>👑</b><span><strong>Roi de cœur</strong> pioché : tu ${sober()?'donnes':'distribues'} <strong>${unit(KING_N)}</strong> à qui tu veux.</span></li>
@@ -2572,7 +2573,7 @@ async function netJoin(code){
 /* ce qui vient du réseau n'est jamais du code : on remet tout au propre */
 function cleanRoom(r){
   const len=clampN(r.len,MIN_LEN,MAX_LEN);
-  return {code:cleanCode(r.code).padEnd(4,'?'),phase:['lobby','race','end'].includes(r.phase)?r.phase:'lobby',round:clampN(r.round,0,1e6),len,end:r.end==='first'?'first':'all',stake:clampN(r.stake,1,5),done:clampN(r.done,0,NET_MAX),
+  return {code:cleanCode(r.code).padEnd(4,'?'),phase:['lobby','race','end'].includes(r.phase)?r.phase:'lobby',round:clampN(r.round,0,1e6),len,end:r.end==='first'?'first':'all',stake:1,done:clampN(r.done,0,NET_MAX),
     players:r.players.slice(0,NET_MAX).map(p=>({id:String(p&&p.id).slice(0,80),name:String(p&&p.name||'Joueur').slice(0,14),col:clampN(p&&p.col,0,AV_COLS.length-1),host:!!(p&&p.host),pos:clampN(p&&p.pos,0,len),sips:clampN(p&&p.sips,0,9999),fails:clampN(p&&p.fails,0,9999),done:!!(p&&p.done),rank:clampN(p&&p.rank,0,NET_MAX),pen:clampN(p&&p.pen,0,MAX_LEN),cs:!!(p&&p.cs),left:!!(p&&p.left),w:cleanWagon(p&&p.w,len),dp:cleanDepth(p&&p.dp,len),m:clampN(p&&p.m!=null?p.m:-1,-1,len-1)}))};
 }
 /* réception de l'état de la partie (hôte et invités) */
@@ -2632,7 +2633,7 @@ Object.assign(A,{
   netHost(e){netHost(e&&e.dataset?e.dataset.v:'all')},
   netJoin(){const i=$('#join-code');netJoin(i?i.value:joinCode)},
   netSet(e){if(!NET||!NET.host||NET.room.phase!=='lobby')return;const r=NET.room,k=e.dataset.k,v=e.dataset.v;
-    if(k==='len')r.len=clampN(v,MIN_LEN,MAX_LEN);else if(k==='end')r.end=v==='first'?'first':'all';else if(k==='stake')r.stake=clampN(v,1,5);hostSet(r)},
+    if(k==='len')r.len=clampN(v,MIN_LEN,MAX_LEN);else if(k==='end')r.end=v==='first'?'first':'all';hostSet(r)},
   netStart(){if(!NET||!NET.host)return;const r=NET.room;if(r.players.filter(p=>!p.left).length<2){hsay('Il faut au moins 2 joueurs');return}
     r.players=r.players.filter(p=>!p.left);r.players.forEach(p=>Object.assign(p,{pos:0,sips:0,fails:0,done:false,rank:0,pen:0,cs:false,w:[],dp:[],m:-1}));
     r.round++;r.done=0;r.phase='race';hostSet(r)},
@@ -2679,7 +2680,6 @@ function lobbyHTML(){
       <div class="row stack"><span>Cartes dans le wagon</span>${segN('len',lens,r.len).replace('class="seg"','class="seg six"')}</div>
       <div class="row stack"><span>Mode</span><div class="lob-mode">${endCard(r.end)}</div>
         <p class="ends-common"><b>Le premier au bout gagne</b> · chaque raté = <b>${unit(r.stake)}</b> + retour au début.</p></div>
-      <div class="row stack"><span>${sober()?'Points':'Gorgées'} par raté</span>${segN('stake',NUMS.map(v=>[v,v]),r.stake)}</div>
     </section>
   </div>
   <div class="dock">${host?`<button class="primary" data-action="netStart"${n<2?' disabled':''}>${n<2?'En attente de joueurs':'Lancer la course'}</button>`:`<p class="lob-wait"><span class="dot"></span>En attente de l’hôte…</p>`}</div>`;
@@ -2748,8 +2748,7 @@ function createSheet(){
     <p class="label" style="margin:0">Choisis la course</p>
     ${endCards(end,true,'set','oend')}
     <section class="panel"><p class="label">Réglages</p>
-      <div class="row stack"><span>Cartes dans le wagon</span>${seg('olen',lens).replace('class="seg"','class="seg six"')}</div>
-      ${stakeRows(false)}</section>`;
+      <div class="row stack"><span>Cartes dans le wagon</span>${seg('olen',lens).replace('class="seg"','class="seg six"')}</div></section>`;
   return {title:'Créer un salon',body,cta:`<button class="primary" data-action="netHost" data-v="${end}"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Créer le salon'}</button>`};
 }
 function joinSheet(){
