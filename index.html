@@ -485,6 +485,32 @@ details.rules b{color:var(--gold)}
 .prow.me{align-items:center;padding:6px 8px;border-radius:14px;background:var(--panel);border:1.5px solid var(--cyan)}
 .me-name{flex:1;min-width:0;display:grid}.me-name b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me-name small{font-size:12px;color:var(--cyan);font-weight:700}
 .xp-gain{font:800 13px var(--body);color:var(--cyan)!important}
+.univ.warn{z-index:96;overflow-y:auto;align-items:start}
+.warn-box{gap:12px;margin:auto}
+.warn-box h2{margin:0}
+.warn-ic{font-size:44px;line-height:1}
+.warn-lead{margin:0;font-size:14px;line-height:1.45;color:var(--ink);font-weight:600}
+.warn-list{list-style:none;margin:0;padding:4px 14px;display:grid;border-radius:20px;background:linear-gradient(180deg,rgba(40,27,68,.94),rgba(20,13,38,.95));border:1.5px solid rgba(255,255,255,.09);text-align:left}
+.warn-list li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+.warn-list li:first-child{border-top:0}
+.warn-list li span{flex:none;font-size:20px;line-height:1.2}
+.warn-list li p{margin:0;font-size:13px;line-height:1.45;color:var(--muted);font-weight:600}
+.warn-help{margin:0;font-size:12px;color:var(--muted)}
+.warn-help b{color:var(--ink)}
+.warn-chk{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:18px;border:2px solid rgba(255,255,255,.16);background:rgba(0,0,0,.3);color:var(--ink);font:700 13.5px/1.4 var(--body);text-align:left;cursor:pointer}
+.warn-chk i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;font:900 15px/1 var(--body);font-style:normal;color:#0d2a1d;transition:background .15s,border-color .15s}
+.warn-chk.on{border-color:rgba(95,211,154,.7);background:rgba(95,211,154,.1)}
+.warn-chk.on i{background:var(--win);border-color:var(--win)}
+.warn-go:disabled{opacity:.4;filter:grayscale(.6)}
+.xfer .label{margin:0}
+.xf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xf-btns>button{min-height:46px;padding:12px 8px;font-size:14px}
+.xf-btns>.primary{font-size:13px;letter-spacing:.01em}
+.xf-msg{margin:0;font-weight:700;font-size:13px;color:#ff8a8a}.xf-msg.ok{color:var(--win)}
+.acc-form{display:grid;gap:10px}
+.acc-form .txt{width:100%;box-sizing:border-box;font-size:16px}
+.acc-who{margin:0;font-size:15px}.acc-who b{color:var(--gold);overflow-wrap:anywhere}
+.acc .note{margin:0}
 .univ-name{display:grid;gap:6px;text-align:left}
 /* dos de cartes à débloquer */
 @media (prefers-reduced-motion:reduce){.pav.t6,.pav.t6 .pav-in,.pav.t6 .pav-lvl,.ach-toast{animation:none}}
@@ -1398,7 +1424,8 @@ function profileHTML(){
   </section>
   <section class="pf-card"><p class="label">Titres</p>
     <div class="pf-titles">${TITLES.map(([l,tt],i)=>`<div class="pf-t${L.lvl>=l?' on':''}${i===tIdx?' cur':''}"><i></i><b>${tt}</b><small>Niv. ${l}</small></div>`).join('')}</div></section>
-  <p class="note">Ton profil est enregistré sur ce téléphone. En partie, tu es toujours le joueur 1 avec ce pseudo, et c’est toi qui gagnes l’XP.</p>`;
+  ${accountHTML()}
+  <p class="note">En partie, tu es toujours le joueur 1 avec ce pseudo, et c’est toi qui gagnes l’XP.</p>`;
 }
 
 
@@ -1409,13 +1436,14 @@ let colTab='cb';
 let busy=false, dealing=false, justDealt=false, flipAt=-1, sheetAnim=false, univOpen=false, editName=false, statTab=null, photo=null;
 try{photo=localStorage.getItem(PHOTO_KEY)}catch(e){}
 
+function fixProfile(o){const pr=Object.assign(newProfile(),o||{});pr.stats={a:Object.assign(newPStats(),(pr.stats||{}).a),s:Object.assign(newPStats(),(pr.stats||{}).s)};pr.ach=pr.ach&&typeof pr.ach==='object'?pr.ach:{};if(!Array.isArray(pr.seen))pr.seen=[];pr.xp=Math.max(0,+pr.xp||0);return pr}
 function load(){
   try{
     let raw=JSON.parse(localStorage.getItem(KEY));
     if(!raw){const old=JSON.parse(localStorage.getItem('vagon:v1')||'null');if(old)raw={names:old.names,tie:old.tie,ace:old.ace,univ:old.sober?'s':'a'}}
     const s=Object.assign({},DEFAULT,raw||{});
     s.stats=Object.assign({a:newStats(),s:newStats()},s.stats||{});
-    const pr=Object.assign(newProfile(),s.profile||{});pr.stats={a:Object.assign(newPStats(),(pr.stats||{}).a),s:Object.assign(newPStats(),(pr.stats||{}).s)};pr.ach=pr.ach||{};
+    const pr=fixProfile(s.profile);
     if(!s.profile&&s.names&&s.names[0]&&s.names[0].trim()){pr.name=s.names[0].trim().slice(0,14);pr.named=true}
     s.profile=pr;if(!['play','stats','collection','rules','profile'].includes(s.tab))s.tab='play';
     if(!Array.isArray(s.names)||!s.names.length)s.names=['',''];
@@ -1425,7 +1453,7 @@ function load(){
     s.sheet=null;s.ret=null;return s;
   }catch(e){return JSON.parse(JSON.stringify(DEFAULT))}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}accPush()}
 const sober=()=>S.univ==='s';
 const ST=()=>S.stats[sober()?'s':'a'];
 const stake=()=>Math.min(5,Math.max(1,+S.stake||2));
@@ -1504,11 +1532,15 @@ const A={
   reset(){S.players.forEach(p=>Object.assign(p,{sips:0,fails:0,tf:0,done:false}));S.round=1;S.cur=0;S.result=null;S.piles=[];S.screen='pick';ST().games++;PS().games++;render()},
   home(){netLeave();S.screen='home';S.tab='play';S.result=null;S.piles=[];S.sheet=null;render();window.scrollTo({top:0})},
   quit(){S.sheet='quit';sheetAnim=true;render()},
+  warnChk(){warnChk=!warnChk;render()},
+  warnOk(){if(!warnChk)return;warnOk=true;try{localStorage.setItem('vagon:warn','1')}catch(e){}render()},
+  accUp(){accAction('accUp')},accIn(){accAction('accIn')},accCancel(){accAction('accCancel')},accOut(){accAction('accOut')},accOutOk(){accAction('accOutOk')},
   wipe(){S.stats[sober()?'s':'a']=newStats();S.sheet=S.ret||null;S.ret=null;render();hsay('Statistiques remises à zéro')},
 };
 document.addEventListener('click',e=>{
   if(e.target.classList.contains('hm-sheet-bg')){A.closeSheet();return}
   const b=e.target.closest('[data-action]');if(!b||b.disabled)return;A[b.dataset.action]?.(b)});
+document.addEventListener('submit',e=>{if(e.target.dataset.form==='acc'){e.preventDefault();accAction('accGo')}});
 document.addEventListener('input',e=>{if(e.target.matches('.prow input'))readNames()});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('.prow input')&&e.key==='Enter'){e.preventDefault();A.addPlayer();return}
@@ -1611,7 +1643,7 @@ function render(){
   else{if(['lobby','count','race'].includes(S.screen)&&!NET)S.screen='home';
     h=S.screen==='home'?homeHTML()+tabbar():({pick:pickHTML,play:playHTML,end:endHTML,lobby:lobbyHTML,count:countHTML,race:raceHTML}[S.screen]||homeHTML)()}
   $('#app').innerHTML=h;
-  $('#over').innerHTML=sheetHTML()+((!S.univ||univOpen)?univHTML():'');
+  $('#over').innerHTML=sheetHTML()+(!warnOk?warnHTML():(!S.univ||univOpen)?univHTML():'');
   $('#over').className=sheetAnim?'anim':'';sheetAnim=false;
   document.body.dataset.cb=S.profile.cb||'std';
   applyLook();
@@ -1907,6 +1939,98 @@ function sheetHTML(){
   }
   return `<div class="hm-sheet-bg"></div><div class="hm-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="hm-handle"></div><div class="hm-sheet-head"><h2>${title}</h2><button class="small-btn" data-action="closeSheet">Fermer</button></div><div class="hm-sheet-body">${body}</div>${cta}</div>`;
 }
+
+/* premier lancement : prévention alcool, à cocher avant de jouer */
+let warnOk=false,warnChk=false;try{warnOk=localStorage.getItem('vagon:warn')==='1'}catch(e){}
+function warnHTML(){const ok=warnChk;
+  return `<div class="univ warn" role="dialog" aria-modal="true" aria-label="Avant de jouer"><div class="univ-box warn-box">
+    <span class="warn-ic" aria-hidden="true">⚠️</span><h2>Avant de jouer</h2>
+    <p class="warn-lead">LE VAGON est un jeu d’ambiance. La version avec alcool est réservée aux personnes majeures.</p>
+    <ul class="warn-list">
+      <li><span>🍷</span><p>L’abus d’alcool est dangereux pour la santé. Bois avec modération et alterne avec de l’eau.</p></li>
+      <li><span>🙅</span><p>Personne n’est obligé de boire : chacun peut passer son tour ou jouer en version sans alcool.</p></li>
+      <li><span>🚗</span><p>Ne prends jamais le volant après avoir bu. Prévois un retour en sécurité.</p></li>
+      <li><span>🤰</span><p>L’alcool est déconseillé aux femmes enceintes et aux personnes sous traitement.</p></li>
+    </ul>
+    <p class="warn-help">Besoin d’aide ? Alcool Info Service : <b>0 980 980 930</b> (gratuit, 7j/7)</p>
+    <button class="warn-chk${ok?' on':''}" data-action="warnChk" role="checkbox" aria-checked="${ok}"><i aria-hidden="true">${ok?'✓':''}</i><span>J’ai conscience des risques liés à l’alcool et je jouerai de façon responsable.</span></button>
+    <button class="primary warn-go" data-action="warnOk" ${ok?'':'disabled'}>J’ai compris</button>
+  </div></div>`}
+
+/* ---------- Compte e-mail : retrouver sa progression sur n'importe quel téléphone (le même compte que BLACKOUT) ----------
+   La progression (sans la photo) est rangée dans les données du compte : aucune table à créer côté serveur. */
+const SB_URL='https://fephhywwfmlkvlbbsfhj.supabase.co',SB_KEY='sb_publishable_Z5d829z0wCd1OKcWf4gENw_ps07kmWP',SB_STORE='vagon:sb';
+let sbc=null,sbLib=null;
+function sbLoad(){return sbLib||(sbLib=new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='lib/supabase.js';s.onload=ok;s.onerror=()=>{sbLib=null;s.remove();ko(new Error('lib'))};document.head.appendChild(s)}))}
+async function sb(){await sbLoad();if(!sbc)sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:SB_STORE}});return sbc}
+const ACC={email:null,mode:null,msg:'',ok:false,busy:false,em:''};
+let accLast='',accTimer=0;
+const accBox=()=>({v:1,t:Date.now(),p:JSON.parse(JSON.stringify(S.profile))});
+/* envoie la progression au compte, quelques secondes après le dernier changement */
+function accPush(now){if(!ACC.email||ACC.busy)return;const p=JSON.stringify(S.profile);if(p===accLast)return;clearTimeout(accTimer);
+  accTimer=setTimeout(async()=>{if(!ACC.email)return;try{const c=await sb();const {error}=await c.auth.updateUser({data:{vagon:{v:1,t:Date.now(),p:JSON.parse(p)}}});if(!error)accLast=p}catch(e){}},now?0:3000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')accPush(true)});
+/* on garde la progression la plus avancée entre ce téléphone et le compte */
+function accMerge(d){if(!d||!d.p||typeof d.p.xp!=='number'||d.p.xp<=(S.profile.xp||0))return false;
+  S.profile=fixProfile(d.p);S.names[0]=meName();accLast=JSON.stringify(S.profile);save();return true}
+async function accBoot(){let has=false;try{has=!!localStorage.getItem(SB_STORE)}catch(e){}if(!has)return;
+  try{const c=await sb();const {data}=await c.auth.getSession();if(!(data&&data.session&&data.session.user&&data.session.user.email))return;
+    const r=await c.auth.getUser();const u=(r.data&&r.data.user)||data.session.user;ACC.email=u.email;
+    const got=accMerge(u.user_metadata&&u.user_metadata.vagon);if(got)hsay('☁️ Progression récupérée depuis ton compte');else accPush(true);
+    if(S.screen==='home')render()}catch(e){}}
+function accountHTML(){
+  const msg=ACC.msg?`<p class="xf-msg${ACC.ok?' ok':''}" role="status">${esc(ACC.msg)}</p>`:'';let body;
+  if(ACC.email){
+    body=ACC.mode==='out'?`<p class="note">Tu vas te déconnecter. Ta progression reste sauvegardée sur ton compte : tu la retrouveras en te reconnectant. Ce téléphone repartira d’un profil neuf.</p>
+      <div class="xf-btns"><button class="primary" data-action="accOutOk" ${ACC.busy?'disabled':''}>${ACC.busy?'Patiente…':'Se déconnecter'}</button><button class="secondary" data-action="accCancel">Annuler</button></div>`
+      :`<p class="acc-who">Connecté avec <b>${esc(ACC.email)}</b></p><p class="note">Ta progression est sauvegardée sur ton compte. Connecte-toi avec le même e-mail sur un autre téléphone pour la retrouver.</p>
+      <button class="secondary" data-action="accOut">Se déconnecter</button>`;
+  }else if(ACC.mode==='up'||ACC.mode==='in'){
+    body=`<p class="note">${ACC.mode==='up'?'Ton profil, ton niveau et ta collection actuels seront liés à ce compte.':'Tu retrouves la progression de ton compte. Si ce téléphone est plus avancé, c’est lui qu’on garde.'}</p>
+      <form class="acc-form" data-form="acc" novalidate><input class="txt" id="acc-email" type="email" autocomplete="email" inputmode="email" placeholder="ton@email.fr" aria-label="E-mail" value="${esc(ACC.em)}">
+      <input class="txt" id="acc-pw" type="password" autocomplete="${ACC.mode==='up'?'new-password':'current-password'}" placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe" minlength="6">
+      <div class="xf-btns"><button class="primary" type="submit" ${ACC.busy?'disabled':''}>${ACC.busy?'Patiente…':ACC.mode==='up'?'Créer mon compte':'Me connecter'}</button><button class="secondary" type="button" data-action="accCancel">Annuler</button></div></form>
+      ${ACC.mode==='in'?'<p class="note">Tu as un compte BLACKOUT ? Il marche aussi ici.</p>':''}`;
+  }else{
+    body=`<p class="note">Pour l’instant, ta progression est liée à ce téléphone. Crée un compte avec ton e-mail pour la retrouver sur n’importe quel téléphone.</p>
+      <div class="xf-btns"><button class="primary" data-action="accUp">Créer un compte</button><button class="secondary" data-action="accIn">J’ai déjà un compte</button></div>`;
+  }
+  return `<section class="pf-card xfer acc"><p class="label">Mon compte</p>${body}${msg}</section>`;
+}
+const ACC_ERR=e=>{const m=String((e&&(e.code||e.message))||'');
+  if(/invalid_credentials|Invalid login/i.test(m))return 'E-mail ou mot de passe incorrect.';
+  if(/user_already_exists|email_exists|already (been )?registered|already exists/i.test(m))return 'Un compte existe déjà avec cet e-mail (peut-être ton compte BLACKOUT) : choisis « J’ai déjà un compte ».';
+  if(/weak_password|at least 6|Password should/i.test(m))return 'Mot de passe trop court : 6 caractères minimum.';
+  if(/email_address_invalid|invalid.*email|validate email/i.test(m))return 'Adresse e-mail invalide.';
+  if(/confirm/i.test(m))return 'Le serveur demande de confirmer ton e-mail : ouvre le lien reçu, puis choisis « J’ai déjà un compte ».';
+  if(/rate|too many/i.test(m))return 'Trop d’essais : réessaie dans quelques minutes.';
+  return 'Connexion impossible pour le moment. Vérifie ta connexion internet.'};
+async function accAction(a){
+  ACC.msg='';ACC.ok=false;
+  if(a==='accUp'||a==='accIn')ACC.mode=a==='accUp'?'up':'in';
+  else if(a==='accCancel')ACC.mode=null;
+  else if(a==='accOut')ACC.mode='out';
+  else if(a==='accGo'||a==='accOutOk'){if(ACC.busy)return;
+    const email=($('#acc-email')?.value||'').trim().toLowerCase(),pw=$('#acc-pw')?.value||'';
+    if(a==='accGo'){ACC.em=email;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ACC.msg='Adresse e-mail invalide.';render();return}if(pw.length<6){ACC.msg='Mot de passe trop court : 6 caractères minimum.';render();return}}
+    ACC.busy=true;render();
+    try{const c=await sb();
+      if(a==='accOutOk'){await accPushNow(c);await c.auth.signOut({scope:'local'}).catch(()=>{});ACC.email=null;accLast='';
+        S.profile=newProfile();S.names[0]='';try{localStorage.removeItem(PHOTO_KEY)}catch(e){}photo=null;ACC.msg='Déconnecté. Ce téléphone repart d’un profil neuf.';ACC.ok=true}
+      else if(ACC.mode==='up'){const r=await c.auth.signUp({email,password:pw,options:{data:{vagon:accBox()}}});if(r.error)throw r.error;
+        if(r.data.user&&Array.isArray(r.data.user.identities)&&!r.data.user.identities.length)throw {code:'user_already_exists'};if(!r.data.session)throw {message:'confirm'};
+        ACC.email=r.data.user.email;accLast=JSON.stringify(S.profile);ACC.msg='Compte créé ! Ta progression est maintenant liée à '+ACC.email+'.';ACC.ok=true}
+      else{const r=await c.auth.signInWithPassword({email,password:pw});if(r.error)throw r.error;ACC.email=r.data.user.email;
+        if(accMerge(r.data.user.user_metadata&&r.data.user.user_metadata.vagon))ACC.msg=`Connecté ! Bon retour, ${meName()} : niveau ${myLevel()} récupéré.`;
+        else{accLast='';ACC.msg='Connecté ! La progression de ce téléphone est maintenant sur ton compte.'}ACC.ok=true}
+      ACC.mode=null;
+    }catch(e){ACC.msg=ACC_ERR(e)}
+    ACC.busy=false;if(ACC.email)accPush(true);
+  }
+  render();
+}
+async function accPushNow(c){if(!ACC.email)return;clearTimeout(accTimer);const p=JSON.stringify(S.profile);if(p===accLast)return;try{await c.auth.updateUser({data:{vagon:{v:1,t:Date.now(),p:JSON.parse(p)}}})}catch(e){}}
+setTimeout(accBoot,600);
 
 function univHTML(){
   return `<div class="univ" role="dialog" aria-modal="true" aria-label="Avec ou sans alcool"><div class="univ-box">${LOGO}${S.profile.named?'':`<label class="univ-name"><span class="label" style="margin:0">Ton pseudo</span><input class="txt" id="univ-name" maxlength="14" placeholder="Ton pseudo" autocomplete="nickname" value="${esc(S.profile.name)}"></label>`}<h2>Ce soir, on joue comment&nbsp;?</h2><p>Tu pourras changer à tout moment.</p>

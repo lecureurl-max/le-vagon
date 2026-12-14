@@ -27,13 +27,15 @@ Construite comme BLACKOUT :
 - **Mode Cartes bonus** (un mode à part, seulement sur ce téléphone) : 💀 la Dame de pique maudit tout le monde (2 gorgées chacun), 👑 le Roi de cœur fait distribuer 3 gorgées, 🃏 un joker par wagon annule un raté.
 - **Profil** : ton pseudo, ta photo ou ta couleur, ton niveau et ton titre (de « Sans billet » à « Légende du Vagon »). 60 niveaux : l’XP demandée double au début (30, 60, 120, 240) puis augmente de 15 à chaque niveau, et chaque niveau donne **un cadeau** (dos de cartes, tapis, fond, couleur d’avatar ou titre), jamais deux en même temps, les prochains paliers, les succès et tes stats perso. Tu es toujours le joueur 1 et c’est toi qui gagnes l’XP.
 - **Réglages** (bouton ⚙ en haut de l’accueil et du profil) : version, carte égale, As, vibrations, remise à zéro.
-- Au premier lancement, on choisit avec ou sans alcool et on entre son pseudo.
+- **Compte** (en bas du Profil, comme dans BLACKOUT) : on crée un compte avec son e-mail et un mot de passe pour retrouver son niveau, sa collection et ses stats sur n’importe quel téléphone. C’est le même compte que BLACKOUT (même serveur Supabase) : un compte BLACKOUT marche aussi ici. La progression du Vagon est rangée dans les données du compte (sans la photo), sans table à créer ; à la connexion, on garde la progression la plus avancée.
+- Au premier lancement, un écran **« Avant de jouer »** rappelle les risques liés à l’alcool (modération, personne n’est obligé de boire, pas de volant, grossesse, Alcool Info Service) et il faut cocher la case avant de jouer. Ensuite, on choisit avec ou sans alcool et on entre son pseudo.
 
 ## Fichiers
 
 - `index.html` : tout le jeu.
 - `lib/peerjs.min.js` : [PeerJS](https://peerjs.com) 1.5.5 (licence MIT, `lib/peerjs-LICENSE`), pour relier les téléphones en mode en ligne. La connexion se fait de téléphone à téléphone, le serveur public de PeerJS sert juste à les mettre en relation.
 - Tester le mode en ligne en local : lancer un serveur `peer` et ouvrir `index.html?peer=127.0.0.1:9000`.
+- `lib/supabase.js` : client [Supabase](https://github.com/supabase/supabase-js) (licence MIT, `lib/supabase-LICENSE`), chargé seulement pour le compte.
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` : installation sur l’écran d’accueil et jeu hors connexion.
 - Après un changement du jeu : `python3 tools/make_sw.py` (met à jour le hors connexion).
 - Icônes : `node tools/make_icons.js` (à partir de `tools/icon.html`).
