@@ -248,50 +248,25 @@ details.rules b{color:var(--gold)}
 .flyer .flip{transition-duration:.5s}
 
 /* résultats */
-/* ===== Écran de jeu : le train, la carte à battre face à la pioche, Plus / Moins ===== */
-.stage.vg{align-content:center;gap:16px;padding-top:4px}
-.vg-rail{display:grid;gap:4px;padding:10px 12px 9px;border-radius:20px;background:linear-gradient(180deg,rgba(40,27,68,.92),rgba(20,13,38,.92));border:1.5px solid rgba(255,255,255,.09);box-shadow:0 10px 26px -16px rgba(0,0,0,.8)}
-.vg-rail-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.vg-at{letter-spacing:.04em;font-size:12px}.vg-at b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--gold)}
-.vg-line{--g:4px;--loco:42px;--mw:min(32px,calc((min(100vw,500px) - 70px - var(--loco) - var(--n) * var(--g)) / var(--n)));display:flex;align-items:flex-end;justify-content:center;gap:var(--g);position:relative;z-index:1;padding-top:12px}
-.vg-loco{flex:none;width:var(--loco);margin-right:3px;position:relative;align-self:flex-end;margin-bottom:-2px}
-.vg-loco svg{display:block;width:100%;height:auto;transform:scaleX(-1)}
-.vg-loco::before,.vg-loco::after{content:"";position:absolute;left:32%;top:-4px;width:9px;height:9px;border-radius:50%;background:rgba(236,228,255,.55);animation:vgSmoke 2.4s ease-out infinite;pointer-events:none}
-.vg-loco::after{animation-delay:1.2s}
-@keyframes vgSmoke{0%{opacity:0;transform:translate(0,4px) scale(.4)}20%{opacity:.8}100%{opacity:0;transform:translate(10px,-16px) scale(1.6)}}
-.vg-car{flex:none;position:relative;width:var(--mw);height:calc(var(--mw)*1.4);--cw:var(--mw);transition:transform .3s}
-.vg-car .card{position:absolute;inset:0;border-width:1.5px}
-.vg-face{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:1px;border-radius:calc(var(--mw)*.16);background:var(--card);color:var(--card-ink);font-weight:800;line-height:.95;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.vg-face b{font-size:calc(var(--mw)*.42);letter-spacing:-.03em}.vg-face i{font-style:normal;font-size:calc(var(--mw)*.4)}
-.vg-face.red{color:var(--card-red)}
-.vg-car.stk::before{content:"";position:absolute;inset:0;border-radius:calc(var(--mw)*.16);background:#d8d2c6;transform:translate(2px,2px)}
-.vg-car.done .vg-face{box-shadow:0 0 0 2px var(--win)}
-.vg-car.done::after{content:"✓";position:absolute;z-index:2;top:-6px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--win);color:#06301d;font:900 9px/14px var(--body);text-align:center;box-shadow:0 0 0 2px #1c1230}
-.vg-car.cur{transform:translateY(-6px)}
-.vg-car.cur .vg-face{box-shadow:0 0 0 2px var(--gold),0 0 16px -2px var(--gold)}
-.vg-car.cur::after{content:"";position:absolute;left:50%;bottom:-11px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.vg-car.miss .vg-face{box-shadow:0 0 0 2px var(--red),0 0 16px -2px var(--red)}
-.vg-car.miss{animation:shake .45s}
-.vg-car.win .vg-face{box-shadow:0 0 0 2px var(--win),0 0 12px -3px var(--win)}
-.vg-line.deal .vg-car{animation:dealIn .45s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--i) * 70ms)}
-.vg-track{position:relative;height:9px;margin:0 2px;border-top:2px solid rgba(236,228,255,.4);border-bottom:2px solid rgba(236,228,255,.2);background:repeating-linear-gradient(90deg,rgba(236,228,255,.22) 0 3px,transparent 3px 11px)}
-.vg-table{padding:16px 12px 12px;gap:12px}
-.vg-duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
-.vg-col{display:grid;justify-items:center;gap:8px;min-width:0}
-.vg-cap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap}
-.vg-cap.ko{color:#ff8a84}.vg-cap.ok{color:var(--win)}
-.slot.vg-slot{--cw:min(136px,33vw)}
-.slot.vg-slot.cur{transform:none}
-.slot.vg-slot.stk::before{transform:translate(4px,5px)}
-.slot.vg-slot.enter{animation:vgIn .42s cubic-bezier(.2,1.1,.4,1) backwards}
-@keyframes vgIn{from{opacity:0;transform:translateX(70px) rotate(7deg)}}
-.vg-col .deck{--cw:min(94px,24vw);width:var(--cw);height:calc(var(--cw)*1.4)}
-.vg-col .deck .card{border-width:3px}
-.vg-col .deck .card:first-child{transform:translate(4px,5px) rotate(3deg)}
-.vg-stack{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.62);min-height:15px}
-.vg-vs{display:grid;justify-items:center;gap:3px;padding:0 2px}
-.vg-vs i{font-style:normal;font-size:14px;line-height:1}.vg-vs i:first-child{color:var(--gold);text-shadow:0 0 10px rgba(242,184,75,.7)}.vg-vs i:last-child{color:var(--cyan);text-shadow:0 0 10px rgba(79,216,255,.7)}
-.vg-vs b{font-family:var(--display);font-weight:400;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.8)}
+/* ===== Écran de jeu : le wagon en grand sur le tapis, la pioche dans le coin, gros boutons Plus / Moins ===== */
+.stage.vg{align-content:center;gap:14px;padding-top:4px}
+.table.wg{padding:12px 10px 12px;gap:12px}
+.wg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.wg-cap{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);padding-left:4px}
+.wg-cap b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--gold);letter-spacing:0;vertical-align:-2px}
+.wg-cap .ko{color:#ff8a84}.wg-cap .ok{color:var(--win)}
+.wg-pile{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:rgba(255,255,255,.6)}
+.wg-pile .deck{--cw:32px;width:32px;height:45px}
+.wg-pile .deck .card:first-child{transform:translate(2px,3px)}
+.wg-board{--gap:10px;--cw:min(88px,calc((min(100vw,500px) - 52px - (var(--n) - 1) * var(--gap)) / var(--n)));gap:16px}
+.wg-board .train{gap:var(--gap)}
+.wg-board .slot.done .front::after{display:none}
+.wg-board .slot.done::before{filter:none}
+.wg-board .slot.done::after{content:"✓";position:absolute;z-index:3;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--win);color:#06301d;font:900 12px/20px var(--body);text-align:center;box-shadow:0 0 0 2px #10302b}
+.wg-board .slot.cur{transform:translateY(-6px) scale(1.06);z-index:2}
+.wg-board .slot.cur .front{box-shadow:0 0 0 3px var(--gold),0 0 30px -2px var(--gold)}
+.wg-board .slot.miss .front{box-shadow:0 0 0 3px var(--red),0 0 30px -2px var(--red)}
+.stk-n{position:absolute;z-index:3;left:-6px;bottom:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#1b1230;border:1.5px solid rgba(255,255,255,.35);color:#fff;font:900 11px/17px var(--body);text-align:center}
 .vg-rules{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .vg-rules span{padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78)}
 .vg-rules .jk{color:var(--win);border-color:rgba(95,211,154,.5)}.vg-rules .off{opacity:.5}
@@ -303,11 +278,10 @@ details.rules b{color:var(--gold)}
 .vg-pm button small{font:700 12px/1 var(--body);opacity:.85;white-space:nowrap}
 .vg-pm button small b{font:900 13px/1 var(--body)}
 .vg-pm button:disabled{opacity:.55;filter:saturate(.7)}
-@media (max-height:760px){.stage.vg{gap:10px}.vg-rail{padding:8px 10px 7px}.vg-line{padding-top:8px}.vg-table{padding:12px 10px 10px;gap:8px}.vg-col{gap:6px}
-  .slot.vg-slot{--cw:min(96px,26vw)}.vg-col .deck{--cw:min(70px,19vw)}.vg-stack{min-height:13px;font-size:11px}.vg-rules{display:none}
+@media (max-height:760px){.stage.vg{gap:10px}.table.wg{padding:10px 8px;gap:8px}.wg-board{--cw:min(70px,calc((min(100vw,500px) - 48px - (var(--n) - 1) * var(--gap)) / var(--n)));gap:12px}.vg-rules{display:none}.wg-head{min-height:36px}
   .vg-pm button{height:62px}.vg-pm button i{width:34px;height:34px}.vg-pm button>span>b{font-size:17px}.bet button{height:38px}}
-@media (max-height:640px){.slot.vg-slot{--cw:min(82px,23vw)}.vg-col .deck{--cw:60px}.vg-rail-h{display:none}}
-@media (prefers-reduced-motion:reduce){.vg-loco::before,.vg-loco::after,.slot.vg-slot.enter,.vg-line.deal .vg-car{animation:none}}
+@media (max-height:760px){.wg-board[data-r="3"]{--cw:min(58px,calc((min(100vw,500px) - 48px - (var(--n) - 1) * var(--gap)) / var(--n)));gap:10px}}
+@media (max-height:640px){.wg-board{--cw:min(58px,calc((min(100vw,500px) - 48px - (var(--n) - 1) * var(--gap)) / var(--n)))}.wg-board[data-r="3"]{--cw:50px}}
 .res{padding:14px 16px;border-radius:18px;display:grid;gap:6px;text-align:center;animation:rise .35s cubic-bezier(.2,1.2,.4,1)}
 .res h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,6.4vw,24px);text-wrap:balance}
 .res p{margin:0}
@@ -2487,38 +2461,23 @@ function pickHTML(){
   <div class="dock"><button class="primary" data-action="deal">Distribuer ${n} cartes</button></div>`;
 }
 
-/* la locomotive du train de progression (dessinée en SVG, tournée vers la gauche) */
-const LOCO=`<svg viewBox="0 0 44 32" aria-hidden="true"><defs><linearGradient id="lcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7ab5"/><stop offset="1" stop-color="#d6307a"/></linearGradient></defs>
-<rect x="23" y="4" width="6" height="8" rx="1" fill="#2a1d3f"/><rect x="21.5" y="2" width="9" height="3.2" rx="1.2" fill="#f2b84b"/>
-<rect x="15" y="10" width="25" height="12" rx="5" fill="url(#lcB)"/><rect x="15" y="14" width="25" height="2" fill="rgba(255,255,255,.35)"/>
-<rect x="2" y="4" width="15" height="18" rx="2.5" fill="#8f6bff"/><rect x="0.5" y="2.5" width="18" height="3" rx="1.5" fill="#5b3fc4"/><rect x="5" y="8" width="9" height="6.5" rx="1.6" fill="#4fd8ff"/>
-<circle cx="40" cy="16" r="2.3" fill="#ffe7a0"/><path d="M40 22l4 5h-6z" fill="#f2b84b"/><rect x="1" y="21" width="39" height="3.4" rx="1.4" fill="#1b1230"/>
-<circle cx="8.5" cy="26.5" r="4.6" fill="#f2b84b" stroke="#1b1230" stroke-width="1.6"/><circle cx="20.5" cy="26.5" r="4.6" fill="#f2b84b" stroke="#1b1230" stroke-width="1.6"/><circle cx="32" cy="27.5" r="3.6" fill="#f2b84b" stroke="#1b1230" stroke-width="1.6"/>
-<path d="M8.5 26.5h12M20.5 26.5h11.5" stroke="#1b1230" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 function playHTML(){
   const p=P(), n=S.len, miss=S.result?.type==='miss'?S.result.at:-1, win=S.result?.type==='win';
-  /* le train : une mini-carte par carte du wagon, la locomotive devant */
-  const cars=S.piles.map((pile,i)=>{const top=pile[pile.length-1],up=S.seen[i]&&!(dealing&&i===0)&&i!==flipAt;
-    const st=i===miss?'miss':win?'win':i<S.pos?'done':i===S.pos?(dealing?'next':'cur'):'next';
-    return `<div class="vg-car ${st}${pile.length>1?' stk':''}" style="--i:${i}" aria-hidden="true">${up?`<span class="vg-face${isRed(top)?' red':''}"><b>${top.r}</b><i>${top.s}</i></span>`:'<div class="card back"></div>'}</div>`}).join('');
+  const slots=S.piles.map((pile,i)=>{
+    const top=pile[pile.length-1], up=S.seen[i]&&!(dealing&&i===0)&&i!==flipAt;
+    let cls='slot';
+    if(i===miss)cls+=' miss';else if(win)cls+=' win';else if(i<S.pos)cls+=' done';else if(i===S.pos&&!dealing&&flipAt<0)cls+=' cur';
+    if(pile.length>1)cls+=' stk';
+    return `<div class="${cls}" data-i="${i}" style="--i:${i}" aria-label="Carte ${i+1} du wagon${pile.length>1?', '+pile.length+' cartes empilées':''}"><div class="flip${up?' up':''}">${cardFace(top,'front')}<div class="card back"></div></div>${pile.length>2&&up?`<span class="stk-n" title="${pile.length} cartes empilées">${pile.length}</span>`:''}</div>`;
+  });
+  /* le wagon en grand : 4 cartes au plus par rangée, rangées équilibrées */
+  const rows=n<=4?1:n<=8?2:3, per=Math.ceil(n/rows), lines=[];let k=0;
+  for(let r=0;r<rows;r++){const len=Math.floor(n/rows)+(r<n%rows?1:0);lines.push(slots.slice(k,k+len));k+=len}
   const at=win?n:Math.min(n,S.pos+1);
-  const rail=`<section class="vg-rail" aria-label="Carte ${at} sur ${n}">
-    <div class="vg-rail-h"><span>${MODES[S.mode].fixed?'Wagon express':'Ton wagon'}</span><span class="vg-at"><b>${at}</b> / ${n}</span></div>
-    <div class="vg-line${justDealt?' deal':''}" style="--n:${n}"><span class="vg-loco" aria-hidden="true">${LOCO}</span>${cars}</div><div class="vg-track" aria-hidden="true"></div></section>`;
-  /* la carte à battre, en grand, face à la pioche */
-  const fi=miss>=0?miss:win?n-1:Math.min(S.pos,n-1), pile=S.piles[fi]||[], top=pile[pile.length-1];
-  const up=S.seen[fi]&&!(dealing&&fi===0)&&fi!==flipAt;
-  let cls='slot vg-slot';if(fi===miss)cls+=' miss';else if(win)cls+=' win';else if(!dealing&&flipAt<0)cls+=' cur';if(pile.length>1)cls+=' stk';if(flipAt===fi)cls+=' enter';
-  const cap=dealing?'Distribution…':miss>=0?'Raté !':win?'Wagon traversé':S.pos===n-1?'Dernière carte !':'Carte à battre';
-  const duel=`<div class="table vg-table"><div class="vg-duel">
-      <div class="vg-col"><span class="vg-cap${miss>=0?' ko':win?' ok':''}">${cap}</span>
-        <div class="${cls}" data-i="${fi}" aria-label="Carte ${fi+1} du wagon${pile.length>1?', '+pile.length+' cartes empilées':''}"><div class="flip${up?' up':''}">${top?cardFace(top,'front'):''}<div class="card back"></div></div></div>
-        <span class="vg-stack">${pile.length>1?`${pile.length} cartes empilées`:'&nbsp;'}</span></div>
-      <div class="vg-vs" aria-hidden="true"><i>▲</i><b>ou</b><i>▼</i></div>
-      <div class="vg-col"><span class="vg-cap">Pioche</span>
-        <div class="deck" aria-label="Pioche : ${S.shoe.length} cartes"><div class="card back"></div><div class="card back"></div></div>
-        <span class="vg-stack">${S.shoe.length} cartes</span></div>
-    </div>
+  const cap=dealing?'Distribution…':miss>=0?'<span class="ko">Raté !</span>':win?'<span class="ok">Wagon traversé !</span>':`Carte <b>${at}</b> / ${n}`;
+  const table=`<div class="table wg">
+    <div class="wg-head"><span class="wg-cap">${cap}</span><div class="wg-pile"><span>${S.shoe.length}</span><div class="deck" aria-label="Pioche : ${S.shoe.length} cartes"><div class="card back"></div><div class="card back"></div></div></div></div>
+    <div class="board wg-board${justDealt?' deal':''}" data-r="${rows}" style="--n:${per}">${lines.map(t=>`<div class="train">${t.join('')}</div>`).join('')}</div>
     ${S.mode==='online'?'':`<div class="vg-rules"><span>As ${S.ace==='low'?'faible':'fort'}</span><span>Égalité : ${S.tie==='pass'?'ça passe':'perdu'}</span>${bonusOn()?`<span class="${p.joker?'jk':'off'}">🃏 Joker ${p.joker?'dispo':'utilisé'}</span>`:''}</div>`}
   </div>`;
   let dock='';
@@ -2539,13 +2498,13 @@ function playHTML(){
       ${S.mode==='online'?'<button class="primary" data-action="raceView">Voir la course</button>':`<button class="primary" data-action="next">${last?'Voir le bilan':'Joueur suivant'}</button>`}`;
   }else{
     const pile=S.piles[S.pos], cur=pile[pile.length-1], wait=dealing||flipAt>=0, cn=`<b class="${isRed(cur)?'red':''}">${cname(cur)}</b>`;
-    dock=`<div class="ask"><p class="q">${dealing?'Distribution…':`La prochaine carte sera…`}</p>
+    dock=`<div class="ask"><p class="q">${dealing?'Distribution…':`Plus ou moins que le ${cn} ?`}</p>
       <p class="risk">${dealing?'&nbsp;':`Raté : <b>${unit(stake())}</b> et retour au début`}</p></div>
       ${MODES[S.mode].color?`<div class="bet" role="group" aria-label="Pari sur la couleur"><button class="${!S.bet?'on':''}" data-action="bet" data-v=""${wait?' disabled':''} aria-pressed="${!S.bet}">Sans pari</button><button class="r${S.bet==='r'?' on':''}" data-action="bet" data-v="r"${wait?' disabled':''} aria-pressed="${S.bet==='r'}"><span class="s">♥</span> Rouge</button><button class="b${S.bet==='b'?' on':''}" data-action="bet" data-v="b"${wait?' disabled':''} aria-pressed="${S.bet==='b'}"><span class="s">♠</span> Noir</button></div>`:''}
       <div class="pm vg-pm"><button class="plus" data-action="plus"${wait?' disabled':''} aria-label="Plus fort que le ${cname(cur)}"><i>▲</i><span><b>Plus</b><small>que le ${cn}</small></span></button><button class="moins" data-action="moins"${wait?' disabled':''} aria-label="Plus faible que le ${cname(cur)}"><i>▼</i><span><b>Moins</b><small>que le ${cn}</small></span></button></div>`;
   }
   return `${topbar()}
-  <div class="stage vg">${rail}${duel}</div>
+  <div class="stage vg">${table}</div>
   <div class="dock">${dock}</div>`;
 }
 
