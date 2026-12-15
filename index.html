@@ -718,6 +718,45 @@ details.rules b{color:var(--gold)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .join-row{display:grid;gap:8px}
 .hm-sheet-body>*{min-width:0}
+/* ===== Réglages de partie : étapes en images et questions à tuiles ===== */
+.mc{display:inline-grid;place-items:center;width:24px;height:33px;border-radius:5px;background:var(--card);color:var(--card-ink);font:800 10.5px/1 var(--body);letter-spacing:-.02em;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.mc.red{color:var(--card-red)}
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rs-s{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:14px 6px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(40,27,68,.94),rgba(20,13,38,.95));border:1.5px solid rgba(255,255,255,.09);text-align:center}
+.rs-n{position:absolute;top:7px;left:9px;font:400 11px var(--display);color:var(--gold)}
+.rs-ic{display:flex;align-items:center;justify-content:center;gap:2px;height:36px}
+.rs-ic .mc{width:20px;height:28px;font-size:9.5px}
+.rs-ic .mc+.mc{margin-left:-8px;background:repeating-linear-gradient(45deg,#16161a 0 4px,#26262c 4px 8px);color:var(--gold);border:1.5px solid var(--card)}
+.rs-pm{flex-direction:column;gap:3px}.rs-pm i{font-style:normal;font-size:15px;line-height:1}.rs-pm i:first-child{color:var(--gold)}.rs-pm i:last-child{color:var(--cyan)}
+.rs-big{font-size:28px}
+.rs-s b{font-size:13px;line-height:1.2}
+.rs-s small{font-size:11.5px;line-height:1.3;color:var(--muted)}
+.rs-x{display:grid;gap:8px}
+.rs-b{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line)}
+.rs-b>span{flex:none;font-size:24px;width:32px;text-align:center}
+.rs-b b{display:block;font-size:14px}.rs-b small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.wp{display:grid;gap:8px}
+.wp-avs{display:flex;flex:none}.wp-avs .hm-av{width:30px;height:30px;font-size:12px;box-shadow:0 0 0 2px #1a1030}.wp-avs .hm-av+.hm-av{margin-left:-9px}
+.rq-title{margin:6px 0 -6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rq{display:grid;gap:8px}
+.rq-q{margin:0;font-size:15.5px;font-weight:800}
+.rq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rq-o{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;padding:14px 8px 12px;border-radius:18px;border:2px solid var(--line);background:var(--panel);text-align:center;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+.rq-o:active{transform:scale(.97)}
+.rq-ic{display:flex;align-items:center;justify-content:center;gap:5px;height:38px;margin-bottom:2px}
+.rq-ic em{font-style:normal;font-weight:900;font-size:15px;color:var(--muted)}
+.rq-ic em.ok{color:var(--win)}.rq-ic em.ko{color:#ff6b62}
+.rq-o b{font:900 15.5px/1.15 var(--body)}
+.rq-o small{font-size:12px;line-height:1.3;color:var(--muted)}
+.rq-tick{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 12px/1 var(--body);font-style:normal;background:var(--gold);color:var(--gold-ink);opacity:0;transform:scale(.5);transition:opacity .15s,transform .15s}
+.rq-o.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(242,184,75,.22),rgba(30,18,46,.9));box-shadow:0 0 22px -10px var(--gold)}
+.rq-o.on .rq-tick{opacity:1;transform:none}
+.rq-o.on small{color:rgba(243,239,250,.85)}
+.rq-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rq-nums button{height:46px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font:400 17px var(--display);color:var(--ink)}
+.rq-nums button.on{border-color:var(--gold);background:var(--gold);color:var(--gold-ink)}
+.rq-help{margin:0;font-size:12.5px;color:var(--muted);text-align:center}.rq-help b{color:var(--ink)}
+
 .join-row .txt{text-align:center;font-family:var(--display);font-size:22px;letter-spacing:.3em;text-transform:uppercase;padding:10px 8px}
 .join-row .secondary{width:auto;padding:0 18px}
 .lobby{align-content:start;gap:14px}
@@ -1670,7 +1709,7 @@ const A={
   closeSheet(){readNames();S.sheet=S.ret||null;S.ret=null;render()},
   univOpen(){univOpen=true;render()},
   univ(e){const ni=$('#univ-name');if(ni){const v=ni.value.trim().slice(0,14);if(v)S.profile.name=v;S.profile.named=true;S.names[0]=meName()}S.univ=e.dataset.v;univOpen=false;render();hsay(sober()?'Sans alcool : on joue aux points':'Avec alcool : on joue aux gorgées')},
-  set(e){S[e.dataset.k]=e.dataset.v;render()},
+  set(e){const b=$('.hm-sheet-body'),y=b?b.scrollTop:0;S[e.dataset.k]=e.dataset.v;render();const nb=$('.hm-sheet-body');if(nb)nb.scrollTop=y},
   vibe(e){S.vibe=e.dataset.v==='1';render();if(S.vibe)buzz(60)},
   addPlayer(){readNames();if(S.names.length<MAX_PLAYERS){S.names.push('');render();const ins=document.querySelectorAll('.prow input');ins[ins.length-1]?.focus()}},
   delPlayer(e){readNames();if(+e.dataset.i>0)S.names.splice(+e.dataset.i,1);render()},
@@ -2052,18 +2091,12 @@ function rulesHTML(){
   </div>`;
 }
 
-function stakeRows(color){
-  const nums=k=>seg(k,NUMS.map(n=>[String(n),String(n)]));
-  return `${color?`<div class="row stack"><span>Pari couleur <small>· ${unit(colN())} à ${sober()?'donner':'distribuer'} ou à ${sober()?'prendre':'boire'}</small></span>${nums('colorN')}</div>`:''}`;
-}
 function seg(k,items){return `<div class="seg">${items.map(([v,t])=>`<button class="${S[k]===v?'on':''}" data-action="set" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('')}</div>`}
 function settingsHTML(){
   return `  <section class="panel"><p class="label">Partie</p>
     <div class="row"><span>Version</span><div class="seg"><button class="${!sober()?'on':''}" data-action="univ" data-v="a" aria-pressed="${!sober()}">🍺 Alcool</button><button class="${sober()?'on':''}" data-action="univ" data-v="s" aria-pressed="${sober()}">🥤 Sans</button></div></div>
-    <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
-    <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>
-    ${stakeRows(true)}
   </section>
+  <p class="rq-title">Les règles de la partie</p>${tieQ()}${aceQ()}${colorQ('Le pari couleur (Rouge ou noir) vaut…')}
   <section class="panel"><p class="label">Téléphone</p>
     <div class="row"><span>Vibrations</span><div class="seg"><button class="${S.vibe?'on':''}" data-action="vibe" data-v="1" aria-pressed="${S.vibe}">Oui</button><button class="${!S.vibe?'on':''}" data-action="vibe" data-v="0" aria-pressed="${!S.vibe}">Non</button></div></div>
     <p class="note">Pour l’avoir comme une appli : dans le navigateur, Partager puis « Sur l’écran d’accueil ». Elle marche ensuite sans connexion.</p>
@@ -2072,6 +2105,38 @@ function settingsHTML(){
   <p class="foot">LE VAGON · même famille que BLACKOUT</p>`;
 }
 
+/* ---------- réglages de partie : des étapes en images, puis une question = deux grosses tuiles avec un exemple ---------- */
+const mc=(t,red)=>`<span class="mc${red?' red':''}">${t}</span>`;
+function rulesStepsHTML(m){
+  const bois=sober()?'prends':'bois', distr=sober()?'donnes':'distribues';
+  const extra=m.bonus?`<div class="rs-x"><p class="rq-title" style="margin:0">Les cartes bonus</p>
+      <div class="rs-b"><span>💀</span><div><b>Dame de pique</b><small>Tout le monde ${sober()?'prend':'boit'} ${unit(CURSE_N)}</small></div></div>
+      <div class="rs-b"><span>👑</span><div><b>Roi de cœur</b><small>Tu ${distr} ${unit(KING_N)} à qui tu veux</small></div></div>
+      <div class="rs-b"><span>🃏</span><div><b>Joker</b><small>Un par wagon : il annule un raté</small></div></div></div>`
+    :m.color?`<div class="rs-x"><div class="rs-b"><span>🎨</span><div><b>En plus : parie sur la couleur</b><small>Avant chaque carte, si tu veux. Bonne couleur : tu ${distr}. Mauvaise : tu ${bois}.</small></div></div></div>`:'';
+  return `<div class="rs" aria-label="Comment on joue">
+    <div class="rs-s"><span class="rs-n">1</span><span class="rs-ic">${mc('8♠')}${mc('?')}${mc('?')}</span><b>${m.fixed?m.fixed+' cartes':'5 à 10 cartes'}</b><small>${m.fixed?'pour tout le monde':'tu choisis ton wagon'}</small></div>
+    <div class="rs-s"><span class="rs-n">2</span><span class="rs-ic rs-pm"><i>▲</i><i>▼</i></span><b>Plus ou moins ?</b><small>que la carte retournée</small></div>
+    <div class="rs-s"><span class="rs-n">3</span><span class="rs-ic rs-big">${sober()?'🥤':'🍺'}</span><b>Raté : ${unit(1)}</b><small>et retour au début</small></div>
+  </div>${extra}`;
+}
+function whoPlaysHTML(names){
+  const av=names.slice(0,5).map((n,i)=>i===0?`<span class="hm-av" style="${myAvStyle()}">${photo?'':initial(n)}</span>`:`<span class="hm-av" style="background:${avColor(i)}">${initial(n)}</span>`).join('')+(names.length>5?`<span class="hm-av more">+${names.length-5}</span>`:'');
+  return `<section class="wp"><p class="rq-title" style="margin:0">Qui joue ?</p><div class="hm-players wp-row"><span class="wp-avs">${av}</span><div class="hm-ptxt"><b>${plural(names.length,'joueur')}</b><small>${names.map(esc).join(', ')}</small></div><button class="hm-edit" data-action="sheet" data-v="players">Modifier</button></div></section>`;
+}
+function choiceQ(q,k,opts,help){
+  return `<section class="rq"><p class="rq-q">${q}</p><div class="rq-opts">${opts.map(([v,ic,t,sm])=>{const on=String(S[k])===String(v);
+    return `<button class="rq-o${on?' on':''}" data-action="set" data-k="${k}" data-v="${v}" aria-pressed="${on}"><span class="rq-ic" aria-hidden="true">${ic}</span><b>${t}</b><small>${sm}</small><i class="rq-tick" aria-hidden="true">✓</i></button>`}).join('')}</div>${help?`<p class="rq-help">${help}</p>`:''}</section>`;
+}
+const tieQ=()=>choiceQ('Tu pioches la même valeur ?','tie',[
+  ['lose',`${mc('7♥',1)}<em>=</em>${mc('7♠')}<em class="ko">✗</em>`,'C’est raté',`Tu ${sober()?'prends':'bois'} et tu repars au début`],
+  ['pass',`${mc('7♥',1)}<em>=</em>${mc('7♠')}<em class="ok">✓</em>`,'Ça passe','Tu continues sur la carte suivante']]);
+const aceQ=()=>choiceQ('L’As, il vaut…','ace',[
+  ['high',`${mc('A♠')}<em>&gt;</em>${mc('K♥',1)}`,'Le plus fort','Au-dessus du Roi'],
+  ['low',`${mc('A♠')}<em>&lt;</em>${mc('2♥',1)}`,'Le plus faible','En dessous du 2']]);
+function colorQ(lbl){const n=colN();
+  return `<section class="rq"><p class="rq-q">${lbl||'Le pari couleur vaut…'}</p><div class="rq-nums">${NUMS.map(v=>`<button class="${n===v?'on':''}" data-action="set" data-k="colorN" data-v="${v}" aria-pressed="${n===v}">${v}</button>`).join('')}</div>
+    <p class="rq-help">Bonne couleur : tu ${sober()?'donnes':'distribues'} <b>${unit(n)}</b> · Mauvaise : tu ${sober()?'prends':'bois'} <b>${unit(n)}</b></p></section>`}
 function sheetHTML(){
   if(!S.sheet)return '';
   let title='',body='',cta='';
@@ -2089,18 +2154,7 @@ function sheetHTML(){
   }else if(S.sheet.startsWith('mode-')){
     const k=S.sheet.slice(5), m=MODES[k], names=cleanNames();
     title=m.name;
-    body=`<p>${m.desc}</p>
-      <ul class="sum"><li><b>1</b><span>${m.fixed?`Ton wagon fait <strong>${m.fixed} cartes</strong>, la première est retournée.`:'Tu choisis ton wagon : <strong>5 à 10 cartes</strong>. La première est retournée.'}</span></li>
-      <li><b>2</b><span>Plus ou moins ? On pioche une carte et on la pose sur celle du wagon.</span></li>
-      <li><b>3</b><span>Raté : <strong>${unit(stake())}</strong>, et retour au début. C’est la règle, pas de réglage.</span></li>${m.color?`
-      <li><b>4</b><span>En plus, parie si tu veux sur la couleur de la carte piochée. Bonne couleur : tu ${sober()?'donnes':'distribues'} <strong>${unit(colN())}</strong>. Mauvaise : <strong>+${unit(colN())}</strong> pour toi.</span></li>`:''}${m.bonus?`
-      <li><b>💀</b><span><strong>Dame de pique</strong> piochée : tout le monde ${sober()?'prend':'boit'} <strong>${unit(CURSE_N)}</strong>.</span></li>
-      <li><b>👑</b><span><strong>Roi de cœur</strong> pioché : tu ${sober()?'donnes':'distribues'} <strong>${unit(KING_N)}</strong> à qui tu veux.</span></li>
-      <li><b>🃏</b><span><strong>Un joker par wagon</strong> : il annule un raté, pas de ${sober()?'points':'gorgées'} et tu restes sur ta carte.</span></li>`:''}</ul>
-      <section class="panel"><p class="label">Réglages</p>
-        <div class="row"><span>Carte égale</span>${seg('tie',[['lose','Perdu'],['pass','Ça passe']])}</div>
-        <div class="row"><span>L’As</span>${seg('ace',[['high','Fort'],['low','Faible']])}</div>${stakeRows(m.color)}</section>
-      <div class="hm-players"><div class="hm-ptxt"><b>${names.length?plural(names.length,'joueur'):'Aucun joueur'}</b><small>${names.length?names.map(esc).join(', '):'Ajoute au moins un joueur'}</small></div><button class="hm-edit" data-action="sheet" data-v="players">Modifier</button></div>`;
+    body=`<p>${m.desc}</p>${rulesStepsHTML(m)}${whoPlaysHTML(names)}<p class="rq-title">Les règles de la partie</p>${tieQ()}${aceQ()}${m.color?colorQ():''}`;
     cta=`<button class="primary" data-action="start" data-v="${k}">Monter dans le wagon</button>`;
   }else if(S.sheet==='settings'){
     title='Réglages';body=settingsHTML();
