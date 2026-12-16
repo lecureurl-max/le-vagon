@@ -836,6 +836,10 @@ details.rules b{color:var(--gold)}
 .on-act b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;margin-top:auto;text-transform:uppercase;letter-spacing:.02em}
 .on-act small{font-size:11.5px;font-weight:600;opacity:.85}
 .on-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;background:rgba(255,255,255,.22);font:900 20px Manrope,sans-serif}
+.on-join .on-jic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:400 18px/1 var(--display);color:#fff;background:linear-gradient(135deg,#4fb8ff,#3b4fd1);box-shadow:0 6px 16px -6px #4fb8ff}
+.on-join .on-jbtn{background:var(--cyan);color:#06243a;box-shadow:0 6px 16px -8px var(--cyan)}.on-join .on-jbtn:disabled{opacity:.6}
+.rq-nums.six{grid-template-columns:repeat(6,1fr)}
+.rs-ic.rs-codes .mc+.mc{margin-left:0;background:var(--card);color:var(--card-ink);border:0}.rs-ic.rs-codes .mc.red{color:var(--card-red)}.rs-ic.rs-codes .mc:nth-child(odd){transform:rotate(-5deg)}.rs-ic.rs-codes .mc:nth-child(even){transform:rotate(5deg) translateY(-2px)}
 .on-note{margin:0;text-align:center;font-size:11.5px;color:var(--muted)}
 .on-how{display:grid;gap:10px}
 .on-how .label{margin:0}
@@ -2196,8 +2200,8 @@ function sheetHTML(){
     body=`<p>Dans l’ordre où vous allez jouer. Tu es toujours le joueur 1.</p><div class="players"><div class="prow me"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="me-name"><b>${esc(meName())}</b><small>C’est toi · niveau ${myLevel()}</small></span><button class="small-btn" data-action="tab" data-v="profile">Profil</button></div>${S.names.slice(1).map((n,j)=>{const i=j+1;return `<div class="prow"><span class="hm-av" style="background:${avColor(i)}">${n.trim()?initial(n):i+1}</span><input value="${esc(n)}" placeholder="Joueur ${i+1}" maxlength="20" aria-label="Nom du joueur ${i+1}" autocomplete="off" enterkeyhint="next"><button class="x" data-action="delPlayer" data-i="${i}" aria-label="Retirer ce joueur">×</button></div>`}).join('')}
       ${S.names.length<MAX_PLAYERS?`<button class="add" data-action="addPlayer">+ Ajouter un joueur</button>`:''}</div>`;
     cta=`<button class="primary" data-action="closeSheet">Valider</button>`;
-  }else if(S.sheet==='create'){
-    ({title,body,cta}=createSheet());
+  }else if(S.sheet==='create'||S.sheet==='mode-marathon'||S.sheet==='mode-sprint'){
+    ({title,body,cta}=onlineSheet(S.sheet==='mode-sprint'?'sprint':'marathon'));
   }else if(S.sheet==='join'){
     ({title,body,cta}=joinSheet());
   }else if(S.sheet.startsWith('mode-')){
@@ -2951,21 +2955,39 @@ function endCards(sel,host,act='netSet',key='end'){
       :`<button class="end-c ${k}${sel===k?' on':''}" data-action="${act}" data-k="${key}" data-v="${k}"${host?'':' disabled'} aria-pressed="${sel===k}">${inner}</button>`}).join('')}</div>`;
 }
 function onlinePanel(){
+  const mode=modeCard;
   return `${onGh()?'':'<p class="on-warn">Ici, la connexion peut être bloquée. Pour jouer en ligne, ouvrez tous le jeu sur <b>lecureurl-max.github.io/le-vagon</b>.</p>'}
-  <section class="on-acts" aria-label="Partie en ligne">
-    <button class="on-act" data-action="sheet" data-v="create"${netBusy?' disabled':''}><span class="on-ic" aria-hidden="true">+</span><b>Créer un salon</b><small>Tu reçois un code à partager</small></button>
-    <button class="on-act join" data-action="sheet" data-v="join"${netBusy?' disabled':''}><span class="on-ic" aria-hidden="true">#</span><b>Rejoindre</b><small>${netBusy&&joinCode?'Connexion…':'Avec le code de l’hôte'}</small></button>
+  <section class="hm-players on-join" aria-label="Rejoindre un salon"><span class="on-jic" aria-hidden="true">#</span>
+    <div class="hm-ptxt"><b>Un pote a créé un salon ?</b><small>${netBusy&&joinCode?'Connexion…':'Entre son code à 4 lettres'}</small></div>
+    <button class="hm-edit on-jbtn" data-action="sheet" data-v="join"${netBusy?' disabled':''}>Rejoindre</button></section>
+  <p class="label" style="margin:4px 0 -4px">Ou crée ton salon : choisis le mode</p>
+  <section class="hm-modes">
+    ${mode('marathon',fanHTML([['A','♣'],['7','♦'],['back']]),'width:160px;height:160px;right:-50px;top:-60px')}
+    ${mode('sprint',fanHTML([['10','♠'],['3','♥'],['back']]),'width:150px;height:150px;right:-40px;bottom:-60px')}
   </section>
   <p class="on-note">Chacun joue sur son téléphone · jusqu’à ${NET_MAX} joueurs par salon · ton pseudo : ${esc(meName())}</p>`;
 }
-function createSheet(){
-  const end=S.oend==='first'?'first':'all', lens=[];for(let n=MIN_LEN;n<=MAX_LEN;n++)lens.push([String(n),String(n)]);
-  const body=`<p>Tu crées le salon et tu reçois un <strong>code à 4 lettres</strong>. Tes potes le rejoignent, chacun sur son téléphone (2 à ${NET_MAX}). Tout le monde joue <strong>en même temps</strong>, raté : <strong>${unit(stake())}</strong> et retour au début.</p>
-    <p class="label" style="margin:0">Choisis la course</p>
-    ${endCards(end,true,'set','oend')}
-    <section class="panel"><p class="label">Réglages</p>
-      <div class="row stack"><span>Cartes dans le wagon</span>${seg('olen',lens).replace('class="seg"','class="seg six"')}</div></section>`;
-  return {title:'Créer un salon',body,cta:`<button class="primary" data-action="netHost" data-v="${end}"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Créer le salon'}</button>`};
+/* fiche d'un mode en ligne : les étapes en images, la fin de course, le nombre de cartes */
+function onlineStepsHTML(m){
+  const u=sober()?'point':'gorgée', b=sober()?'prend':'boit', bb=sober()?'prennent':'boivent', first=m.end==='first';
+  return `<div class="rs" aria-label="Comment on joue">
+    <div class="rs-s"><span class="rs-n">1</span><span class="rs-ic rs-codes">${mc('A')}${mc('B',1)}${mc('C')}${mc('D',1)}</span><b>Un code</b><small>tes potes rejoignent ton salon</small></div>
+    <div class="rs-s"><span class="rs-n">2</span><span class="rs-ic rs-pm"><i>▲</i><i>▼</i></span><b>Tous en même temps</b><small>chacun sur son téléphone</small></div>
+    <div class="rs-s"><span class="rs-n">3</span><span class="rs-ic rs-big">${sober()?'🥤':'🍺'}</span><b>Raté : ${unit(1)}</b><small>et retour au début</small></div>
+  </div>
+  <div class="rs-x"><p class="rq-title" style="margin:0">La fin de la course</p>
+    ${first?`<div class="rs-b"><span>⚡</span><div><b>Le 1ᵉʳ qui finit arrête tout</b><small>La course s’arrête pour tout le monde dès qu’un wagon est traversé.</small></div></div>
+      <div class="rs-b"><span>${sober()?'🥤':'🍺'}</span><div><b>Les autres ${bb} leurs cartes restantes</b><small>1 ${u} par carte. Ex. : il te restait 3 cartes → +3 ${u}s.</small></div></div>`
+    :`<div class="rs-b"><span>🏁</span><div><b>Tout le monde va au bout</b><small>Même après le premier : on fait un classement 1ᵉʳ, 2ᵉ, 3ᵉ…</small></div></div>
+      <div class="rs-b"><span>${sober()?'🥤':'🍺'}</span><div><b>Le dernier ${sober()?`prend ${CS_PTS} points`:'boit un cul-sec'}</b><small>Le premier arrivé gagne la course.</small></div></div>`}</div>`;
+}
+function lenQ(){const n=clampN(S.olen,MIN_LEN,MAX_LEN),L=[];for(let k=MIN_LEN;k<=MAX_LEN;k++)L.push(k);
+  return `<section class="rq"><p class="rq-q">Combien de cartes dans le wagon ?</p><div class="rq-nums six">${L.map(v=>`<button class="${n===v?'on':''}" data-action="set" data-k="olen" data-v="${v}" aria-pressed="${n===v}">${v}</button>`).join('')}</div>
+    <p class="rq-help">Le même wagon pour tout le monde · ${n<=6?'course rapide':n>=9?'longue course':'course moyenne'}</p></section>`}
+function onlineSheet(k){const m=MODES[k];
+  const me=`<section class="wp"><p class="rq-title" style="margin:0">Qui joue ?</p><div class="hm-players wp-row"><span class="wp-avs"><span class="hm-av" style="${myAvStyle()}">${photo?'':initial(meName())}</span><span class="hm-av more">+</span></span><div class="hm-ptxt"><b>Toi + tes potes</b><small>2 à ${NET_MAX} téléphones · tu joues sous ${esc(meName())}</small></div></div></section>`;
+  return {title:m.name,body:`<p>${m.desc}</p>${onlineStepsHTML(m)}${me}${lenQ()}`,
+    cta:`<button class="primary" data-action="netHost" data-v="${m.end}"${netBusy?' disabled':''}>${netBusy?'Connexion…':'Créer le salon'}</button>`};
 }
 function joinSheet(){
   const body=`<p>Entre le code à 4 lettres que l’hôte t’a donné.</p>
